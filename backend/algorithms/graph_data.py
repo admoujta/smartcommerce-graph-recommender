@@ -2,8 +2,9 @@
 import os
 
 from pathlib import Path
+from typing import Any
 from dotenv import load_dotenv
-from neo4j import GraphDatabase
+from neo4j import GraphDatabase, ManagedTransaction, unit_of_work
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,7 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
 
 
-def load_graph_data():
+type GraphData = tuple[dict[str, set[str]], dict[str, dict[str, Any]]]
+
+
+def load_graph_data() -> GraphData:
 
     uri = os.getenv("NEO4J_URI")
     username = os.getenv("NEO4J_USERNAME", "neo4j")
@@ -21,6 +25,20 @@ def load_graph_data():
     if not uri or not password:
         raise RuntimeError("Missing Neo4j configuration")
 
+    with GraphDatabase.driver(
+        uri,
+        auth=(username, password)
+    ) as driver:
+
+        driver.verify_connectivity()
+
+        with driver.session(database=database) as session:
+
+            return session.execute_read(read_graph_data)
+
+
+@unit_of_work(timeout=8)
+def read_graph_data(transaction: ManagedTransaction) -> GraphData:
     customer_query = """
     MATCH (c:Customer)
     OPTIONAL MATCH (c)-[:PURCHASED]->(p:Product)
@@ -39,24 +57,12 @@ def load_graph_data():
            p.category_id AS category_id
     """
 
-    with GraphDatabase.driver(
-        uri,
-        auth=(username, password)
-    ) as driver:
-
-        driver.verify_connectivity()
-
-        with driver.session(database=database) as session:
-
-            purchases = {
-                record["customer_id"]: set(record["products"])
-                for record in session.run(customer_query)
-            }
-
-            products = {
-                record["product_id"]: dict(record)
-                for record in session.run(product_query)
-            }
-
+    purchases = {
+        record["customer_id"]: set(record["products"])
+        for record in transaction.run(customer_query)
+    }
+    products = {
+        record["product_id"]: dict(record)
+        for record in transaction.run(product_query)
+    }
     return purchases, products
-
