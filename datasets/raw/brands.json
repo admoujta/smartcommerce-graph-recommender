@@ -1,0 +1,202 @@
+[
+  {
+    "brand_id": "BR001",
+    "name": "SmartBrand 01",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR002",
+    "name": "SmartBrand 02",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR003",
+    "name": "SmartBrand 03",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR004",
+    "name": "SmartBrand 04",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR005",
+    "name": "SmartBrand 05",
+    "country": "Germany"
+  },
+  {
+    "brand_id": "BR006",
+    "name": "SmartBrand 06",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR007",
+    "name": "SmartBrand 07",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR008",
+    "name": "SmartBrand 08",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR009",
+    "name": "SmartBrand 09",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR010",
+    "name": "SmartBrand 10",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR011",
+    "name": "SmartBrand 11",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR012",
+    "name": "SmartBrand 12",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR013",
+    "name": "SmartBrand 13",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR014",
+    "name": "SmartBrand 14",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR015",
+    "name": "SmartBrand 15",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR016",
+    "name": "SmartBrand 16",
+    "country": "USA"
+  },
+  {
+    "brand_id": "BR017",
+    "name": "SmartBrand 17",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR018",
+    "name": "SmartBrand 18",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR019",
+    "name": "SmartBrand 19",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR020",
+    "name": "SmartBrand 20",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR021",
+    "name": "SmartBrand 21",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR022",
+    "name": "SmartBrand 22",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR023",
+    "name": "SmartBrand 23",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR024",
+    "name": "SmartBrand 24",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR025",
+    "name": "SmartBrand 25",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR026",
+    "name": "SmartBrand 26",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR027",
+    "name": "SmartBrand 27",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR028",
+    "name": "SmartBrand 28",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR029",
+    "name": "SmartBrand 29",
+    "country": "China"
+  },
+  {
+    "brand_id": "BR030",
+    "name": "SmartBrand 30",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR031",
+    "name": "SmartBrand 31",
+    "country": "USA"
+  },
+  {
+    "brand_id": "BR032",
+    "name": "SmartBrand 32",
+    "country": "France"
+  },
+  {
+    "brand_id": "BR033",
+    "name": "SmartBrand 33",
+    "country": "USA"
+  },
+  {
+    "brand_id": "BR034",
+    "name": "SmartBrand 34",
+    "country": "Japan"
+  },
+  {
+    "brand_id": "BR035",
+    "name": "SmartBrand 35",
+    "country": "Germany"
+  },
+  {
+    "brand_id": "BR036",
+    "name": "SmartBrand 36",
+    "country": "South Korea"
+  },
+  {
+    "brand_id": "BR037",
+    "name": "SmartBrand 37",
+    "country": "South Korea"
+  },
+  {
+    "brand_id": "BR038",
+    "name": "SmartBrand 38",
+    "country": "Morocco"
+  },
+  {
+    "brand_id": "BR039",
+    "name": "SmartBrand 39",
+    "country": "South Korea"
+  },
+  {
+    "brand_id": "BR040",
+    "name": "SmartBrand 40",
+    "country": "South Korea"
+  }
+]

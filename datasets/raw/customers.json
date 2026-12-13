@@ -1,0 +1,7082 @@
+[
+  {
+    "customer_id": "C0001",
+    "name": "Alexandre Traore",
+    "email": "customer0001@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0002",
+    "name": "Gérard-Frédéric Joly",
+    "email": "customer0002@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0003",
+    "name": "Yves Traore",
+    "email": "customer0003@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0004",
+    "name": "Aurore Maury-Briand",
+    "email": "customer0004@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0005",
+    "name": "Alexandre Morin",
+    "email": "customer0005@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-12-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0006",
+    "name": "Gabriel de Guilbert",
+    "email": "customer0006@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0007",
+    "name": "Victor du Vasseur",
+    "email": "customer0007@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0008",
+    "name": "Laurence Robert",
+    "email": "customer0008@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0009",
+    "name": "Marcel Leblanc",
+    "email": "customer0009@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0010",
+    "name": "Denis-Franck Ledoux",
+    "email": "customer0010@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0011",
+    "name": "Caroline Morin",
+    "email": "customer0011@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0012",
+    "name": "Brigitte Pelletier",
+    "email": "customer0012@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0013",
+    "name": "Julie Bertrand",
+    "email": "customer0013@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0014",
+    "name": "Chantal Hoareau",
+    "email": "customer0014@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0015",
+    "name": "Robert Cousin",
+    "email": "customer0015@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0016",
+    "name": "Maryse Verdier de la Fischer",
+    "email": "customer0016@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0017",
+    "name": "Alphonse Peltier",
+    "email": "customer0017@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0018",
+    "name": "William Chevalier-Rey",
+    "email": "customer0018@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0019",
+    "name": "Laurent Lopes",
+    "email": "customer0019@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0020",
+    "name": "Mathilde Goncalves",
+    "email": "customer0020@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0021",
+    "name": "Marthe Lacroix",
+    "email": "customer0021@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0022",
+    "name": "Zacharie-Tristan Guérin",
+    "email": "customer0022@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0023",
+    "name": "Denise Joubert de la Goncalves",
+    "email": "customer0023@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0024",
+    "name": "Monique Dupuy",
+    "email": "customer0024@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0025",
+    "name": "Geneviève Pottier-Germain",
+    "email": "customer0025@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-09-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0026",
+    "name": "Gabriel David",
+    "email": "customer0026@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-06-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0027",
+    "name": "Noémi Royer",
+    "email": "customer0027@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0028",
+    "name": "Franck Duhamel",
+    "email": "customer0028@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0029",
+    "name": "Frédérique Bègue",
+    "email": "customer0029@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0030",
+    "name": "Nicole Weiss",
+    "email": "customer0030@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0031",
+    "name": "Claire Aubry",
+    "email": "customer0031@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0032",
+    "name": "Gérard Vallet",
+    "email": "customer0032@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0033",
+    "name": "Julie Letellier-Mary",
+    "email": "customer0033@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-02-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0034",
+    "name": "Noémi Étienne",
+    "email": "customer0034@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0035",
+    "name": "Daniel Grégoire-Teixeira",
+    "email": "customer0035@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0036",
+    "name": "André Masson",
+    "email": "customer0036@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-04-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0037",
+    "name": "Thomas Leroux",
+    "email": "customer0037@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0038",
+    "name": "Anouk Collin",
+    "email": "customer0038@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0039",
+    "name": "Suzanne Evrard",
+    "email": "customer0039@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0040",
+    "name": "Robert-Aimé Bazin",
+    "email": "customer0040@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0041",
+    "name": "Zacharie Regnier",
+    "email": "customer0041@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0042",
+    "name": "Tristan-Jean Marie",
+    "email": "customer0042@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0043",
+    "name": "Martin Barbier du Bernard",
+    "email": "customer0043@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0044",
+    "name": "Philippe-Emmanuel Guillou",
+    "email": "customer0044@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0045",
+    "name": "Thomas Léger",
+    "email": "customer0045@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0046",
+    "name": "Élodie de la Besson",
+    "email": "customer0046@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0047",
+    "name": "Richard Merle",
+    "email": "customer0047@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-12-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0048",
+    "name": "Adélaïde Le Camus",
+    "email": "customer0048@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0049",
+    "name": "Bertrand Étienne",
+    "email": "customer0049@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0050",
+    "name": "Georges Boyer de la Duhamel",
+    "email": "customer0050@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0051",
+    "name": "Augustin Foucher",
+    "email": "customer0051@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0052",
+    "name": "Antoinette Samson",
+    "email": "customer0052@example.com",
+    "city": "Marrakech",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0053",
+    "name": "Charlotte Rodriguez-Delmas",
+    "email": "customer0053@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0054",
+    "name": "Danielle Aubry",
+    "email": "customer0054@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0055",
+    "name": "Pauline de la Gimenez",
+    "email": "customer0055@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-09-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0056",
+    "name": "Honoré du Leconte",
+    "email": "customer0056@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-07-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0057",
+    "name": "Sabine Blondel",
+    "email": "customer0057@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0058",
+    "name": "Célina Hoarau",
+    "email": "customer0058@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-31T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0059",
+    "name": "Arthur Maillot-Lefebvre",
+    "email": "customer0059@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0060",
+    "name": "Henriette-Geneviève Robert",
+    "email": "customer0060@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0061",
+    "name": "Thomas Lopez",
+    "email": "customer0061@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0062",
+    "name": "Arthur David-Rémy",
+    "email": "customer0062@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0063",
+    "name": "Pierre Gomez",
+    "email": "customer0063@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-09-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0064",
+    "name": "Xavier-Patrick Benoit",
+    "email": "customer0064@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0065",
+    "name": "Christelle Ramos-Masse",
+    "email": "customer0065@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0066",
+    "name": "Thérèse-Jacqueline Reynaud",
+    "email": "customer0066@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-09-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0067",
+    "name": "Élisabeth Gauthier",
+    "email": "customer0067@example.com",
+    "city": "Marrakech",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0068",
+    "name": "Vincent Perret",
+    "email": "customer0068@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-08-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0069",
+    "name": "Pauline Bouchet",
+    "email": "customer0069@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0070",
+    "name": "Anastasie Maillet",
+    "email": "customer0070@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0071",
+    "name": "Antoine Antoine",
+    "email": "customer0071@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0072",
+    "name": "Catherine Menard",
+    "email": "customer0072@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0073",
+    "name": "Étienne du Joly",
+    "email": "customer0073@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0074",
+    "name": "Édith Lopes",
+    "email": "customer0074@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0075",
+    "name": "Jeanne Sanchez",
+    "email": "customer0075@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0076",
+    "name": "Capucine Girard",
+    "email": "customer0076@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0077",
+    "name": "Agathe Morin-Chrétien",
+    "email": "customer0077@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0078",
+    "name": "Émile Cordier-Vallée",
+    "email": "customer0078@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0079",
+    "name": "Frédérique Maréchal",
+    "email": "customer0079@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0080",
+    "name": "Émile Gillet",
+    "email": "customer0080@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0081",
+    "name": "Léon Aubry",
+    "email": "customer0081@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0082",
+    "name": "Louise Briand",
+    "email": "customer0082@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0083",
+    "name": "Véronique Meyer-Aubert",
+    "email": "customer0083@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0084",
+    "name": "Franck Boyer de Letellier",
+    "email": "customer0084@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0085",
+    "name": "Andrée Girard",
+    "email": "customer0085@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0086",
+    "name": "Valentine-Camille Laporte",
+    "email": "customer0086@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0087",
+    "name": "Antoine Grégoire",
+    "email": "customer0087@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0088",
+    "name": "Éric Muller",
+    "email": "customer0088@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0089",
+    "name": "Antoinette Parent de la Antoine",
+    "email": "customer0089@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0090",
+    "name": "Roland Hoarau",
+    "email": "customer0090@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0091",
+    "name": "Alice-Audrey Humbert",
+    "email": "customer0091@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-09-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0092",
+    "name": "Margaux-Josette Martins",
+    "email": "customer0092@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0093",
+    "name": "Isabelle Aubry",
+    "email": "customer0093@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-31T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0094",
+    "name": "Christelle Leconte",
+    "email": "customer0094@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0095",
+    "name": "Michel Gomes de Petit",
+    "email": "customer0095@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0096",
+    "name": "Capucine Legrand",
+    "email": "customer0096@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0097",
+    "name": "Frédérique Guillou-Aubry",
+    "email": "customer0097@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-08-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0098",
+    "name": "Jérôme Muller",
+    "email": "customer0098@example.com",
+    "city": "Fes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-31T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0099",
+    "name": "Julien Jacquet-Barbier",
+    "email": "customer0099@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0100",
+    "name": "Madeleine Raymond",
+    "email": "customer0100@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0101",
+    "name": "Adrienne Le Dupré",
+    "email": "customer0101@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-12-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0102",
+    "name": "Daniel Aubry",
+    "email": "customer0102@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0103",
+    "name": "Bernard Bernier",
+    "email": "customer0103@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-04-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0104",
+    "name": "Colette Maillard-Carre",
+    "email": "customer0104@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0105",
+    "name": "Françoise Wagner Le Martins",
+    "email": "customer0105@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0106",
+    "name": "Philippe-Patrick Deschamps",
+    "email": "customer0106@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-05-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0107",
+    "name": "Benjamin Couturier",
+    "email": "customer0107@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0108",
+    "name": "Laure Bertrand",
+    "email": "customer0108@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0109",
+    "name": "Jacques Pires",
+    "email": "customer0109@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-01-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0110",
+    "name": "Timothée Charles",
+    "email": "customer0110@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0111",
+    "name": "Matthieu Courtois",
+    "email": "customer0111@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0112",
+    "name": "Adrienne Marie",
+    "email": "customer0112@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0113",
+    "name": "Denis Morvan",
+    "email": "customer0113@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-07-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0114",
+    "name": "Julien Guillon",
+    "email": "customer0114@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0115",
+    "name": "Claudine Perret-Rodriguez",
+    "email": "customer0115@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0116",
+    "name": "Honoré Marchal",
+    "email": "customer0116@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0117",
+    "name": "Joseph Lacroix",
+    "email": "customer0117@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0118",
+    "name": "Xavier Henry-Monnier",
+    "email": "customer0118@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0119",
+    "name": "Odette Legendre-Bouvet",
+    "email": "customer0119@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0120",
+    "name": "Georges Goncalves",
+    "email": "customer0120@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0121",
+    "name": "Lucas Laurent",
+    "email": "customer0121@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0122",
+    "name": "Jacques Bouchet",
+    "email": "customer0122@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0123",
+    "name": "Grégoire Leroux-Boutin",
+    "email": "customer0123@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0124",
+    "name": "Laurent Morel",
+    "email": "customer0124@example.com",
+    "city": "Marrakech",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0125",
+    "name": "Geneviève Bourgeois",
+    "email": "customer0125@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0126",
+    "name": "Marine Schneider",
+    "email": "customer0126@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0127",
+    "name": "Frédéric Laurent-Delmas",
+    "email": "customer0127@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0128",
+    "name": "Luc Le Lopes",
+    "email": "customer0128@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0129",
+    "name": "Guillaume Marty",
+    "email": "customer0129@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0130",
+    "name": "Noémi Le Leroy",
+    "email": "customer0130@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0131",
+    "name": "Gilles Colin",
+    "email": "customer0131@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0132",
+    "name": "Julie-Alex Nicolas",
+    "email": "customer0132@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0133",
+    "name": "Renée Barre Le Nguyen",
+    "email": "customer0133@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0134",
+    "name": "Dominique Ferreira du Verdier",
+    "email": "customer0134@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0135",
+    "name": "Gilbert de Neveu",
+    "email": "customer0135@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0136",
+    "name": "Adélaïde Dijoux",
+    "email": "customer0136@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0137",
+    "name": "Élodie Marchal-Perret",
+    "email": "customer0137@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0138",
+    "name": "Xavier Rémy",
+    "email": "customer0138@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0139",
+    "name": "Margaux Dupré de Fouquet",
+    "email": "customer0139@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-02-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0140",
+    "name": "Philippe Ruiz du Millet",
+    "email": "customer0140@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-01-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0141",
+    "name": "Lucie Lenoir",
+    "email": "customer0141@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0142",
+    "name": "Étienne De Oliveira",
+    "email": "customer0142@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-10-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0143",
+    "name": "Diane Chauvet",
+    "email": "customer0143@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0144",
+    "name": "Madeleine-Océane Lévy",
+    "email": "customer0144@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0145",
+    "name": "Henri Renault",
+    "email": "customer0145@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0146",
+    "name": "Martin Le Turpin",
+    "email": "customer0146@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0147",
+    "name": "Simone Parent",
+    "email": "customer0147@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-08-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0148",
+    "name": "Pierre du Guyon",
+    "email": "customer0148@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-12-31T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0149",
+    "name": "Vincent Clément",
+    "email": "customer0149@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0150",
+    "name": "Pierre Dupré Le Morin",
+    "email": "customer0150@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0151",
+    "name": "Yves Ruiz-Jean",
+    "email": "customer0151@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0152",
+    "name": "David de Lambert",
+    "email": "customer0152@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0153",
+    "name": "Noël Bourdon-Lecoq",
+    "email": "customer0153@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0154",
+    "name": "Michel Legros",
+    "email": "customer0154@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0155",
+    "name": "Élise-Nathalie Costa",
+    "email": "customer0155@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0156",
+    "name": "Jacqueline Caron",
+    "email": "customer0156@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0157",
+    "name": "Bernard Merle",
+    "email": "customer0157@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0158",
+    "name": "Geneviève Schmitt",
+    "email": "customer0158@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0159",
+    "name": "Susan de Pascal",
+    "email": "customer0159@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-07-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0160",
+    "name": "Charles Pineau-Lucas",
+    "email": "customer0160@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-05-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0161",
+    "name": "Margaud Faivre",
+    "email": "customer0161@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0162",
+    "name": "Claude Launay",
+    "email": "customer0162@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0163",
+    "name": "Sophie Leroux-Bernier",
+    "email": "customer0163@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0164",
+    "name": "Stéphanie Poirier",
+    "email": "customer0164@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0165",
+    "name": "Timothée Baron-Gosselin",
+    "email": "customer0165@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0166",
+    "name": "Véronique de la Paris",
+    "email": "customer0166@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0167",
+    "name": "Astrid Delannoy",
+    "email": "customer0167@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0168",
+    "name": "Georges Maillard Le Julien",
+    "email": "customer0168@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0169",
+    "name": "Audrey Dos Santos-Fernandes",
+    "email": "customer0169@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0170",
+    "name": "Léon Lemonnier-Brunet",
+    "email": "customer0170@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0171",
+    "name": "Arthur du Cordier",
+    "email": "customer0171@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0172",
+    "name": "Suzanne Legros",
+    "email": "customer0172@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0173",
+    "name": "François De Oliveira",
+    "email": "customer0173@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0174",
+    "name": "Aimée Salmon",
+    "email": "customer0174@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0175",
+    "name": "Monique-Valentine Robert",
+    "email": "customer0175@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-12-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0176",
+    "name": "Lucy Chrétien",
+    "email": "customer0176@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0177",
+    "name": "Paulette Tanguy",
+    "email": "customer0177@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0178",
+    "name": "Geneviève Coulon-Vasseur",
+    "email": "customer0178@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0179",
+    "name": "Martin-Patrick Leroy",
+    "email": "customer0179@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0180",
+    "name": "Maggie Laroche",
+    "email": "customer0180@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0181",
+    "name": "Danielle Bigot",
+    "email": "customer0181@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0182",
+    "name": "Thierry Joubert",
+    "email": "customer0182@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0183",
+    "name": "Louis Allain",
+    "email": "customer0183@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0184",
+    "name": "Alexandrie-Aurélie Weiss",
+    "email": "customer0184@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0185",
+    "name": "Christiane Pinto",
+    "email": "customer0185@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0186",
+    "name": "André Bertin",
+    "email": "customer0186@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0187",
+    "name": "Marguerite Lecomte",
+    "email": "customer0187@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0188",
+    "name": "Marguerite Marques",
+    "email": "customer0188@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0189",
+    "name": "Laurence Chrétien",
+    "email": "customer0189@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0190",
+    "name": "Jeannine Faure",
+    "email": "customer0190@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0191",
+    "name": "Agnès Bouvet",
+    "email": "customer0191@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0192",
+    "name": "Anastasie Marty-Hubert",
+    "email": "customer0192@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0193",
+    "name": "Victor Fournier",
+    "email": "customer0193@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0194",
+    "name": "Gérard Bourgeois",
+    "email": "customer0194@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0195",
+    "name": "Thierry Brunet",
+    "email": "customer0195@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0196",
+    "name": "Christophe Reynaud-Laroche",
+    "email": "customer0196@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0197",
+    "name": "Roland Carpentier",
+    "email": "customer0197@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0198",
+    "name": "Joséphine Gosselin",
+    "email": "customer0198@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0199",
+    "name": "Danielle Seguin",
+    "email": "customer0199@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0200",
+    "name": "Céline Merle de la Langlois",
+    "email": "customer0200@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0201",
+    "name": "Stéphane Michel",
+    "email": "customer0201@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0202",
+    "name": "Sébastien Labbé du Chauvin",
+    "email": "customer0202@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0203",
+    "name": "Auguste de la Henry",
+    "email": "customer0203@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0204",
+    "name": "Zacharie Brunel de Moreno",
+    "email": "customer0204@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0205",
+    "name": "Jérôme Rossi",
+    "email": "customer0205@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0206",
+    "name": "Michèle Muller",
+    "email": "customer0206@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0207",
+    "name": "Marianne de De Oliveira",
+    "email": "customer0207@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0208",
+    "name": "Catherine Lesage",
+    "email": "customer0208@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0209",
+    "name": "Suzanne Neveu",
+    "email": "customer0209@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0210",
+    "name": "Martin Schmitt",
+    "email": "customer0210@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0211",
+    "name": "Laetitia du Turpin",
+    "email": "customer0211@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0212",
+    "name": "Juliette Breton",
+    "email": "customer0212@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0213",
+    "name": "Benjamin Lopes-Lebreton",
+    "email": "customer0213@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0214",
+    "name": "Nicolas Colas-Bourdon",
+    "email": "customer0214@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0215",
+    "name": "Maggie Leroy",
+    "email": "customer0215@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0216",
+    "name": "Marguerite Vidal",
+    "email": "customer0216@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0217",
+    "name": "Frédérique Monnier",
+    "email": "customer0217@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0218",
+    "name": "Jean-Guillaume Godard",
+    "email": "customer0218@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0219",
+    "name": "Roger-Aimé Blondel",
+    "email": "customer0219@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0220",
+    "name": "Augustin de la Fouquet",
+    "email": "customer0220@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0221",
+    "name": "Victoire Berthelot",
+    "email": "customer0221@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-06-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0222",
+    "name": "Noël Imbert-Mendès",
+    "email": "customer0222@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0223",
+    "name": "Sophie Durand",
+    "email": "customer0223@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0224",
+    "name": "William Louis",
+    "email": "customer0224@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0225",
+    "name": "Jacqueline Schneider",
+    "email": "customer0225@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0226",
+    "name": "Michèle-Thérèse Lenoir",
+    "email": "customer0226@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0227",
+    "name": "Marie du Vallet",
+    "email": "customer0227@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0228",
+    "name": "Margot Benard-Boutin",
+    "email": "customer0228@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0229",
+    "name": "Laetitia Schneider",
+    "email": "customer0229@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0230",
+    "name": "Gabriel-Charles Mace",
+    "email": "customer0230@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0231",
+    "name": "Hugues de Bernier",
+    "email": "customer0231@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0232",
+    "name": "Éléonore Olivier-Fabre",
+    "email": "customer0232@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0233",
+    "name": "Laure Ramos",
+    "email": "customer0233@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0234",
+    "name": "Lorraine-Capucine Leclercq",
+    "email": "customer0234@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0235",
+    "name": "Gabriel Alves de la Hernandez",
+    "email": "customer0235@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0236",
+    "name": "René Marchand",
+    "email": "customer0236@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0237",
+    "name": "Alphonse-André Lenoir",
+    "email": "customer0237@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-07-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0238",
+    "name": "Christophe Diaz du Henry",
+    "email": "customer0238@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0239",
+    "name": "Sébastien Jacquet",
+    "email": "customer0239@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0240",
+    "name": "Valentine Besnard",
+    "email": "customer0240@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0241",
+    "name": "Éléonore Roux",
+    "email": "customer0241@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0242",
+    "name": "Olivier-Bertrand François",
+    "email": "customer0242@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0243",
+    "name": "Victoire Legrand",
+    "email": "customer0243@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0244",
+    "name": "Anastasie-Clémence Gérard",
+    "email": "customer0244@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0245",
+    "name": "Madeleine-Aurélie Menard",
+    "email": "customer0245@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0246",
+    "name": "Roger Salmon",
+    "email": "customer0246@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0247",
+    "name": "Hélène Diallo",
+    "email": "customer0247@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0248",
+    "name": "Monique du Pichon",
+    "email": "customer0248@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0249",
+    "name": "Théodore Gilbert Le Colas",
+    "email": "customer0249@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0250",
+    "name": "Anne Bourdon de Ledoux",
+    "email": "customer0250@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0251",
+    "name": "Thomas de la Aubry",
+    "email": "customer0251@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-07-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0252",
+    "name": "Édouard Dupuis",
+    "email": "customer0252@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0253",
+    "name": "Robert Sanchez",
+    "email": "customer0253@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-09-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0254",
+    "name": "Adrien Lejeune",
+    "email": "customer0254@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0255",
+    "name": "Sylvie Klein",
+    "email": "customer0255@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0256",
+    "name": "Gabriel Hervé",
+    "email": "customer0256@example.com",
+    "city": "Oujda",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0257",
+    "name": "Michel Guérin de la Aubry",
+    "email": "customer0257@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0258",
+    "name": "Élodie-Pauline Noël",
+    "email": "customer0258@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0259",
+    "name": "Hélène Jourdan-Gérard",
+    "email": "customer0259@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0260",
+    "name": "David-Auguste Lopez",
+    "email": "customer0260@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0261",
+    "name": "Honoré Valentin",
+    "email": "customer0261@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0262",
+    "name": "Louise-Sabine Denis",
+    "email": "customer0262@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-02-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0263",
+    "name": "Madeleine Bonnin",
+    "email": "customer0263@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0264",
+    "name": "Laetitia Charrier",
+    "email": "customer0264@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0265",
+    "name": "Virginie Navarro-Faure",
+    "email": "customer0265@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0266",
+    "name": "Alice Lesage Le Texier",
+    "email": "customer0266@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0267",
+    "name": "Alexandre-Benjamin Rolland",
+    "email": "customer0267@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0268",
+    "name": "Aimée-Juliette Verdier",
+    "email": "customer0268@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0269",
+    "name": "Emmanuel Lelièvre",
+    "email": "customer0269@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0270",
+    "name": "Simone Le Arnaud",
+    "email": "customer0270@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0271",
+    "name": "Renée-Victoire Robin",
+    "email": "customer0271@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0272",
+    "name": "Marine Lejeune",
+    "email": "customer0272@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0273",
+    "name": "Margot Leconte",
+    "email": "customer0273@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0274",
+    "name": "Édouard Boulanger",
+    "email": "customer0274@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0275",
+    "name": "Virginie Hervé",
+    "email": "customer0275@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0276",
+    "name": "Alex De Sousa",
+    "email": "customer0276@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-09-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0277",
+    "name": "Hugues Fleury",
+    "email": "customer0277@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0278",
+    "name": "Céline Leleu",
+    "email": "customer0278@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0279",
+    "name": "Adélaïde Descamps",
+    "email": "customer0279@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0280",
+    "name": "Susan Pasquier-Vincent",
+    "email": "customer0280@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-12-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0281",
+    "name": "Raymond Le Loiseau",
+    "email": "customer0281@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0282",
+    "name": "Simone Samson",
+    "email": "customer0282@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-08-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0283",
+    "name": "François Da Costa",
+    "email": "customer0283@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0284",
+    "name": "Christelle Hervé-Navarro",
+    "email": "customer0284@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0285",
+    "name": "Chantal Leroy",
+    "email": "customer0285@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0286",
+    "name": "Isabelle Lacombe de la Langlois",
+    "email": "customer0286@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0287",
+    "name": "Agathe Courtois-Cordier",
+    "email": "customer0287@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0288",
+    "name": "Frédéric Noël",
+    "email": "customer0288@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-02-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0289",
+    "name": "Célina Jourdan",
+    "email": "customer0289@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0290",
+    "name": "Paul Auger",
+    "email": "customer0290@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-10-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0291",
+    "name": "Pierre Munoz Le Legros",
+    "email": "customer0291@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-05-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0292",
+    "name": "Sylvie Berger",
+    "email": "customer0292@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0293",
+    "name": "Claudine Jacob",
+    "email": "customer0293@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0294",
+    "name": "Théophile de la Muller",
+    "email": "customer0294@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0295",
+    "name": "Marc-Jean Guillou",
+    "email": "customer0295@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0296",
+    "name": "Adrien-Guy Pages",
+    "email": "customer0296@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0297",
+    "name": "Théodore Delorme du Gérard",
+    "email": "customer0297@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0298",
+    "name": "Valérie Barre",
+    "email": "customer0298@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0299",
+    "name": "Michelle Pineau",
+    "email": "customer0299@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0300",
+    "name": "Élisabeth Rocher",
+    "email": "customer0300@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0301",
+    "name": "Sébastien Jacob-Rey",
+    "email": "customer0301@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0302",
+    "name": "Amélie Prévost",
+    "email": "customer0302@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0303",
+    "name": "Monique Collin",
+    "email": "customer0303@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0304",
+    "name": "Paul Da Silva",
+    "email": "customer0304@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0305",
+    "name": "Philippe Maury",
+    "email": "customer0305@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0306",
+    "name": "Capucine Besnard",
+    "email": "customer0306@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0307",
+    "name": "Rémy Pineau",
+    "email": "customer0307@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0308",
+    "name": "David Lejeune",
+    "email": "customer0308@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0309",
+    "name": "Auguste Lelièvre",
+    "email": "customer0309@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0310",
+    "name": "Jean-Thierry Jacquot",
+    "email": "customer0310@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-01-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0311",
+    "name": "Audrey Boulanger",
+    "email": "customer0311@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0312",
+    "name": "Monique Prévost-Toussaint",
+    "email": "customer0312@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0313",
+    "name": "Alex Maurice",
+    "email": "customer0313@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-02-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0314",
+    "name": "Georges Lefort",
+    "email": "customer0314@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0315",
+    "name": "Gabriel Letellier de Gay",
+    "email": "customer0315@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0316",
+    "name": "Timothée Fischer",
+    "email": "customer0316@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0317",
+    "name": "Matthieu Brun",
+    "email": "customer0317@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0318",
+    "name": "Alexandre Lambert Le Lefèvre",
+    "email": "customer0318@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0319",
+    "name": "Joseph Besson du Rodrigues",
+    "email": "customer0319@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0320",
+    "name": "Rémy Bouchet-Moreno",
+    "email": "customer0320@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0321",
+    "name": "Émile Roger",
+    "email": "customer0321@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0322",
+    "name": "Thibault Weber",
+    "email": "customer0322@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0323",
+    "name": "Isabelle Mahe de la Grondin",
+    "email": "customer0323@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-06-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0324",
+    "name": "Joséphine Jacques",
+    "email": "customer0324@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0325",
+    "name": "Xavier-Aimé Turpin",
+    "email": "customer0325@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0326",
+    "name": "Yves Morvan de la Legrand",
+    "email": "customer0326@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0327",
+    "name": "Marie Coste",
+    "email": "customer0327@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0328",
+    "name": "Timothée Lamy Le Pineau",
+    "email": "customer0328@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0329",
+    "name": "Eugène Jacob du Gautier",
+    "email": "customer0329@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0330",
+    "name": "Laurent Masse-Pelletier",
+    "email": "customer0330@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0331",
+    "name": "Lucie-Lucie Simon",
+    "email": "customer0331@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0332",
+    "name": "Laure Petit",
+    "email": "customer0332@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-05-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0333",
+    "name": "Anaïs-Zoé Renault",
+    "email": "customer0333@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0334",
+    "name": "Thibaut Benard-Vasseur",
+    "email": "customer0334@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0335",
+    "name": "Thierry Le Potier",
+    "email": "customer0335@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0336",
+    "name": "Thomas Pereira",
+    "email": "customer0336@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0337",
+    "name": "Honoré Besnard",
+    "email": "customer0337@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0338",
+    "name": "Stéphane Marchal",
+    "email": "customer0338@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0339",
+    "name": "Benjamin Collet",
+    "email": "customer0339@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0340",
+    "name": "Patricia Roger",
+    "email": "customer0340@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0341",
+    "name": "Christophe Le Laporte",
+    "email": "customer0341@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0342",
+    "name": "Laetitia de la Boucher",
+    "email": "customer0342@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0343",
+    "name": "Lucie Letellier",
+    "email": "customer0343@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0344",
+    "name": "Céline Bigot",
+    "email": "customer0344@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0345",
+    "name": "David Faivre",
+    "email": "customer0345@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0346",
+    "name": "Yves Ramos-Parent",
+    "email": "customer0346@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0347",
+    "name": "Mathilde Robin",
+    "email": "customer0347@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-07-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0348",
+    "name": "Agathe Aubry",
+    "email": "customer0348@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0349",
+    "name": "Chantal De Sousa-Tessier",
+    "email": "customer0349@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0350",
+    "name": "Stéphane-Laurent Diaz",
+    "email": "customer0350@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-09-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0351",
+    "name": "Catherine Parent",
+    "email": "customer0351@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0352",
+    "name": "Noël Laurent-Legendre",
+    "email": "customer0352@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0353",
+    "name": "Marguerite Bourdon-Louis",
+    "email": "customer0353@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0354",
+    "name": "Timothée Barthelemy",
+    "email": "customer0354@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-12-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0355",
+    "name": "Victor Lejeune de Joly",
+    "email": "customer0355@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0356",
+    "name": "Alfred Bailly",
+    "email": "customer0356@example.com",
+    "city": "Marrakech",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0357",
+    "name": "Céline Pereira",
+    "email": "customer0357@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0358",
+    "name": "René Dufour-Chevallier",
+    "email": "customer0358@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0359",
+    "name": "Michèle Leconte",
+    "email": "customer0359@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0360",
+    "name": "Paulette Coste-Bernier",
+    "email": "customer0360@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0361",
+    "name": "Marc Bègue",
+    "email": "customer0361@example.com",
+    "city": "Marrakech",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-09-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0362",
+    "name": "Patrick Chauvet",
+    "email": "customer0362@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0363",
+    "name": "Laurence David",
+    "email": "customer0363@example.com",
+    "city": "Casablanca",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-05-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0364",
+    "name": "Gabrielle Hebert",
+    "email": "customer0364@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0365",
+    "name": "Inès Étienne",
+    "email": "customer0365@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0366",
+    "name": "Zacharie Tessier",
+    "email": "customer0366@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0367",
+    "name": "Martine Bonnet-Chauvin",
+    "email": "customer0367@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0368",
+    "name": "Étienne-Charles De Sousa",
+    "email": "customer0368@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0369",
+    "name": "Vincent Lecomte",
+    "email": "customer0369@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0370",
+    "name": "Aimée Girard Le Berger",
+    "email": "customer0370@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0371",
+    "name": "Roland Leclerc",
+    "email": "customer0371@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-12-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0372",
+    "name": "Robert Guillaume",
+    "email": "customer0372@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0373",
+    "name": "Gabrielle-Hortense Boulanger",
+    "email": "customer0373@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-02-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0374",
+    "name": "Théophile Bernard",
+    "email": "customer0374@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-08-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0375",
+    "name": "David-Christophe Gimenez",
+    "email": "customer0375@example.com",
+    "city": "Fes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0376",
+    "name": "Emmanuel-Bertrand Peltier",
+    "email": "customer0376@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0377",
+    "name": "Christophe Garcia",
+    "email": "customer0377@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-02-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0378",
+    "name": "Inès Pruvost",
+    "email": "customer0378@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0379",
+    "name": "Agnès Roger",
+    "email": "customer0379@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0380",
+    "name": "André-Christophe Traore",
+    "email": "customer0380@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0381",
+    "name": "Céline Vallet",
+    "email": "customer0381@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0382",
+    "name": "Noël Pons",
+    "email": "customer0382@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0383",
+    "name": "Catherine Sauvage",
+    "email": "customer0383@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-04-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0384",
+    "name": "Geneviève de Petitjean",
+    "email": "customer0384@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-10-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0385",
+    "name": "Madeleine du Weiss",
+    "email": "customer0385@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0386",
+    "name": "Antoine Voisin",
+    "email": "customer0386@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0387",
+    "name": "Pénélope Torres",
+    "email": "customer0387@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0388",
+    "name": "Patrick Mendès",
+    "email": "customer0388@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0389",
+    "name": "Arnaude Faure",
+    "email": "customer0389@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0390",
+    "name": "Claudine François",
+    "email": "customer0390@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0391",
+    "name": "Guillaume Ferrand",
+    "email": "customer0391@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-06-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0392",
+    "name": "Marguerite-Monique Godard",
+    "email": "customer0392@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0393",
+    "name": "Lucie du Bodin",
+    "email": "customer0393@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0394",
+    "name": "Philippine Perrin de Bègue",
+    "email": "customer0394@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0395",
+    "name": "Gabrielle Perret-Sauvage",
+    "email": "customer0395@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-02-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0396",
+    "name": "Lucas Maillot-De Sousa",
+    "email": "customer0396@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-09T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0397",
+    "name": "Patricia Chauveau",
+    "email": "customer0397@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0398",
+    "name": "Hugues Launay",
+    "email": "customer0398@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0399",
+    "name": "Joséphine Besson",
+    "email": "customer0399@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0400",
+    "name": "Zacharie Reynaud",
+    "email": "customer0400@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0401",
+    "name": "Benjamin Clément",
+    "email": "customer0401@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0402",
+    "name": "Martin Pereira",
+    "email": "customer0402@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0403",
+    "name": "Christelle Berthelot",
+    "email": "customer0403@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0404",
+    "name": "Théodore Guilbert",
+    "email": "customer0404@example.com",
+    "city": "Marrakech",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-06-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0405",
+    "name": "Margot Leconte-Rivière",
+    "email": "customer0405@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0406",
+    "name": "Marthe Chartier",
+    "email": "customer0406@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-08-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0407",
+    "name": "Anastasie Hervé",
+    "email": "customer0407@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0408",
+    "name": "Marcelle Benard de Verdier",
+    "email": "customer0408@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0409",
+    "name": "Frédérique de la Descamps",
+    "email": "customer0409@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-01-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0410",
+    "name": "Hélène Nicolas",
+    "email": "customer0410@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0411",
+    "name": "Michèle Noël",
+    "email": "customer0411@example.com",
+    "city": "Agadir",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-09-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0412",
+    "name": "Sébastien-Frédéric Gilbert",
+    "email": "customer0412@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0413",
+    "name": "Alexandrie Raynaud-Descamps",
+    "email": "customer0413@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-02-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0414",
+    "name": "Alexandre-Éric Maillard",
+    "email": "customer0414@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-12-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0415",
+    "name": "Jean Marty de Arnaud",
+    "email": "customer0415@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0416",
+    "name": "Roland Descamps",
+    "email": "customer0416@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0417",
+    "name": "Antoinette Blanchard",
+    "email": "customer0417@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-03-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0418",
+    "name": "Benjamin Letellier",
+    "email": "customer0418@example.com",
+    "city": "Tanger",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0419",
+    "name": "Gabrielle du Humbert",
+    "email": "customer0419@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-12T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0420",
+    "name": "Marianne Barbier",
+    "email": "customer0420@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0421",
+    "name": "Marcelle Mace",
+    "email": "customer0421@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-11-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0422",
+    "name": "Aurélie Roux",
+    "email": "customer0422@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0423",
+    "name": "Édouard Faivre",
+    "email": "customer0423@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-01T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0424",
+    "name": "Anaïs Parent de Maillard",
+    "email": "customer0424@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0425",
+    "name": "Pauline Vallée",
+    "email": "customer0425@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-12-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0426",
+    "name": "Simone Legros Le Fabre",
+    "email": "customer0426@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0427",
+    "name": "Céline Le Perret",
+    "email": "customer0427@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0428",
+    "name": "Guy Potier",
+    "email": "customer0428@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0429",
+    "name": "Véronique-Manon Lambert",
+    "email": "customer0429@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0430",
+    "name": "Louis Joseph-Lefèvre",
+    "email": "customer0430@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-20T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0431",
+    "name": "François Hernandez",
+    "email": "customer0431@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0432",
+    "name": "Daniel Le Charpentier",
+    "email": "customer0432@example.com",
+    "city": "Casablanca",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0433",
+    "name": "Célina Robert",
+    "email": "customer0433@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0434",
+    "name": "Philippine Roger",
+    "email": "customer0434@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0435",
+    "name": "Laurent Rossi",
+    "email": "customer0435@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0436",
+    "name": "Philippe Vaillant-Laroche",
+    "email": "customer0436@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-02-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0437",
+    "name": "Arnaude Chauvin",
+    "email": "customer0437@example.com",
+    "city": "Rabat",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-10-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0438",
+    "name": "Martin Moreau",
+    "email": "customer0438@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0439",
+    "name": "Astrid Bouvier",
+    "email": "customer0439@example.com",
+    "city": "Agadir",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0440",
+    "name": "Pénélope-Océane Lacombe",
+    "email": "customer0440@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0441",
+    "name": "Luce Noël",
+    "email": "customer0441@example.com",
+    "city": "Rabat",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-01-30T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0442",
+    "name": "Aimée Germain",
+    "email": "customer0442@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-05-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0443",
+    "name": "Thierry Jacques",
+    "email": "customer0443@example.com",
+    "city": "Tanger",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0444",
+    "name": "Aurore Nguyen",
+    "email": "customer0444@example.com",
+    "city": "Oujda",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-06-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0445",
+    "name": "Gérard Nguyen",
+    "email": "customer0445@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0446",
+    "name": "Noémi-Audrey Delaunay",
+    "email": "customer0446@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0447",
+    "name": "Jean Louis Le Merle",
+    "email": "customer0447@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0448",
+    "name": "Auguste Gros",
+    "email": "customer0448@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-11-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0449",
+    "name": "Rémy Gros",
+    "email": "customer0449@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0450",
+    "name": "Jérôme Le Petitjean",
+    "email": "customer0450@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-06-24T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0451",
+    "name": "Georges Henry",
+    "email": "customer0451@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-03-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0452",
+    "name": "Gilbert Philippe",
+    "email": "customer0452@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-01-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0453",
+    "name": "Thibaut Brunet",
+    "email": "customer0453@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0454",
+    "name": "Emmanuel Leleu",
+    "email": "customer0454@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-12-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0455",
+    "name": "Susan Faivre",
+    "email": "customer0455@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-04T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0456",
+    "name": "Sophie-Margot Techer",
+    "email": "customer0456@example.com",
+    "city": "Tanger",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-10-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0457",
+    "name": "Clémence Besnard",
+    "email": "customer0457@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-09-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0458",
+    "name": "Noël Pichon",
+    "email": "customer0458@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-03-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0459",
+    "name": "Guillaume Maury de Benard",
+    "email": "customer0459@example.com",
+    "city": "Rabat",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-08-11T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0460",
+    "name": "Arnaude Le Pinto",
+    "email": "customer0460@example.com",
+    "city": "Tanger",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-05-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0461",
+    "name": "Alex Boyer",
+    "email": "customer0461@example.com",
+    "city": "Casablanca",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-02-23T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0462",
+    "name": "Louise Garnier",
+    "email": "customer0462@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-12-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0463",
+    "name": "Thibault Valentin",
+    "email": "customer0463@example.com",
+    "city": "Agadir",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-01-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0464",
+    "name": "Nathalie du Blin",
+    "email": "customer0464@example.com",
+    "city": "Fes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0465",
+    "name": "Alice Lebreton-Masse",
+    "email": "customer0465@example.com",
+    "city": "Marrakech",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-10-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0466",
+    "name": "Isaac du Charrier",
+    "email": "customer0466@example.com",
+    "city": "Meknes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-26T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0467",
+    "name": "Antoine Lebreton",
+    "email": "customer0467@example.com",
+    "city": "Casablanca",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-15T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0468",
+    "name": "Jean Delannoy",
+    "email": "customer0468@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-06-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0469",
+    "name": "Philippe Imbert",
+    "email": "customer0469@example.com",
+    "city": "Oujda",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-10T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0470",
+    "name": "Alphonse Hoarau",
+    "email": "customer0470@example.com",
+    "city": "Fes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-07-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0471",
+    "name": "Sabine Hardy",
+    "email": "customer0471@example.com",
+    "city": "Fes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-03-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0472",
+    "name": "Constance Le Guichard",
+    "email": "customer0472@example.com",
+    "city": "Rabat",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-12-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0473",
+    "name": "Léon Lejeune Le Potier",
+    "email": "customer0473@example.com",
+    "city": "Marrakech",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0474",
+    "name": "Anastasie Lefort Le François",
+    "email": "customer0474@example.com",
+    "city": "Rabat",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-08-14T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0475",
+    "name": "Brigitte Pascal",
+    "email": "customer0475@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-27T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0476",
+    "name": "Lorraine Fleury",
+    "email": "customer0476@example.com",
+    "city": "Oujda",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-06-02T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0477",
+    "name": "Clémence Le Roux de Guillon",
+    "email": "customer0477@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-04-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0478",
+    "name": "Jérôme Ruiz",
+    "email": "customer0478@example.com",
+    "city": "Fes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-05-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0479",
+    "name": "Christelle Valentin",
+    "email": "customer0479@example.com",
+    "city": "Agadir",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-01-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0480",
+    "name": "Honoré Vaillant",
+    "email": "customer0480@example.com",
+    "city": "Oujda",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-06T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0481",
+    "name": "Margot Rodriguez",
+    "email": "customer0481@example.com",
+    "city": "Agadir",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-12-08T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0482",
+    "name": "Bernadette du Grégoire",
+    "email": "customer0482@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-02-28T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0483",
+    "name": "Agnès Étienne",
+    "email": "customer0483@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-09-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0484",
+    "name": "Éric Benoit Le Gosselin",
+    "email": "customer0484@example.com",
+    "city": "Tanger",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-10-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0485",
+    "name": "Élise Jean",
+    "email": "customer0485@example.com",
+    "city": "Agadir",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-07-17T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0486",
+    "name": "Denis Garnier",
+    "email": "customer0486@example.com",
+    "city": "Casablanca",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-04-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0487",
+    "name": "Benoît Guillou de Peltier",
+    "email": "customer0487@example.com",
+    "city": "Meknes",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-10-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0488",
+    "name": "Christelle Godard",
+    "email": "customer0488@example.com",
+    "city": "Meknes",
+    "profile": "Student",
+    "preferences": [
+      "CAT001",
+      "CAT009",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-03T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0489",
+    "name": "Colette Goncalves",
+    "email": "customer0489@example.com",
+    "city": "Tanger",
+    "profile": "Lifestyle",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT010",
+      "CAT011",
+      "CAT012"
+    ],
+    "created_at": "2025-04-19T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0490",
+    "name": "Thierry Gaillard",
+    "email": "customer0490@example.com",
+    "city": "Fes",
+    "profile": "Tech enthusiast",
+    "preferences": [
+      "CAT002",
+      "CAT004",
+      "CAT005",
+      "CAT015"
+    ],
+    "created_at": "2025-11-25T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0491",
+    "name": "Amélie Bouchet",
+    "email": "customer0491@example.com",
+    "city": "Casablanca",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-05-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0492",
+    "name": "Inès Hebert",
+    "email": "customer0492@example.com",
+    "city": "Oujda",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-11-22T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0493",
+    "name": "Lorraine Chrétien du Rey",
+    "email": "customer0493@example.com",
+    "city": "Meknes",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-03-13T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0494",
+    "name": "Isabelle Ruiz-Lelièvre",
+    "email": "customer0494@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-05T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0495",
+    "name": "Julien du Pinto",
+    "email": "customer0495@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-12-21T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0496",
+    "name": "Laurent Gaudin du Renard",
+    "email": "customer0496@example.com",
+    "city": "Marrakech",
+    "profile": "Athlete",
+    "preferences": [
+      "CAT006",
+      "CAT007",
+      "CAT008",
+      "CAT015"
+    ],
+    "created_at": "2025-02-18T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0497",
+    "name": "Thibaut de la Deschamps",
+    "email": "customer0497@example.com",
+    "city": "Fes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-11-16T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0498",
+    "name": "Tristan Leduc",
+    "email": "customer0498@example.com",
+    "city": "Rabat",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-08-29T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0499",
+    "name": "Caroline Mendès",
+    "email": "customer0499@example.com",
+    "city": "Meknes",
+    "profile": "Professional",
+    "preferences": [
+      "CAT001",
+      "CAT002",
+      "CAT013",
+      "CAT014"
+    ],
+    "created_at": "2025-04-07T00:00:00+00:00"
+  },
+  {
+    "customer_id": "C0500",
+    "name": "Chantal Le Perez",
+    "email": "customer0500@example.com",
+    "city": "Meknes",
+    "profile": "Gamer",
+    "preferences": [
+      "CAT001",
+      "CAT003",
+      "CAT004",
+      "CAT013"
+    ],
+    "created_at": "2025-07-26T00:00:00+00:00"
+  }
+]

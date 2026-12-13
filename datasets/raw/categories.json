@@ -1,0 +1,77 @@
+[
+  {
+    "category_id": "CAT001",
+    "name": "Computers",
+    "description": "Products related to Computers"
+  },
+  {
+    "category_id": "CAT002",
+    "name": "Smartphones",
+    "description": "Products related to Smartphones"
+  },
+  {
+    "category_id": "CAT003",
+    "name": "Gaming",
+    "description": "Products related to Gaming"
+  },
+  {
+    "category_id": "CAT004",
+    "name": "Audio",
+    "description": "Products related to Audio"
+  },
+  {
+    "category_id": "CAT005",
+    "name": "Electronics",
+    "description": "Products related to Electronics"
+  },
+  {
+    "category_id": "CAT006",
+    "name": "Clothing",
+    "description": "Products related to Clothing"
+  },
+  {
+    "category_id": "CAT007",
+    "name": "Shoes",
+    "description": "Products related to Shoes"
+  },
+  {
+    "category_id": "CAT008",
+    "name": "Sports",
+    "description": "Products related to Sports"
+  },
+  {
+    "category_id": "CAT009",
+    "name": "Books",
+    "description": "Products related to Books"
+  },
+  {
+    "category_id": "CAT010",
+    "name": "Home",
+    "description": "Products related to Home"
+  },
+  {
+    "category_id": "CAT011",
+    "name": "Kitchen",
+    "description": "Products related to Kitchen"
+  },
+  {
+    "category_id": "CAT012",
+    "name": "Beauty",
+    "description": "Products related to Beauty"
+  },
+  {
+    "category_id": "CAT013",
+    "name": "Accessories",
+    "description": "Products related to Accessories"
+  },
+  {
+    "category_id": "CAT014",
+    "name": "Office",
+    "description": "Products related to Office"
+  },
+  {
+    "category_id": "CAT015",
+    "name": "Smartwatches",
+    "description": "Products related to Smartwatches"
+  }
+]
