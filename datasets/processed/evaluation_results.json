@@ -1,6 +1,9 @@
 {
     "cutoff": "2026-09-01T00:00:00Z",
     "top_k": 10,
+    "hybrid_alpha": 0.5,
+    "training_interactions": 4733,
+    "test_interactions": 971,
     "user_based": {
         "evaluated_customers": 185,
         "precision_at_10": 0.08162162162162162,
@@ -8,7 +11,7 @@
         "f1_at_10": 0.10628027923491647,
         "hit_rate_at_10": 0.5567567567567567,
         "coverage": 0.21580928481806774,
-        "average_execution_ms": 0.5027885248293043
+        "average_execution_ms": 0.5025335891184876
     },
     "item_based": {
         "evaluated_customers": 185,
@@ -17,6 +20,15 @@
         "f1_at_10": 0.0937913452289546,
         "hit_rate_at_10": 0.5297297297297298,
         "coverage": 0.3199498117942284,
-        "average_execution_ms": 3.7819085672585846
+        "average_execution_ms": 3.8373824591257586
+    },
+    "hybrid": {
+        "evaluated_customers": 185,
+        "precision_at_10": 0.07783783783783785,
+        "recall_at_10": 0.16444793944793945,
+        "f1_at_10": 0.1011903735567755,
+        "hit_rate_at_10": 0.5351351351351351,
+        "coverage": 0.23337515683814303,
+        "average_execution_ms": 5.185064669490817
     }
 }

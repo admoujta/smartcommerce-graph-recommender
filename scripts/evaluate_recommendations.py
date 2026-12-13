@@ -11,9 +11,12 @@ from neo4j import GraphDatabase
 
 from backend.algorithms.user_based import recommend_user_based
 from backend.algorithms.item_based import recommend_item_based
+from backend.algorithms.hybrid import recommend_hybrid
 
 
-# Configuration
+# ==========================================
+# CONFIGURATION
+# ==========================================
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -33,6 +36,9 @@ def load_evaluation_data():
     username = os.getenv("NEO4J_USERNAME", "neo4j")
     password = os.getenv("NEO4J_PASSWORD")
     database = os.getenv("NEO4J_DATABASE", "neo4j")
+
+    if not uri or not password:
+        raise RuntimeError("Missing Neo4j configuration")
 
     query = """
     MATCH (c:Customer)-[:PLACED]->
@@ -99,6 +105,7 @@ def load_evaluation_data():
                     test[customer].add(product)
 
     # Keep only available, previously unseen test products
+
     for customer in customers:
 
         test[customer] = {
@@ -215,8 +222,8 @@ def evaluate(algorithm, train, test, products):
         ),
 
         "coverage": (
-            len(recommended_catalog)
-            / available_products
+            len(recommended_catalog) / available_products
+            if available_products else 0.0
         ),
 
         "average_execution_ms": mean(
@@ -237,17 +244,117 @@ def print_results(name, results):
     for key, value in results.items():
 
         if key == "evaluated_customers":
+
             print(f"{key:25}: {value}")
 
         elif key == "average_execution_ms":
+
             print(f"{key:25}: {value:.4f} ms")
 
         else:
+
             print(f"{key:25}: {value * 100:.2f}%")
 
 
 # ==========================================
-# 5. MAIN PROGRAM
+# 5. COMPARE ALL ALGORITHMS
+# ==========================================
+
+def compare_algorithms(all_results):
+
+    print("\n" + "=" * 80)
+    print("ALGORITHM COMPARISON")
+    print("=" * 80)
+
+    print(
+        f"{'Metric':25}"
+        f"{'Jaccard':>15}"
+        f"{'Cosine':>15}"
+        f"{'Hybrid':>15}"
+    )
+
+    print("-" * 80)
+
+    metrics = [
+        "precision_at_10",
+        "recall_at_10",
+        "f1_at_10",
+        "hit_rate_at_10",
+        "coverage",
+        "average_execution_ms"
+    ]
+
+    for metric in metrics:
+
+        values = []
+
+        for algorithm in [
+            "user_based",
+            "item_based",
+            "hybrid"
+        ]:
+
+            value = all_results[algorithm][metric]
+
+            if metric == "average_execution_ms":
+
+                values.append(f"{value:.4f} ms")
+
+            else:
+
+                values.append(f"{value * 100:.2f}%")
+
+        print(
+            f"{metric:25}"
+            f"{values[0]:>15}"
+            f"{values[1]:>15}"
+            f"{values[2]:>15}"
+        )
+
+    print("-" * 80)
+
+    best_precision = max(
+        all_results,
+        key=lambda name:
+        all_results[name]["precision_at_10"]
+    )
+
+    best_recall = max(
+        all_results,
+        key=lambda name:
+        all_results[name]["recall_at_10"]
+    )
+
+    best_f1 = max(
+        all_results,
+        key=lambda name:
+        all_results[name]["f1_at_10"]
+    )
+
+    best_coverage = max(
+        all_results,
+        key=lambda name:
+        all_results[name]["coverage"]
+    )
+
+    fastest = min(
+        all_results,
+        key=lambda name:
+        all_results[name]["average_execution_ms"]
+    )
+
+    print("\nBEST OBSERVED PERFORMANCES")
+    print("-" * 50)
+
+    print(f"Best precision : {best_precision}")
+    print(f"Best recall    : {best_recall}")
+    print(f"Best F1-score  : {best_f1}")
+    print(f"Best coverage  : {best_coverage}")
+    print(f"Fastest        : {fastest}")
+
+
+# ==========================================
+# 6. MAIN PROGRAM
 # ==========================================
 
 def main():
@@ -260,6 +367,7 @@ def main():
     print(f"Temporal cutoff: {CUTOFF}")
     print(f"Customers: {len(train)}")
     print(f"Products: {len(products)}")
+    print(f"Top K: {TOP_K}")
 
     print(
         "Training interactions:",
@@ -279,6 +387,8 @@ def main():
         )
     )
 
+    # Evaluate User-Based Jaccard
+
     print("\n[PHASE 1] Evaluating User-Based Jaccard")
 
     user_results = evaluate(
@@ -287,6 +397,8 @@ def main():
         test,
         products
     )
+
+    # Evaluate Item-Based Cosine
 
     print("\n[PHASE 2] Evaluating Item-Based Cosine")
 
@@ -297,14 +409,59 @@ def main():
         products
     )
 
-    print_results("User-Based Jaccard", user_results)
-    print_results("Item-Based Cosine", item_results)
+    # Evaluate Hybrid Recommendation
+
+    print("\n[PHASE 3] Evaluating Hybrid Recommendation")
+
+    hybrid_results = evaluate(
+        recommend_hybrid,
+        train,
+        test,
+        products
+    )
+
+    # Display individual results
+
+    print_results(
+        "User-Based Jaccard",
+        user_results
+    )
+
+    print_results(
+        "Item-Based Cosine",
+        item_results
+    )
+
+    print_results(
+        "Hybrid Recommendation",
+        hybrid_results
+    )
+
+    # Compare algorithms
+
+    all_results = {
+        "user_based": user_results,
+        "item_based": item_results,
+        "hybrid": hybrid_results
+    }
+
+    compare_algorithms(all_results)
+
+    # Prepare JSON output
 
     output = {
         "cutoff": CUTOFF,
         "top_k": TOP_K,
+        "hybrid_alpha": 0.5,
+        "training_interactions": sum(
+            len(items) for items in train.values()
+        ),
+        "test_interactions": sum(
+            len(items) for items in test.values()
+        ),
         "user_based": user_results,
-        "item_based": item_results
+        "item_based": item_results,
+        "hybrid": hybrid_results
     }
 
     output_dir = ROOT / "datasets" / "processed"
@@ -331,4 +488,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
