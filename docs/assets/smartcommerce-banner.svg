@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="350" viewBox="0 0 1280 350" role="img" aria-labelledby="title desc">
+<title id="title">SmartCommerce — Graph Recommendation Engine</title>
+<desc id="desc">Dark navy technical banner with emerald and cyan typography and a stylized connected graph.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070d19"/><stop offset="1" stop-color="#102a35"/></linearGradient>
+  <linearGradient id="accent" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#59f3b0"/><stop offset="1" stop-color="#45bafa"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#15dca1" stop-opacity=".19"/><stop offset="1" stop-color="#15dca1" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#91b1c4" stroke-opacity=".075" stroke-width="1"/></pattern>
+  <clipPath id="clip"><rect width="1280" height="350" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="1280" height="350" fill="url(#bg)"/>
+<rect width="1280" height="350" fill="url(#grid)"/>
+<ellipse cx="1018" cy="161" rx="310" ry="238" fill="url(#halo)"/>
+<path d="M0 0H1280" stroke="url(#accent)" stroke-width="5"/>
+<path d="M64 51H80V67H64Z M86 51H102V67H86Z M64 73H80V89H64Z" fill="#5aefb0"/><rect x="86" y="73" width="16" height="16" rx="2" fill="#46bafa"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="120" y="76" font-size="14" font-weight="700" letter-spacing="3" fill="#b5c9d8">SMART SYSTEMS / DATA ENGINEERING</text>
+<text x="59" y="163" font-size="76" font-weight="800" letter-spacing="-4" fill="#f5f9ff">Smart<tspan fill="url(#accent)">Commerce</tspan></text>
+<text x="65" y="209" fill="#c6d6e4" font-size="26" font-weight="500">Graph-based recommendation engine</text>
+<text x="65" y="241" fill="#8da8b9" font-size="15">Connecting customer behavior with product intelligence.</text>
+<rect x="64" y="276" width="6" height="6" rx="1" fill="#5af0b0"/>
+<text x="82" y="283" fill="#b7d3d6" font-size="12" font-weight="600" letter-spacing="1.8">NOSQL</text>
+<rect x="167" y="276" width="6" height="6" rx="1" fill="#5af0b0"/>
+<text x="185" y="283" fill="#b7d3d6" font-size="12" font-weight="600" letter-spacing="1.8">GRAPH INTELLIGENCE</text>
+<rect x="375" y="276" width="6" height="6" rx="1" fill="#5af0b0"/>
+<text x="393" y="283" fill="#b7d3d6" font-size="12" font-weight="600" letter-spacing="1.8">EXPLAINABLE AI</text>
+</g>
+<g fill="none" stroke="#82aabb" stroke-opacity=".13">
+<circle cx="1000" cy="166" r="137"/><circle cx="1000" cy="166" r="103"/><circle cx="1000" cy="166" r="65"/><path d="M1000 26V306M850 166H1150"/>
+</g>
+<g stroke="#4cd6bf" stroke-width="2" stroke-opacity=".56" fill="none"><path d="M1000 166L889 84L1084 63L1000 166L1141 147L1100 259L1000 166L907 258L843 177L1000 166M889 84L843 177M907 258L1100 259M1084 63L1141 147"/><path d="M889 84L1141 147M843 177L1100 259" stroke-dasharray="5 7" stroke-opacity=".23"/></g>
+<g fill="#0d2634" stroke="#5cf1b5" stroke-width="2"><circle cx="889" cy="84" r="22"/><circle cx="907" cy="258" r="19"/><circle cx="1141" cy="147" r="24"/></g>
+<g fill="#102b42" stroke="#4bbef9" stroke-width="2"><circle cx="1084" cy="63" r="17"/><circle cx="843" cy="177" r="20"/><circle cx="1100" cy="259" r="23"/></g>
+<g fill="#5cf1b5"><circle cx="889" cy="84" r="6"/><circle cx="907" cy="258" r="5"/><circle cx="1141" cy="147" r="7"/></g>
+<g fill="#4bbef9"><circle cx="1084" cy="63" r="5"/><circle cx="843" cy="177" r="6"/><circle cx="1100" cy="259" r="6"/></g>
+<circle cx="1000" cy="166" r="39" fill="#5cf1b5" fill-opacity=".08" stroke="#5cf1b5" stroke-opacity=".45" stroke-dasharray="3 5"/>
+<circle cx="1000" cy="166" r="29" fill="#112b36" stroke="url(#accent)" stroke-width="3"/>
+<path d="M989 166L997 174L1012 157" stroke="#78f8c5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g fill="#7297aa" font-family="monospace" font-size="11"><text x="855" y="53">USER</text><text x="1111" y="63">PRODUCT</text><text x="1029" y="208">MATCH</text></g>
+<path d="M64 316H1216" stroke="#b0d3e1" stroke-opacity=".2"/>
+<g fill="#7897ab" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="2"><text x="64" y="335">MONGODB  /  NEO4J  /  PYTHON  /  DOCKER</text><text x="1216" y="335" text-anchor="end">ENGINEERING PROJECT  ·  EMSI</text></g>
+</g>
+<rect x=".5" y=".5" width="1279" height="349" rx="20" fill="none" stroke="#6da7ba" stroke-opacity=".32"/>
+</svg>
