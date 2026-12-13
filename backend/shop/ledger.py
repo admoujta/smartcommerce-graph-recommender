@@ -3,6 +3,7 @@
 import hashlib
 import json
 import secrets
+from collections import Counter
 from collections.abc import Callable
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
@@ -11,8 +12,10 @@ from typing import Any
 from fastapi import HTTPException
 from pymongo.errors import DocumentTooLarge, DuplicateKeyError, WriteError
 
+from backend.models.dates import DateRange
 from backend.repositories.connections import Connections
 from backend.repositories.mongo import Document, normalize
+from backend.shop.presentation import apply_presentation, catalog_data
 from backend.shop.models import (
     Account, CatalogEdit, Checkout, DemoStats, Fulfillment, RecommendationSettings, ShopOrder, ShopProduct,
 )
@@ -64,7 +67,7 @@ class ShopLedger:
     def products(self, state: Document | None = None) -> dict[str, ShopProduct]:
         state = self.snapshot() if state is None else state
         academic = self.documents.products.find({}, {"_id": 0})
-        products = {row["product_id"]: normalize(row) for row in academic}
+        products = {row["product_id"]: apply_presentation(normalize(row)) for row in academic}
         for product_id, override in state.get("catalog", {}).items():
             products.setdefault(product_id, {"product_id": product_id, "attributes": {}}).update(override)
         sold = state.get("sold", {})
@@ -76,8 +79,10 @@ class ShopLedger:
     @staticmethod
     def to_product(row: Document, sold: int) -> ShopProduct:
         price = row["price_minor"] if "price_minor" in row else minor(row["price"])
+        brand = catalog_data()["brands"].get(row.get("brand_slug")) or {}
         return ShopProduct.model_validate({
-            **row, "price": price / 100, "price_minor": price, "stock": max(row["stock"] - sold, 0),
+            **row, "brand_name": brand.get("name"),
+            "price": price / 100, "price_minor": price, "stock": max(row["stock"] - sold, 0),
         })
 
     def product(self, product_id: str, state: Document | None = None, *, include_inactive: bool = False) -> ShopProduct:
@@ -86,7 +91,7 @@ class ShopLedger:
         override = state.get("catalog", {}).get(product_id)
         if not source and not override:
             raise HTTPException(404, "Product not found")
-        row = {"product_id": product_id, "attributes": {}, **normalize(source or {}), **(override or {})}
+        row = {**apply_presentation({"product_id": product_id, "attributes": {}, **normalize(source or {})}), **(override or {})}
         product = self.to_product(row, state.get("sold", {}).get(product_id, 0))
         if not product.active and not include_inactive:
             raise HTTPException(404, "Product not found")
@@ -97,14 +102,19 @@ class ShopLedger:
             raise HTTPException(422, "Choose an existing category")
         if not self.documents.brands.find_one({"brand_id": edit.brand_id}, {"_id": 1}):
             raise HTTPException(422, "Choose an existing brand")
+        if edit.brand_slug is not None and edit.brand_slug not in catalog_data()["brands"]:
+            raise HTTPException(422, "Choose an existing storefront brand")
         key = product_id or f"SP{secrets.token_hex(6)}"
 
         def prepare(state: Document) -> tuple[Document, ShopProduct]:
             current = self.product(key, state, include_inactive=True) if product_id else None
             sold = state.get("sold", {}).get(key, 0)
-            override = {**edit.model_dump(), "stock": edit.stock + sold}
+            override = {
+                **edit.model_dump(exclude_none=True), "stock": edit.stock + sold,
+                "published_at": current.published_at if current else datetime.now(timezone.utc),
+            }
             product = self.to_product({
-                "product_id": key, "attributes": current.attributes if current else {}, **override,
+                "product_id": key, "attributes": {}, **(current.model_dump() if current else {}), **override,
             }, sold)
             return {"$set": {f"catalog.{key}": override}}, product
 
@@ -132,7 +142,8 @@ class ShopLedger:
                 if line.quantity > product.stock:
                     raise HTTPException(409, f"Only {product.stock} available for {product.name}")
                 items.append({
-                    **line.model_dump(), "name": product.name, "unit_price_minor": product.price_minor,
+                    **line.model_dump(), "name": product.name, "image": product.image, "variant": product.variant,
+                    "unit_price_minor": product.price_minor,
                 })
                 stock_changes[f"sold.{product.product_id}"] = line.quantity
             order = dict(
@@ -195,12 +206,23 @@ class ShopLedger:
     def set_recommendation_settings(self, settings: RecommendationSettings) -> RecommendationSettings:
         return self.mutate(lambda _: ({"$set": {"recommendation": settings.model_dump(mode="json")}}, settings))
 
-    def stats(self) -> DemoStats:
-        orders = self.orders()
+    def stats(self, period: DateRange | None = None) -> DemoStats:
+        orders = [row for row in self.orders() if not period or period.includes(row["created_at"])]
         completed = [order for order in orders if order["status"] == "completed"]
+        monthly_revenue: Counter[str] = Counter()
+        monthly_orders: Counter[str] = Counter()
+        for row in completed:
+            month = row["created_at"].strftime("%Y-%m")
+            monthly_revenue[month] += row["total_minor"]
+            monthly_orders[month] += 1
         return DemoStats(
             total_orders=len(orders), completed_orders=len(completed),
             revenue_minor=sum(order["total_minor"] for order in completed),
             registered_customers=self.db.accounts.count_documents({"role": "customer"}),
             pending_graph_sync=sum(row.get("synced_revision", 0) != row["revision"] for row in orders),
+            recent_orders=[receipt(row) for row in orders[:6]],
+            monthly_revenue=[
+                {"month": month, "revenue": monthly_revenue[month] / 100, "orders_count": count}
+                for month, count in sorted(monthly_orders.items())
+            ],
         )

@@ -1,19 +1,21 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, Query, Request, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 
 from backend.api.dependencies import Databases
-from backend.models.schemas import Brand, Category, Graph, Page, ProductFilters
+from backend.models.dates import DateRange
+from backend.models.schemas import Category, Graph, Page
 from backend.repositories.mongo import MongoRepository, text_filter
 from backend.shop import catalog
 from backend.shop.auth import Admin, Auth, SignedIn, Shopper, Token, verified_write
 from backend.shop.ledger import ShopLedger, receipt
 from backend.shop.models import (
-    Account, AccountId, AccountUpdate, CatalogEdit, Checkout, Credentials, DemoStats, OrderHistory,
+    Account, AccountId, AccountUpdate, BrandEdit, CatalogEdit, Checkout, CollectionSet, Credentials, DemoStats, DisplayBrand, ManagedReview, OrderHistory,
     ProfileUpdate, PublicReview, RecommendationSettings, Registration, ReviewInput, ShopOrder, ShopOrderId,
-    ShopProduct, ShopProductDetails, ShopProductId, ShopRecommendations,
+    ShopFilters, ShopProduct, ShopProductDetails, ShopProductId, ShopRecommendations,
 )
 from backend.shop.projection import Projection
+from backend.shop.presentation import catalog_data
 
 sessions = APIRouter(prefix="/auth", tags=["Authentication"])
 store = APIRouter(prefix="/shop", tags=["Storefront"])
@@ -58,7 +60,7 @@ def session(account: SignedIn) -> Account:
 
 
 @store.get("/products")
-def shop_products(ledger: Ledger, filters: Annotated[ProductFilters, Query()]) -> Page[ShopProduct]:
+def shop_products(ledger: Ledger, filters: Annotated[ShopFilters, Query()]) -> Page[ShopProduct]:
     return catalog.browse(ledger, filters)
 
 
@@ -68,8 +70,30 @@ def shop_categories(ledger: Ledger) -> list[Category]:
 
 
 @store.get("/brands")
-def shop_brands(ledger: Ledger) -> list[Brand]:
-    return MongoRepository(ledger.documents).references("brands")
+def shop_brands(ledger: Ledger) -> list[DisplayBrand]:
+    return catalog.display_brands(ledger)
+
+
+@store.get("/brands/{slug}")
+def shop_brand(ledger: Ledger, slug: str) -> DisplayBrand:
+    brand = next((item for item in catalog.display_brands(ledger) if item.slug == slug), None)
+    if brand is None:
+        raise HTTPException(404, "Brand not found")
+    return brand
+
+
+@store.get("/presentation")
+def presentation_index() -> dict[str, dict[str, str]]:
+    data = catalog_data()
+    return {
+        key: {"name": row["name"], "image": row["image"], "brand": data["brands"][row["brand_slug"]]["name"]}
+        for key, row in data["products"].items()
+    }
+
+
+@store.get("/collections")
+def shop_collections(ledger: Ledger) -> CollectionSet:
+    return catalog.homepage(ledger)
 
 
 @store.get("/products/{product_id}")
@@ -125,12 +149,30 @@ def update_profile(ledger: Ledger, account: Shopper, payload: ProfileUpdate) -> 
 
 
 @admin.get("/summary")
-def demo_analytics(ledger: Ledger, _: Admin) -> DemoStats:
-    return ledger.stats()
+def demo_analytics(ledger: Ledger, _: Admin, period: Annotated[DateRange, Query()]) -> DemoStats:
+    return ledger.stats(period)
+
+
+@admin.get("/brands")
+def manage_brands(ledger: Ledger, _: Admin) -> list[DisplayBrand]:
+    return catalog.display_brands(ledger, include_empty=True)
+
+
+@admin.get("/brands/{slug}")
+def manage_brand(ledger: Ledger, _: Admin, slug: str) -> DisplayBrand:
+    brand = catalog.brand_profile(ledger, slug)
+    if brand is None:
+        raise HTTPException(404, "Brand not found")
+    return brand
+
+
+@admin.patch("/brands/{slug}", dependencies=write)
+def update_brand(ledger: Ledger, _: Admin, slug: str, payload: BrandEdit) -> DisplayBrand:
+    return catalog.edit_brand(ledger, slug, payload)
 
 
 @admin.get("/products")
-def admin_catalog(ledger: Ledger, _: Admin, filters: Annotated[ProductFilters, Query()]) -> Page[ShopProduct]:
+def admin_catalog(ledger: Ledger, _: Admin, filters: Annotated[ShopFilters, Query()]) -> Page[ShopProduct]:
     return catalog.browse(ledger, filters, admin=True)
 
 
@@ -174,12 +216,38 @@ def manage_customer(auth: Auth, _: Admin, account_id: AccountId, payload: Accoun
 def demo_orders(
     ledger: Ledger, _: Admin, q: Annotated[str, Query(max_length=100)] = "",
     page: Annotated[int, Query(ge=1, le=10000)] = 1,
+    state: Literal["completed", "cancelled"] | None = None,
+    sort: Literal["recent", "oldest", "total"] = "recent",
 ) -> Page[ShopOrder]:
     term = q.strip().casefold()
-    rows = [row for row in ledger.orders() if term in " ".join((row["order_id"], row["recipient"], row["account_id"])).casefold()]
+    rows = [
+        row for row in ledger.orders() if (state is None or row["status"] == state)
+        and term in " ".join((row["order_id"], row["recipient"], row["account_id"])).casefold()
+    ]
+    if sort == "oldest":
+        rows.reverse()
+    elif sort == "total":
+        rows.sort(key=lambda row: row["total_minor"], reverse=True)
     return Page[ShopOrder](
         items=[receipt(row) for row in rows[(page - 1) * 20:page * 20]],
         total=len(rows), page=page, page_size=20,
+    )
+
+
+@admin.get("/reviews")
+def demo_reviews(
+    ledger: Ledger, _: Admin, q: Annotated[str, Query(max_length=100)] = "",
+    rating: Annotated[int | None, Query(ge=1, le=5)] = None,
+    page: Annotated[int, Query(ge=1, le=10000)] = 1,
+) -> Page[ManagedReview]:
+    filters = {"rating": rating} if rating is not None else {}
+    if q.strip():
+        filters.update(text_filter(q.strip(), "author", "comment", "product_id"))
+    collection = ledger.db.reviews
+    rows = collection.find(filters).sort([("created_at", -1), ("_id", 1)]).skip((page - 1) * 20).limit(20)
+    return Page[ManagedReview](
+        items=[ManagedReview(**row, review_id=row["_id"], demo=True) for row in rows],
+        total=collection.count_documents(filters), page=page, page_size=20,
     )
 
 

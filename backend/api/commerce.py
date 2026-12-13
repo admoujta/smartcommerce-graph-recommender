@@ -1,13 +1,16 @@
+from itertools import islice
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query
 
 from backend.api.dependencies import Documents
+from backend.models.dates import DateRange
 from backend.models.schemas import (
     Analytics, Customer, CustomerDetails, CustomerFilters, CustomerId, Order, OrderFilters, OrderId,
     Page, Pagination, Review, ReviewFilters, ReviewId, SearchResult, SearchText,
 )
 from backend.services.analytics import dashboard
+from backend.shop.presentation import catalog_data
 
 router = APIRouter()
 
@@ -60,12 +63,23 @@ def review_details(review_id: ReviewId, repository: Documents):
 
 
 @router.get("/analytics/overview", tags=["Analytics"])
-def analytics(repository: Documents) -> Analytics:
+def analytics(repository: Documents, period: Annotated[DateRange, Query()]) -> Analytics:
     """Revenue and average order value include completed orders only."""
-    return dashboard(repository)
+    return dashboard(repository, period)
 
 
 @router.get("/search", tags=["Search"])
 def search(q: Annotated[SearchText, Query()], repository: Documents) -> list[SearchResult]:
     """Return up to four matches per entity type."""
-    return repository.search(q)
+    results = repository.search(q)
+    products = catalog_data()["products"]
+    found = {item.id for item in results}
+    for item in results:
+        if item.type == "product" and item.id in products:
+            item.label = products[item.id]["name"]
+    novel = (
+        SearchResult(id=key, type="product", label=row["name"])
+        for key, row in products.items()
+        if key not in found and q.casefold() in row["name"].casefold()
+    )
+    return list(islice(novel, 4)) + results

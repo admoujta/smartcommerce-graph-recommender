@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from backend.models.schemas import Algorithm, Brand, Category, Order, Product
+from backend.models.schemas import Algorithm, Category, MonthlyRevenue, Order, Product, ProductFilters
 
 Email = Annotated[str, StringConstraints(
     strip_whitespace=True, to_lower=True, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$",
@@ -71,6 +71,8 @@ class Checkout(Input):
 
 class ReceiptLine(CartLine):
     name: str
+    image: str | None = None
+    variant: dict[str, str] = Field(default_factory=dict)
     unit_price_minor: int
 
 
@@ -100,12 +102,41 @@ class CatalogEdit(Input):
     price_minor: int = Field(ge=0, le=100_000_000)
     stock: int = Field(ge=0, le=1_000_000)
     description: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] = ""
+    description_fr: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] = ""
+    brand_slug: Annotated[str, StringConstraints(max_length=80, pattern=r"^[a-z0-9-]+$")] | None = None
     active: bool = True
+
+
+class ShopFilters(ProductFilters):
+    brand: Annotated[str, StringConstraints(max_length=80, pattern=r"^[a-z0-9-]+$")] | None = None
+
+
+class BrandEdit(Input):
+    en: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=1000)]
+    fr: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=1000)]
+
+
+class DisplayBrand(BaseModel):
+    slug: str
+    name: str
+    description: dict[str, str]
+    logo: str | None = None
+    product_count: int = 0
 
 
 class ShopProduct(Product):
     price_minor: int
     description: str = ""
+    description_fr: str = ""
+    brand_slug: str | None = None
+    brand_name: str | None = None
+    image: str | None = None
+    image_alt: dict[str, str] = Field(default_factory=dict)
+    variant: dict[str, str] = Field(default_factory=dict)
+    specifications: dict[str, dict[str, str]] = Field(default_factory=dict)
+    average_rating: float | None = None
+    reviews_count: int = 0
+    published_at: datetime | None = None
     active: bool = True
 
 
@@ -118,11 +149,13 @@ class PublicReview(BaseModel):
     demo: bool
 
 
+class ManagedReview(PublicReview):
+    product_id: str
+
+
 class ShopProductDetails(ShopProduct):
     category: Category | None
-    brand: Brand | None
-    average_rating: float | None
-    reviews_count: int
+    brand: DisplayBrand | None
     reviews: list[PublicReview]
 
 
@@ -148,3 +181,11 @@ class DemoStats(BaseModel):
     revenue_minor: int
     registered_customers: int
     pending_graph_sync: int
+    recent_orders: list[ShopOrder] = Field(default_factory=list)
+    monthly_revenue: list[MonthlyRevenue] = Field(default_factory=list)
+
+
+class CollectionSet(BaseModel):
+    featured: list[ShopProduct]
+    best_sellers: list[ShopProduct]
+    new_arrivals: list[ShopProduct]

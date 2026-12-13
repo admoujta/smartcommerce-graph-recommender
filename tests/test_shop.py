@@ -93,6 +93,10 @@ def test_authenticated_checkout_graph_update_and_academic_isolation(shop):
     assert shop.post("/api/auth/register", headers=WRITE, json=other).status_code == 201
     assert shop.get(f"/api/shop/orders/{order['order_id']}").status_code == 404
     assert shop.post("/api/auth/login", headers=WRITE, json=ADMIN).status_code == 200
+    assert shop.get("/api/admin/reviews?rating=4").json()["items"][0]["product_id"] == "P0001"
+    demo = shop.get("/api/admin/summary").json()
+    assert demo["recent_orders"][0]["order_id"] == order["order_id"]
+    assert sum(row["orders_count"] for row in demo["monthly_revenue"]) == 1
     assert shop.get("/api/graph/stats").json()["nodes"] == 4855
     assert shop.get("/api/graph/stats").json()["relationships"] == 19519
     assert shop.get("/api/products/P0001").json()["stock"] == before["stock"]
@@ -163,3 +167,25 @@ def test_saved_checkout_recovers_after_graph_outage(shop):
     projection.process_pending()
     assert shop.get(f"/api/shop/orders/{order['order_id']}").json()["graph_synced"] is True
     assert shop.get("/api/shop/recommendations").json()["strategy"] == "personalized"
+
+
+@pytest.mark.integration
+@LIVE
+def test_presentation_search_brands_collections_and_dates(shop):
+    catalog = shop.get("/api/shop/products?brand=lenovo")
+    assert catalog.status_code == 200
+    assert all(item["brand_name"] == "Lenovo" for item in catalog.json()["items"])
+    product = shop.get("/api/shop/products/P0001").json()
+    assert product["name"] == "Lenovo ThinkPad T14 Gen 5"
+    assert product["description_fr"] and product["image"].endswith("p0001.webp")
+    assert product["reviews_count"] > 0
+    brand = shop.get("/api/shop/brands/lenovo").json()
+    assert brand["product_count"] == catalog.json()["total"]
+    assert all(shop.get("/api/shop/collections").json().values())
+
+    assert shop.patch("/api/admin/brands/lenovo", headers=WRITE, json={"en": "Test profile", "fr": "Fiche de test"}).status_code == 401
+    assert shop.post("/api/auth/login", headers=WRITE, json=ADMIN).status_code == 200
+    assert shop.patch("/api/admin/brands/lenovo", headers=WRITE, json={"en": "Test profile", "fr": "Fiche de test"}).status_code == 200
+    assert shop.get("/api/shop/brands/lenovo").json()["description"]["fr"] == "Fiche de test"
+    assert shop.get("/api/analytics/overview?start=2026-09-01&end=2026-09-30").json()["completed_orders"] == 127
+    assert shop.get("/api/analytics/overview?start=2026-09-30&end=2026-09-01").status_code == 422

@@ -5,23 +5,29 @@ from fastapi import HTTPException
 from neo4j import Query
 
 from backend.algorithms.graph_data import read_graph_data
-from backend.models.schemas import Brand, Category, Page, ProductFilters
+from backend.models.schemas import Category, Page
 from backend.repositories.connections import Connections
 from backend.repositories.mongo import MongoRepository
 from backend.services.recommendations import rank
 from backend.shop.ledger import ShopLedger
-from backend.shop.models import Account, PublicReview, ReviewInput, ShopProduct, ShopProductDetails, ShopRecommendations
+from backend.shop.models import (
+    Account, BrandEdit, CollectionSet, DisplayBrand, PublicReview, ReviewInput, ShopFilters, ShopProduct,
+    ShopProductDetails, ShopRecommendations,
+)
+from backend.shop.presentation import catalog_data
 
 
-def browse(ledger: ShopLedger, params: ProductFilters, *, admin: bool = False) -> Page[ShopProduct]:
+def browse(ledger: ShopLedger, params: ShopFilters, *, admin: bool = False) -> Page[ShopProduct]:
     text = (params.q or "").casefold()
     items = []
     for item in ledger.products().values():
         if not admin and not item.active:
             continue
-        if text not in " ".join((item.name, item.product_id, item.description)).casefold():
+        if text not in " ".join((item.name, item.product_id, item.description, item.description_fr, item.brand_name or "", *item.variant.values())).casefold():
             continue
         if params.category_id and item.category_id != params.category_id:
+            continue
+        if params.brand and item.brand_slug != params.brand:
             continue
         if params.brand_id and item.brand_id != params.brand_id:
             continue
@@ -39,7 +45,7 @@ def browse(ledger: ShopLedger, params: ProductFilters, *, admin: bool = False) -
         items.sort(key=lambda item: getattr(item, params.sort), reverse=params.direction == "desc")
     start = (params.page - 1) * params.page_size
     return Page[ShopProduct](
-        items=items[start:start + params.page_size], total=len(items), page=params.page, page_size=params.page_size,
+        items=with_ratings(ledger, items[start:start + params.page_size]), total=len(items), page=params.page, page_size=params.page_size,
     )
 
 
@@ -47,7 +53,7 @@ def details(ledger: ShopLedger, product_id: str) -> ShopProductDetails:
     product = ledger.product(product_id)
     repository = MongoRepository(ledger.documents)
     category = repository.get("categories", "category_id", product.category_id)
-    brand = repository.get("brands", "brand_id", product.brand_id)
+    brand = brand_profile(ledger, product.brand_slug)
     match = {"product_id": product_id}
     reviews = [
         PublicReview(
@@ -65,8 +71,9 @@ def details(ledger: ShopLedger, product_id: str) -> ShopProductDetails:
     )
     reviews.sort(key=lambda item: item.created_at.timestamp() if item.created_at else 0, reverse=True)
     return ShopProductDetails(
-        **product.model_dump(), category=Category.model_validate(category) if category else None,
-        brand=Brand.model_validate(brand) if brand else None,
+        **product.model_dump(exclude={"average_rating", "reviews_count"}),
+        category=Category.model_validate(category) if category else None,
+        brand=brand,
         average_rating=round(sum(review.rating for review in reviews) / len(reviews), 2) if reviews else None,
         reviews_count=len(reviews), reviews=reviews[:50],
     )
@@ -123,11 +130,11 @@ def recommended(connections: Connections, *, account: Account | None = None, pro
         )
         if co_purchases:
             ids = sorted(co_purchases, key=lambda key: (-co_purchases[key], -popularity[key], key))
-            return ShopRecommendations(strategy="co_purchase", items=[active[key] for key in ids[:limit]])
+            return ShopRecommendations(strategy="co_purchase", items=with_ratings(ledger, [active[key] for key in ids[:limit]]))
         candidates = (item for key, item in active.items() if key != product_id and item.category_id == product.category_id)
-        return ShopRecommendations(strategy="category", items=sorted(
+        return ShopRecommendations(strategy="category", items=with_ratings(ledger, sorted(
             candidates, key=lambda item: (-popularity[item.product_id], item.product_id),
-        )[:limit])
+        )[:limit]))
 
     seen: set[str] = set()
     if account:
@@ -140,8 +147,82 @@ def recommended(connections: Connections, *, account: Account | None = None, pro
             if ranked.items:
                 return ShopRecommendations(
                     strategy="personalized", algorithm=settings.algorithm,
-                    items=[active[item.product_id] for item in ranked.items],
+                    items=with_ratings(ledger, [active[item.product_id] for item in ranked.items]),
                 )
 
     keys = sorted(active.keys() - seen, key=lambda key: (-popularity[key], key))
-    return ShopRecommendations(strategy="popular", items=[active[key] for key in keys[:limit]])
+    return ShopRecommendations(strategy="popular", items=with_ratings(ledger, [active[key] for key in keys[:limit]]))
+
+
+def with_ratings(ledger: ShopLedger, items: list[ShopProduct]) -> list[ShopProduct]:
+    if not items:
+        return items
+    identifiers = [item.product_id for item in items]
+    totals: Counter[str] = Counter()
+    counts: Counter[str] = Counter()
+    for source in (ledger.documents.reviews, ledger.db.reviews):
+        for row in source.aggregate([
+            {"$match": {"product_id": {"$in": identifiers}}},
+            {"$group": {"_id": "$product_id", "total": {"$sum": "$rating"}, "count": {"$sum": 1}}},
+        ]):
+            totals[row["_id"]] += row["total"]
+            counts[row["_id"]] += row["count"]
+    return [
+        item.model_copy(update={"average_rating": round(totals[item.product_id] / counts[item.product_id], 2),
+                                "reviews_count": counts[item.product_id]})
+        if counts[item.product_id] else item
+        for item in items
+    ]
+
+
+def brand_profile(ledger: ShopLedger, slug: str | None) -> DisplayBrand | None:
+    entry = catalog_data()["brands"].get(slug)
+    if not entry:
+        return None
+    updates = ledger.db.brand_profiles.find_one({"_id": slug}) or {}
+    return DisplayBrand.model_validate({**entry, **updates})
+
+
+def display_brands(ledger: ShopLedger, *, include_empty: bool = False) -> list[DisplayBrand]:
+    counts = Counter(item.brand_slug for item in ledger.products().values() if item.active)
+    overrides = {row["_id"]: row for row in ledger.db.brand_profiles.find({})}
+    return [
+        DisplayBrand.model_validate({**brand, **overrides.get(slug, {}), "product_count": counts[slug]})
+        for slug, brand in catalog_data()["brands"].items()
+        if include_empty or counts[slug]
+    ]
+
+
+def edit_brand(ledger: ShopLedger, slug: str, edit: BrandEdit) -> DisplayBrand:
+    entry = catalog_data()["brands"].get(slug)
+    if entry is None:
+        raise HTTPException(404, "Brand not found")
+    description = edit.model_dump()
+    ledger.db.brand_profiles.update_one({"_id": slug}, {"$set": {"description": description}}, upsert=True)
+    return DisplayBrand.model_validate({**entry, "description": description})
+
+
+def homepage(ledger: ShopLedger) -> CollectionSet:
+    active = {item.product_id: item for item in ledger.products().values() if item.active and item.stock > 0}
+    sold = Counter({
+        row["_id"]: row["sold"]
+        for row in ledger.documents.orders.aggregate([
+            {"$match": {"status": "completed"}},
+            {"$unwind": "$items"},
+            {"$group": {"_id": "$items.product_id", "sold": {"$sum": "$items.quantity"}}},
+        ])
+    })
+    for order in ledger.orders():
+        if order["status"] == "completed":
+            sold.update({line["product_id"]: line["quantity"] for line in order["items"]})
+
+    featured = [active[key] for key in ("P0001", "P0004", "P0007", "P0008") if key in active]
+    bestseller_ids = [key for key in sorted(sold, key=lambda key: (-sold[key], key)) if key in active]
+    newest = sorted(active.values(), key=lambda item: (
+        item.published_at.timestamp() if item.published_at else 0, item.product_id,
+    ), reverse=True)
+    return CollectionSet(
+        featured=with_ratings(ledger, featured),
+        best_sellers=with_ratings(ledger, [active[key] for key in bestseller_ids[:4]]),
+        new_arrivals=with_ratings(ledger, newest[:4]),
+    )

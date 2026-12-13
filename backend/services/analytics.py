@@ -1,3 +1,4 @@
+from backend.models.dates import DateRange
 from backend.models.schemas import Analytics
 from backend.repositories.mongo import MongoRepository, normalize
 
@@ -9,9 +10,12 @@ PRODUCT_NAME = [
 ]
 
 
-def dashboard(repository: MongoRepository) -> Analytics:
+def dashboard(repository: MongoRepository, period: DateRange | None = None) -> Analytics:
     db = repository.db
+    bounds = period.mongo() if period else {}
+    window = [{"$match": {"created_at": bounds}}] if bounds else []
     orders = next(db.orders.aggregate([
+        *window,
         {"$facet": {
             "statuses": [
                 {"$group": {"_id": "$status", "count": {"$sum": 1}}},
@@ -51,6 +55,7 @@ def dashboard(repository: MongoRepository) -> Analytics:
     statuses.update((record["_id"], record["count"]) for record in orders["statuses"])
     sales = orders["sales"][0] if orders["sales"] else {}
     ratings = list(db.reviews.aggregate([
+        *window,
         {"$group": {"_id": "$product_id", "average_rating": {"$avg": "$rating"}, "reviews_count": {"$sum": 1}}},
         {"$match": {"reviews_count": {"$gte": 5}}},
         {"$sort": {"average_rating": -1, "reviews_count": -1, "_id": 1}},
