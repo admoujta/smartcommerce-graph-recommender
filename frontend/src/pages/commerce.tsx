@@ -44,7 +44,7 @@ export function Customers() {
           <thead><tr><th scope="col">Customer</th><th scope="col">Email</th><th scope="col">City</th><th scope="col">Profile</th><th scope="col">Joined</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.customer_id}>
             <td><div className="product-cell"><span className="initials">{initials(item.name)}</span><div>
-              <Link className="row-primary" to={`/customers/${item.customer_id}`}>{item.name}</Link><small>{item.customer_id}</small>
+              <Link className="row-primary" to={`/admin/customers/${item.customer_id}`}>{item.name}</Link><small>{item.customer_id}</small>
             </div></div></td>
             <td>{item.email}</td><td>{item.city ?? '—'}</td><td>{item.profile ? <Badge variant="secondary">{item.profile}</Badge> : '—'}</td><td>{date(item.created_at)}</td>
           </tr>)}</tbody>
@@ -59,8 +59,8 @@ function OrdersTable({ orders, showCustomer = true }: { orders: Order[]; showCus
   return <div className="table-wrap"><table className="data-table">
     <thead><tr><th scope="col">Order</th>{showCustomer && <th scope="col">Customer</th>}<th scope="col">Date</th><th scope="col">Status</th><th scope="col" className="numeric">Units</th><th scope="col" className="numeric">Total</th></tr></thead>
     <tbody>{orders.map((order) => <tr key={order.order_id}>
-      <td><Link className="row-primary" to={`/orders/${order.order_id}`}>{order.order_id}</Link></td>
-      {showCustomer && <td><Link className="row-primary" to={`/customers/${order.customer_id}`}>{order.customer_id}</Link></td>}
+      <td><Link className="row-primary" to={`/admin/orders/${order.order_id}`}>{order.order_id}</Link></td>
+      {showCustomer && <td><Link className="row-primary" to={`/admin/customers/${order.customer_id}`}>{order.customer_id}</Link></td>}
       <td>{date(order.created_at)}</td><td><OrderBadge status={order.status} /></td>
       <td className="numeric">{number(order.items.reduce((count, item) => count + item.quantity, 0))}</td>
       <td className="numeric">{currency(order.total)}</td>
@@ -80,7 +80,7 @@ export function CustomerPage() {
     <PageHeader title={customer.data?.name ?? 'Customer details'} description={customerId}>
       {customer.data && <>
         <GraphLink type="customer" id={customerId} />
-        <Link to={`/recommendations?customer=${encodeURIComponent(customerId)}`} className="primary-link"><Sparkles size={16} />Recommendations</Link>
+        <Link to={`/admin/recommendations?customer=${encodeURIComponent(customerId)}`} className="primary-link"><Sparkles size={16} />Recommendations</Link>
       </>}
     </PageHeader>
     <DataState query={customer} label="Loading customer">{(data) => <>
@@ -95,13 +95,13 @@ export function CustomerPage() {
           ]} />
         </Panel>
       </div>
-      <Panel title="Purchase history" description="Completed orders" action={<Link to={`/orders?customer_id=${customerId}`} className="text-link">All orders <ArrowRight size={14} /></Link>}>
+      <Panel title="Purchase history" description="Completed orders" action={<Link to={`/admin/orders?customer_id=${customerId}`} className="text-link">All orders <ArrowRight size={14} /></Link>}>
         <DataState query={history} label="Loading purchase history">{(result) => <>
           {result.items.length ? <OrdersTable orders={result.items} showCustomer={false} /> : <Empty title="No completed purchases" />}
           <Pagination page={result} onPage={(next) => update('page', String(next))} />
         </>}</DataState>
       </Panel>
-      <Link className="outline-link detail-footer" to={`/reviews?customer_id=${customerId}`}><MessageSquare size={16} />Customer reviews</Link>
+      <Link className="outline-link detail-footer" to={`/admin/reviews?customer_id=${customerId}`}><MessageSquare size={16} />Customer reviews</Link>
     </>}</DataState>
   </>
 }
@@ -140,7 +140,7 @@ export function OrderPage() {
       <Panel title="Order summary">
         <Facts values={[
           ['Status', <OrderBadge key="order-status" status={data.status} />],
-          ['Customer', <Link key="order-customer" className="row-primary" to={`/customers/${data.customer_id}`}>{data.customer_id}</Link>],
+          ['Customer', <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
           ['Total', currency(data.total)],
         ]} />
       </Panel>
@@ -148,7 +148,7 @@ export function OrderPage() {
         <div className="table-wrap"><table className="data-table">
           <thead><tr><th scope="col">Product</th><th scope="col" className="numeric">Quantity</th><th scope="col" className="numeric">Unit price</th><th scope="col" className="numeric">Subtotal</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.product_id}>
-            <td><Link className="row-primary" to={`/products/${item.product_id}`}>{item.product_id}</Link></td>
+            <td><Link className="row-primary" to={`/admin/products/${item.product_id}`}>{item.product_id}</Link></td>
             <td className="numeric">{number(item.quantity)}</td><td className="numeric">{currency(item.price)}</td>
             <td className="numeric">{currency(item.quantity * item.price)}</td>
           </tr>)}</tbody>
@@ -179,9 +179,9 @@ export function Reviews() {
         {data.items.length ? <div className="table-wrap"><table className="data-table">
           <thead><tr><th scope="col">Review</th><th scope="col">Product</th><th scope="col">Customer</th><th scope="col">Rating</th><th scope="col">Date</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.review_id}>
-            <td><Link className="row-primary" to={`/reviews/${item.review_id}`}>{item.comment ?? item.review_id}</Link><small>{item.review_id}</small></td>
-            <td><Link className="row-primary" to={`/products/${item.product_id}`}>{item.product_id}</Link></td>
-            <td><Link className="row-primary" to={`/customers/${item.customer_id}`}>{item.customer_id}</Link></td>
+            <td><Link className="row-primary" to={`/admin/reviews/${item.review_id}`}>{item.comment ?? item.review_id}</Link><small>{item.review_id}</small></td>
+            <td><Link className="row-primary" to={`/admin/products/${item.product_id}`}>{item.product_id}</Link></td>
+            <td><Link className="row-primary" to={`/admin/customers/${item.customer_id}`}>{item.customer_id}</Link></td>
             <td><Rating value={item.rating} /></td><td>{date(item.created_at)}</td>
           </tr>)}</tbody>
         </table></div> : <Empty title="No matching reviews" description="Try a different search or rating." />}
@@ -200,8 +200,8 @@ export function ReviewPage() {
     </PageHeader>
     <DataState query={query} label="Loading review">{(data) => <Panel title="Review information">
       <Facts values={[
-        ['Product', <Link key="review-product" className="row-primary" to={`/products/${data.product_id}`}>{data.product_id}</Link>],
-        ['Customer', <Link key="order-customer" className="row-primary" to={`/customers/${data.customer_id}`}>{data.customer_id}</Link>],
+        ['Product', <Link key="review-product" className="row-primary" to={`/admin/products/${data.product_id}`}>{data.product_id}</Link>],
+        ['Customer', <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
         ['Rating', <Rating key="review-rating" value={data.rating} />], ['Date', date(data.created_at)], ['Comment', data.comment ?? '—'],
       ]} />
     </Panel>}</DataState>

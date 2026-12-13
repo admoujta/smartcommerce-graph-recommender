@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  Activity, ArrowUpRight, BarChart3, ChevronRight, CircleHelp, Database, LayoutDashboard,
-  Menu, MessageSquare, Moon, Network, Package, PanelLeftClose, PanelLeftOpen,
+  Activity, ArrowUpRight, BarChart3, ClipboardList, ChevronRight, CircleHelp, Database, LayoutDashboard,
+  LogOut, Menu, MessageSquare, Moon, Network, Package, PanelLeftClose, PanelLeftOpen, Store, UserRoundCog,
   Search, ShoppingCart, Sparkles, Sun, Users, Waypoints,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -13,37 +13,43 @@ import { entityHref, entityIcons } from '@/lib/entities'
 import { queryPath, useApi, useDebouncedValue } from '@/lib/api'
 import { titleCase } from '@/lib/format'
 import type { SearchResult, SystemHealth } from '@/lib/types'
+import { useSignOut } from '@/store/use-session'
 
 const navigation = [
-  { section: 'Workspace', items: [
-    { label: 'Overview', path: '/', icon: LayoutDashboard },
-    { label: 'Product Catalog', path: '/products', icon: Package },
-    { label: 'Customers', path: '/customers', icon: Users },
-    { label: 'Orders', path: '/orders', icon: ShoppingCart },
-    { label: 'Reviews', path: '/reviews', icon: MessageSquare },
+  { section: 'Store Operations', items: [
+    { label: 'Overview', path: '/admin', icon: LayoutDashboard },
+    { label: 'Manage products', path: '/admin/store/products', icon: Store },
+    { label: 'Manage shoppers', path: '/admin/store/customers', icon: UserRoundCog },
+    { label: 'Manage live orders', path: '/admin/store/orders', icon: ClipboardList },
+  ] },
+  { section: 'Academic Dataset', items: [
+    { label: 'Product Catalog', path: '/admin/products', icon: Package },
+    { label: 'Customers', path: '/admin/customers', icon: Users },
+    { label: 'Orders', path: '/admin/orders', icon: ShoppingCart },
+    { label: 'Reviews', path: '/admin/reviews', icon: MessageSquare },
   ] },
   { section: 'Intelligence', items: [
-    { label: 'Recommendation Engine', path: '/recommendations', icon: Sparkles },
-    { label: 'Graph Explorer', path: '/graph', icon: Network },
-    { label: 'Algorithm Comparison', path: '/algorithms', icon: BarChart3 },
+    { label: 'Recommendation Engine', path: '/admin/recommendations', icon: Sparkles },
+    { label: 'Graph Explorer', path: '/admin/graph', icon: Network },
+    { label: 'Algorithm Comparison', path: '/admin/algorithms', icon: BarChart3 },
   ] },
   { section: 'Operations', items: [
-    { label: 'Database Performance', path: '/performance', icon: Database },
-    { label: 'System Health', path: '/system', icon: Activity },
+    { label: 'Database Performance', path: '/admin/performance', icon: Database },
+    { label: 'System Health', path: '/admin/system', icon: Activity },
   ] },
 ]
 const routes = navigation.flatMap((group) => group.items)
 
 function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
   return <>
-    <Link to="/" className="brand" onClick={onNavigate} aria-label="SmartCommerce overview">
+    <Link to="/admin" className="brand" onClick={onNavigate} aria-label="SmartCommerce overview">
       <span className="brand-mark"><Waypoints size={21} strokeWidth={2.4} /></span>
-      {!collapsed && <span><strong>SmartCommerce</strong><small>Commerce intelligence</small></span>}
+      {!collapsed && <span><strong>SmartCommerce</strong><small>Administration</small></span>}
     </Link>
     <nav className="navigation" aria-label="Main navigation">
       {navigation.map(({ section, items }) => <div key={section} className="nav-group">
         {!collapsed && <div className="nav-label">{section}</div>}
-        {items.map(({ label, path, icon: Icon }) => <NavLink key={path} to={path} end={path === '/'}
+        {items.map(({ label, path, icon: Icon }) => <NavLink key={path} to={path} end={path === '/admin'}
           onClick={onNavigate} title={collapsed ? label : undefined} aria-label={label}
           className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
           <Icon size={17} strokeWidth={1.8} />{!collapsed && <span>{label}</span>}
@@ -51,6 +57,9 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
       </div>)}
     </nav>
     <div className="sidebar-bottom">
+      <Link to="/" className="nav-item" title="Storefront" aria-label="Storefront" onClick={onNavigate}>
+        <Store size={17} />{!collapsed && <><span>Storefront</span><ArrowUpRight size={13} className="ml-auto" /></>}
+      </Link>
       <a href="/docs" target="_blank" rel="noreferrer" className="nav-item" title="API documentation" aria-label="API documentation">
         <CircleHelp size={17} />{!collapsed && <><span>API documentation</span><ArrowUpRight size={13} className="ml-auto" /></>}
       </a>
@@ -103,9 +112,10 @@ export function Layout() {
   })
   const [search, setSearch] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const logout = useSignOut()
   const health = useApi<SystemHealth>('/health', { poll: 30000, health: true })
-  const parent = routes.find((item) => item.path === '/' ? pathname === '/' : pathname.startsWith(item.path))
-  const detail = parent && pathname !== parent.path ? pathname.split('/')[2] : null
+  const parent = routes.find((item) => item.path === '/admin' ? pathname === '/admin' : pathname === item.path || pathname.startsWith(item.path + '/'))
+  const detail = parent && pathname !== parent.path ? pathname.slice(parent.path.length + 1) : null
   const status = health.isPending ? 'Checking systems' : health.data?.status === 'ok' ? 'Systems operational' : 'Check system health'
 
   useEffect(() => {
@@ -145,7 +155,7 @@ export function Layout() {
           <Button className="mobile-toggle" variant="ghost" size="icon" onClick={() => setMobile(true)} aria-label="Open navigation"><Menu /></Button>
           <div className="topbar-separator" />
           <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <Link to="/" className="breadcrumb-root">Workspace</Link>
+            <Link to="/admin" className="breadcrumb-root">Workspace</Link>
             <ChevronRight size={13} aria-hidden="true" className="breadcrumb-root" />
             {detail && parent ? <><Link to={parent.path}>{parent.label}</Link><ChevronRight size={13} aria-hidden="true" /><span aria-current="page">{detail}</span></>
               : <span aria-current="page">{parent?.label ?? 'Page not found'}</span>}
@@ -155,13 +165,14 @@ export function Layout() {
           <button className="global-trigger" aria-label="Open global search" onClick={() => setSearch(true)}>
             <Search size={16} /><span>Search records</span><kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
           </button>
-          <Link to="/system" className={`topbar-health ${health.data?.status === 'ok' ? 'healthy' : ''}`} title={status}>
+          <Link to="/admin/system" className={`topbar-health ${health.data?.status === 'ok' ? 'healthy' : ''}`} title={status}>
             <span className="status-dot" /><span>{status}</span>
           </Link>
+          <Button variant="ghost" size="icon" aria-label="Sign out of administration" disabled={logout.isPending} onClick={() => logout.mutate()}><LogOut /></Button>
           <Button variant="ghost" size="icon" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</Button>
         </div>
       </header>
-      <main id="main-content" tabIndex={-1} className="main"><Outlet /></main>
+      <main id="main-content" tabIndex={-1} className="main">{logout.error && <ErrorState error={logout.error} />}<Outlet /></main>
     </div>
     <Dialog open={mobile} onOpenChange={setMobile}>
       <DialogContent className="mobile-nav">

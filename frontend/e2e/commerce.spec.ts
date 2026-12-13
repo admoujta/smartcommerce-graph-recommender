@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test'
+import { adminLogin, hasAdmin } from './auth'
+
+test.skip(!hasAdmin, 'Set browser test administrator credentials')
 
 test('displays real business metrics and navigates the catalog and global search', async ({ page }) => {
-  await page.goto('/')
+  await adminLogin(page)
   await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible()
   await expect(page.getByText('1,500', { exact: true }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Revenue over time' })).toBeVisible()
@@ -33,15 +36,15 @@ test('displays real business metrics and navigates the catalog and global search
 test('runs hybrid recommendations and explores Neo4j evidence', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  await page.goto('/recommendations?customer=C0001')
+  await adminLogin(page, '/admin/recommendations?customer=C0001')
   await expect(page.getByRole('radio', { name: /Jaccard/ })).toBeChecked()
   await expect(page.getByText('Ranking score').first()).toBeVisible()
   await page.getByRole('radio', { name: 'Hybrid' }).click()
   await expect(page.getByRole('radio', { name: 'Hybrid' })).toBeChecked()
-  const slider = page.getByRole('slider', { name: 'Jaccard weight' })
+  const slider = page.getByRole('slider', { name: 'Jaccard weight', exact: true })
   await slider.focus()
   await slider.press('ArrowRight')
-  await expect(page.getByText('55%', { exact: true })).toBeVisible()
+  await expect(slider).toHaveAttribute('aria-valuenow', '0.55')
   await expect(page.getByRole('link', { name: 'View paths' }).first()).toHaveAttribute('href', /algorithm=hybrid&alpha=0.55/)
   await page.getByText('Why this product?', { exact: true }).first().click()
   await expect(page.getByRole('heading', { name: 'Products bought together' }).first()).toBeVisible()
@@ -60,7 +63,7 @@ test('runs hybrid recommendations and explores Neo4j evidence', async ({ page })
 })
 
 test('browses customer history, orders, reviews, and experiment results', async ({ page }) => {
-  await page.goto('/customers/C0001')
+  await adminLogin(page, '/admin/customers/C0001')
   await expect(page.getByRole('heading', { name: 'Purchase history' })).toBeVisible()
   await page.getByRole('link', { name: 'All orders' }).click()
   await expect(page.getByRole('button', { name: 'Clear customer C0001' })).toBeVisible()
@@ -90,7 +93,7 @@ test('browses customer history, orders, reviews, and experiment results', async 
 
 test('supports mobile navigation, dark mode, and an empty state', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/')
+  await adminLogin(page)
   await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible()
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390)
   await page.getByRole('button', { name: 'Switch to dark mode' }).click()

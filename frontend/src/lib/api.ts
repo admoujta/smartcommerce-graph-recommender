@@ -26,6 +26,27 @@ export class ApiError extends Error {
   }
 }
 
+export async function apiRequest<T>(path: string, options: RequestInit = {}, health = false): Promise<T> {
+  const headers = new Headers(options.headers)
+  headers.set('Accept', 'application/json')
+  if (options.method && options.method !== 'GET') {
+    headers.set('Content-Type', 'application/json')
+    headers.set('X-SmartCommerce-Action', '1')
+  }
+  const response = await fetch(`/api${path}`, { ...options, headers, credentials: 'same-origin' })
+  if (response.status === 204) return undefined as T
+  const body = await response.json().catch(() => null)
+  if ((!response.ok && !(health && response.status === 503 && body?.status === 'degraded')) || !body) {
+    let message = typeof body?.detail === 'string' ? body.detail : null
+    if (response.status === 422) {
+      const detail = body?.detail?.[0]?.msg
+      message = typeof detail === 'string' ? detail.replace(/^Value error, /, '') : 'Check the entered values and try again.'
+    }
+    throw new ApiError(response.status, message ?? 'The API could not complete this request.')
+  }
+  return body as T
+}
+
 export function useApi<T>(
   path: string,
   { enabled = true, poll, health = false }: { enabled?: boolean; poll?: number; health?: boolean } = {},
@@ -34,19 +55,7 @@ export function useApi<T>(
     queryKey: [path],
     enabled,
     refetchInterval: poll,
-    queryFn: async ({ signal }) => {
-      const response = await fetch(`/api${path}`, { signal, headers: { Accept: 'application/json' } })
-      const body = await response.json().catch(() => null)
-      if ((!response.ok && !(health && response.status === 503 && body?.status === 'degraded')) || !body) {
-        let message = typeof body?.detail === 'string' ? body.detail : null
-        if (response.status === 422) {
-          const detail = body?.detail?.[0]?.msg
-          message = typeof detail === 'string' ? detail.replace(/^Value error, /, '') : 'Check the selected filters and try again.'
-        }
-        throw new ApiError(response.status, message ?? 'The API could not complete this request.')
-      }
-      return body as T
-    },
+    queryFn: ({ signal }) => apiRequest<T>(path, { signal }, health),
     retry: (count, error) => count < 1 && (!(error instanceof ApiError) || error.status >= 500),
   })
 }

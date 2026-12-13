@@ -69,7 +69,7 @@ export function ProductCatalog() {
           {data.items.length ? <div className="table-wrap"><table className="data-table">
             <thead><tr><th scope="col">Product</th><th scope="col">Category</th><th scope="col">Brand</th><th scope="col" className="numeric">Price</th><th scope="col">Inventory</th></tr></thead>
             <tbody>{data.items.map((item) => <tr key={item.product_id}>
-              <td><div className="product-cell"><ProductMark category={item.category_id} /><div><Link className="row-primary" to={`/products/${item.product_id}`}>{item.name}</Link><small>{item.product_id}</small></div></div></td>
+              <td><div className="product-cell"><ProductMark category={item.category_id} /><div><Link className="row-primary" to={`/admin/products/${item.product_id}`}>{item.name}</Link><small>{item.product_id}</small></div></div></td>
               <td>{categories.data?.find((entry) => entry.category_id === item.category_id)?.name ?? item.category_id}</td>
               <td>{brands.data?.find((entry) => entry.brand_id === item.brand_id)?.name ?? item.brand_id}</td>
               <td className="numeric">{currency(item.price)}</td><td><StockBadge stock={item.stock} /></td>
@@ -114,7 +114,7 @@ export function ProductPage() {
       <Panel title="Customer reviews" description="Feedback from customers with a completed purchase">
         <DataState query={reviews} label="Loading reviews">{(result) => <>
           {result.items.length ? <ul className="review-list">{result.items.map((review) => <li key={review.review_id}>
-            <header><Link className="row-primary" to={`/customers/${review.customer_id}`}>{review.customer_id}</Link><Rating value={review.rating} /><time>{date(review.created_at)}</time></header>
+            <header><Link className="row-primary" to={`/admin/customers/${review.customer_id}`}>{review.customer_id}</Link><Rating value={review.rating} /><time>{date(review.created_at)}</time></header>
             <p>{review.comment ?? 'No written comment.'}</p>
           </li>)}</ul> : <Empty title={result.total ? 'No reviews on this page' : 'No reviews for this product'} />}
           {result.total > 0 && <Pagination page={result} onPage={(next) => setFilters(next === 1 ? {} : { page: String(next) })} />}

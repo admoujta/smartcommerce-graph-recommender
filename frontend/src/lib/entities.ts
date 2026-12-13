@@ -5,13 +5,13 @@ export const entityIcons = { product: Package, customer: Users, order: ShoppingC
 
 export function entityHref(type: SearchType, id: string) {
   if (type === 'category' || type === 'brand') return graphHref(type, id)
-  if (type === 'review') return `/reviews/${id}`
-  return `/${type}s/${id}`
+  if (type === 'review') return `/admin/reviews/${id}`
+  return `/admin/${type}s/${id}`
 }
 
 export function graphHref(type: SearchType, id: string) {
   const label = type[0].toUpperCase() + type.slice(1)
-  return `/graph?kind=${label}&id=${encodeURIComponent(id)}`
+  return `/admin/graph?kind=${label}&id=${encodeURIComponent(id)}`
 }
 
 export function initials(name: string) {

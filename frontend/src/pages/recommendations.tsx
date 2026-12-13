@@ -10,6 +10,7 @@ import { algorithms, parseAlgorithm } from '@/lib/algorithms'
 import { queryPath, useApi, useDebouncedValue } from '@/lib/api'
 import { currency } from '@/lib/format'
 import type { Algorithm, Customer, Page, RankedProduct, Recommendations } from '@/lib/types'
+import { StorefrontStrategy } from './administration'
 
 const algorithmIcons = { jaccard: Users, cosine: GitFork, hybrid: Sparkles }
 
@@ -21,14 +22,14 @@ function Evidence({ product, alpha }: { product: RankedProduct; alpha: number | 
     {neighbors.length > 0 && userActive && <section>
       <h3>Similar customers</h3>
       <ul>{neighbors.map((neighbor) => <li key={neighbor.customer_id}>
-        <Link to={`/customers/${neighbor.customer_id}`} className="row-primary">{neighbor.customer_id}</Link> shares {neighbor.common_products.length} purchased {neighbor.common_products.length === 1 ? 'product' : 'products'} (similarity {neighbor.similarity.toFixed(4)}).
+        <Link to={`/admin/customers/${neighbor.customer_id}`} className="row-primary">{neighbor.customer_id}</Link> shares {neighbor.common_products.length} purchased {neighbor.common_products.length === 1 ? 'product' : 'products'} (similarity {neighbor.similarity.toFixed(4)}).
         <small>{neighbor.common_products.join(', ')}</small>
       </li>)}</ul>
     </section>}
     {sources.length > 0 && itemActive && <section>
       <h3>Products bought together</h3>
       <ul>{sources.map((source) => <li key={source.source_product_id}>
-        <Link to={`/products/${source.source_product_id}`} className="row-primary">{source.source_product_name}</Link> shares {source.common_customers} {source.common_customers === 1 ? 'buyer' : 'buyers'} with this product (similarity {source.similarity.toFixed(4)}).
+        <Link to={`/admin/products/${source.source_product_id}`} className="row-primary">{source.source_product_name}</Link> shares {source.common_customers} {source.common_customers === 1 ? 'buyer' : 'buyers'} with this product (similarity {source.similarity.toFixed(4)}).
       </li>)}</ul>
     </section>}
   </div>
@@ -57,9 +58,10 @@ export default function RecommendationEngine() {
   const options = customers.data?.items ?? []
   return <>
     <PageHeader title="Recommendation Engine" description="Compare recommendation strategies and trace the purchase evidence behind each result.">
-      <Link to="/algorithms" className="outline-link">Algorithm comparison<ArrowUpRight size={15} /></Link>
+      <Link to="/admin/algorithms" className="outline-link">Algorithm comparison<ArrowUpRight size={15} /></Link>
     </PageHeader>
-    <Panel title="Recommendation settings">
+    <StorefrontStrategy />
+    <Panel title="Academic recommendation preview">
       <div className="recommendation-settings">
         <div className="recommendation-inputs">
           <Field label="Find a customer"><div className="input-icon"><Search size={16} /><Input type="search" placeholder="Name, ID, or city" maxLength={100} value={search} onChange={(event) => setSearch(event.target.value)} /></div></Field>
@@ -95,11 +97,11 @@ export default function RecommendationEngine() {
           <div className="recommendation-row">
             <span className="rank" aria-label={`Rank ${index + 1}`}>{index + 1}</span>
             <ProductMark category={product.category_id} />
-            <div className="recommendation-name"><Link className="row-primary" to={`/products/${product.product_id}`}>{product.name}</Link>
+            <div className="recommendation-name"><Link className="row-primary" to={`/admin/products/${product.product_id}`}>{product.name}</Link>
               <small>{product.product_id} · {currency(product.price)}</small></div>
             <Badge variant="secondary">{algorithms[product.algorithm].name}</Badge>
             <div className="score"><strong>{product.score.toFixed(4)}</strong><small>Ranking score</small></div>
-            <Link className="outline-link path-link" to={queryPath('/graph', { customer: customerId, product: product.product_id, algorithm: result.algorithm, alpha: result.alpha })}>
+            <Link className="outline-link path-link" to={queryPath('/admin/graph', { customer: customerId, product: product.product_id, algorithm: result.algorithm, alpha: result.alpha })}>
               <Network size={15} />View paths
             </Link>
           </div>

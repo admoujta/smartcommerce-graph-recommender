@@ -42,7 +42,7 @@ function graphStyle(): StylesheetJson {
   ]
 }
 
-function GraphCanvas({ data, selected, onSelect }: { data: Graph; selected: string; onSelect: (id: string) => void }) {
+export function GraphCanvas({ data, selected, onSelect }: { data: Graph; selected: string; onSelect: (id: string) => void }) {
   const target = useRef<HTMLDivElement>(null)
   const instance = useRef<Core | null>(null)
   const isPath = data.paths.length > 0
@@ -195,7 +195,7 @@ export default function GraphExplorer() {
   }
   return <>
     <PageHeader title="Graph Explorer" description="Inspect Neo4j records, traverse their relationships, and follow recommendation paths.">
-      {inPaths && <Link to={queryPath('/recommendations', { customer, algorithm, alpha: params.get('alpha') })} className="outline-link">Back to recommendations</Link>}
+      {inPaths && <Link to={queryPath('/admin/recommendations', { customer, algorithm, alpha: params.get('alpha') })} className="outline-link">Back to recommendations</Link>}
     </PageHeader>
     <Panel>
       <EntityForm key={`${kind}/${id}`} kind={kind} seed={id} onExplore={explore} />
