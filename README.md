@@ -1,27 +1,43 @@
 <div align="center">
 
-<h1>SmartCommerce</h1>
+<h1>🛍️ SmartCommerce</h1>
 
-<strong>Graph-Based E-Commerce Recommendation System</strong>
+<h3>Graph-Based E-Commerce Recommendation System</h3>
 
-<p>Big Data &amp; NoSQL Engineering · Project 06</p>
+<p><em>From connected data to intelligent shopping.</em></p>
 
-<p>MongoDB · Neo4j · Python · FastAPI · React · TypeScript</p>
+<p>
+  <img alt="Big Data &amp; NoSQL" src="https://img.shields.io/badge/Big%20Data%20%26%20NoSQL-123D32?style=for-the-badge">
+  <img alt="Full-stack demo" src="https://img.shields.io/badge/Full--stack%20demo-334155?style=for-the-badge">
+  <img alt="FR / EN" src="https://img.shields.io/badge/FR%20%2F%20EN-147D64?style=for-the-badge">
+</p>
+
+<p>
+  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&amp;logo=mongodb&amp;logoColor=white">
+  <img alt="Neo4j" src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&amp;logo=neo4j&amp;logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white">
+</p>
 
 <p>
   <a href="#overview">Overview</a> ·
+  <a href="#application-preview">Preview</a> ·
+  <a href="#technology-stack">Stack</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#recommendation-engine">Recommendation engine</a> ·
-  <a href="#database-performance">Performance</a> ·
-  <a href="#application-preview">Application preview</a>
+  <a href="#recommendation-engine">Recommendations</a> ·
+  <a href="#quick-start">Quick start</a>
 </p>
 
 </div>
 
 ---
 
-## Overview
+<a name="overview"></a>
+
+## 📌 Overview
 
 SmartCommerce is a full-stack engineering project exploring **personalized and explainable product recommendations through graph-based analysis**. It combines document-oriented operational storage with a graph projection of customer behavior, exposing recommendation strategies through a bilingual e-commerce application and an administration workspace.
 
@@ -33,7 +49,7 @@ SmartCommerce is a full-stack engineering project exploring **personalized and e
 | 6 MongoDB collections | 19,519 relationships · 7 types | Jaccard · Cosine · Hybrid |
 | 800 products · 500 customers | 6 node labels | Temporal evaluation at K = 10 |
 
-### Product experience
+### 🛒 Product experience
 
 | Customer storefront | Administration workspace |
 | :--- | :--- |
@@ -44,7 +60,93 @@ SmartCommerce is a full-stack engineering project exploring **personalized and e
 
 Both interfaces support French and English. Prices are expressed in Moroccan dirhams (MAD). The original academic dataset is synthetic; live demonstration transactions are isolated from the reproducible experiments. Commercial names and representative generated imagery are used for demonstration, not as verified retail listings.
 
-## Architecture
+<a name="application-preview"></a>
+
+## 🖼️ Application preview
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/assets/storefront.jpg"><img src="docs/assets/storefront.jpg" alt="SmartCommerce customer storefront" width="100%"></a><br><strong>01 · Storefront</strong><br><sub>Catalog discovery and shopping experience</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/product-fr.jpg"><img src="docs/assets/product-fr.jpg" alt="French product details" width="100%"></a><br><strong>02 · Product details</strong><br><sub>Commercial catalog and product recommendations</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/assets/overview.jpg"><img src="docs/assets/overview.jpg" alt="Administration dashboard" width="100%"></a><br><strong>03 · Administration</strong><br><sub>Commerce management and analytics</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/graph.jpg"><img src="docs/assets/graph.jpg" alt="Neo4j graph explorer" width="100%"></a><br><strong>04 · Graph explorer</strong><br><sub>Interactive recommendation evidence</sub></td>
+  </tr>
+</table>
+
+<sub>Click a screenshot to view the full-size application capture.</sub>
+
+The storefront hero was created with the built-in ImageGen tool. [Hero asset](frontend/public/store/hero.jpg)
+
+<details>
+<summary>Image generation prompt</summary>
+
+Use case: product-mockup. Create one landscape 3:2 editorial still life for a boutique ecommerce homepage image. On a deep juniper green and teal backdrop (dark matte evergreen walls and floor), photograph a forest green over-ear wireless headphone pair with generous rounded ear cups, a small graphite smart watch with a subtle warm reflection, and a graphite compact portable speaker on simple moss-green and dark teal sculptural plinths. Crisp contemporary premium studio photography, directional softbox from upper left, subtle shadows and realistic texture, art directed composition with a prominent upright headphone silhouette center-right. Crop-safe objects mostly inside the middle 80 percent. Dark and sophisticated, bright enough to read at small sizes, gentle tonal variations, no text, no letters, no logos, no humans, no watermark. Full bleed studio photograph, no margin.
+
+</details>
+
+<a name="technology-stack"></a>
+
+## 🛠️ Technology stack
+
+**Data engineering**
+
+<p>
+  <img alt="MongoDB 8.0" src="https://img.shields.io/badge/MongoDB%208.0-47A248?style=flat-square&amp;logo=mongodb&amp;logoColor=white">
+  <img alt="Neo4j 5.26" src="https://img.shields.io/badge/Neo4j%205.26-4581C3?style=flat-square&amp;logo=neo4j&amp;logoColor=white">
+</p>
+
+Document storage, graph modeling, indexing and synchronization.
+
+**Backend**
+
+<p>
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python%203.13-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
+  <img alt="Pydantic" src="https://img.shields.io/badge/Pydantic-E92063?style=flat-square&amp;logo=pydantic&amp;logoColor=white">
+</p>
+
+REST API, validation, session authentication and recommendation algorithms.
+
+**Frontend**
+
+<p>
+  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&amp;logo=vite&amp;logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-0F172A?style=flat-square&amp;logo=tailwindcss&amp;logoColor=white">
+  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-18181B?style=flat-square&amp;logo=shadcnui&amp;logoColor=white">
+  <img alt="i18next" src="https://img.shields.io/badge/i18next-26A69A?style=flat-square&amp;logo=i18next&amp;logoColor=white">
+</p>
+
+Bilingual storefront, administration and responsive components.
+
+**Visualization**
+
+<p>
+  <img alt="Recharts" src="https://img.shields.io/badge/Recharts-334155?style=flat-square">
+  <img alt="Cytoscape.js" src="https://img.shields.io/badge/Cytoscape.js-334155?style=flat-square">
+  <img alt="Lucide" src="https://img.shields.io/badge/Lucide-F56565?style=flat-square&amp;logo=lucide&amp;logoColor=white">
+</p>
+
+Interactive analytics and graph exploration.
+
+**Infrastructure & QA**
+
+<p>
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white">
+  <img alt="NGINX" src="https://img.shields.io/badge/NGINX-009639?style=flat-square&amp;logo=nginx&amp;logoColor=white">
+  <img alt="pytest" src="https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&amp;logo=pytest&amp;logoColor=white">
+  <img alt="Playwright" src="https://img.shields.io/badge/Playwright-2E7D32?style=flat-square">
+  <img alt="Git" src="https://img.shields.io/badge/Git-F05032?style=flat-square&amp;logo=git&amp;logoColor=white">
+</p>
+
+Container orchestration, same-origin routing and automated tests.
+
+<a name="architecture"></a>
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart LR
@@ -73,11 +175,11 @@ flowchart LR
 | Data | MongoDB 8.0 and Neo4j 5.26 Community | Academic data, demonstration commerce, and graph projections |
 | Runtime | Docker Compose, Uvicorn, NGINX | Container orchestration and same-origin frontend/API routing |
 
-### Why two databases?
+### 🗄️ Why two databases?
 
 MongoDB is the source of truth for operational documents: product attributes vary by category, and order lines are embedded to support order-level reads. Neo4j represents connected customer, product and purchase data, allowing graph traversals and collaborative similarity calculations. A relational model could represent the same entities using tables and joins, but the document and graph models are better aligned with these two distinct workloads in this project.
 
-### Data model
+### 🔗 Data model
 
 | MongoDB collection | Business key | Seeded records | Important fields |
 | --- | --- | ---: | --- |
@@ -100,7 +202,7 @@ MongoDB enforces JSON Schema validators and unique business-key indexes. Neo4j p
 | `Product → BELONGS_TO → Category` | Catalog classification | 800 |
 | `Product → MADE_BY → Brand` | Manufacturer | 800 |
 
-### Catalog presentation
+### 🏷️ Catalog presentation
 
 The application overlays 800 commercial display records on the original business IDs. The original academic product and brand IDs, prices, stock, purchase relationships, orders, and source files remain available to the evaluation and benchmark scripts. Storefront sales and administrator overrides remain in the demo database. Customers can search by commercial name, ID, brand, or description. The storefront uses the commercial brand slug for public filters and brand pages. Real published product ratings are aggregated from the academic and storefront review collections.
 
@@ -115,7 +217,7 @@ To regenerate and verify the metadata from the repository root:
 
 The asset check verifies all 800 existing IDs, category and brand consistency, path safety, image dimensions, WebP format, and duplicate paths and hashes. The image files ship with the application, so shopping does not depend on third-party image URLs. Product pages provide an enlarged view of each image.
 
-### Assets and brand identifiers
+### 🖼️ Assets and brand identifiers
 
 The catalog uses 800 independently assigned, optimized 320 × 320 WebP crop exports from 15 studio contact sheets produced with built-in ImageGen. The photographs are illustrated representations of the relevant product type. They are labeled in the product gallery and footer. Product titles identify commercial models for demonstration, and photo details and specifications are unsuitable for retail purchasing decisions.
 
@@ -123,21 +225,31 @@ The contact-sheet prompt requested nine columns and six rows of isolated product
 
 The brand directory uses 31 locally vendored Simple Icons symbols where available. Other brands are shown using their name in a neutral typographic treatment. SmartCommerce is an independent academic demonstration. Third-party marks identify their respective owners. [Simple Icons disclaimer](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md) · [Simple Icons license](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
 
-### Demonstration data and synchronization
+### 🔄 Demonstration data and synchronization
 
 The MongoDB demo database defaults to `smartcommerce_demo`. It stores shopper and administrator accounts, hashed sessions, storefront reviews, catalog overrides, inventory changes, and orders. Checkout calculates prices from the server-side catalog and atomically saves the receipt with its inventory deductions. A per-account idempotency key lets clients retry an unchanged checkout without duplicating the order.
 
 Approved orders are stored as completed purchases for the simulation. Fulfillment is tracked separately. A persisted revision tracks each order’s Neo4j projection. FastAPI attempts the graph write after saving the order and retries outstanding updates every five seconds while the backend is running. Relationships between `SCShopper`, `SCOrder`, and `SCItem` are scoped to the demo database name. Storefront recommendations combine these completed purchases with the academic interaction graph. Administrative academic analytics, graph counts, experiment files, and benchmark workloads use the original collections and labels.
 
-## Recommendation engine
+<a name="recommendation-engine"></a>
+
+## 🧠 Recommendation engine
 
 - **Jaccard collaborative filtering** compares the target customer’s purchase set with other customers using intersection divided by union. It sums the similarities of up to 20 neighbors who bought each candidate. The storefront and academic preview default to Jaccard because it led precision, recall, F1, and execution time in the shipped experiment.
 - **Cosine collaborative filtering** compares binary buyer sets for product pairs and sums candidate similarities across the target customer’s previously purchased products. It achieved the widest catalog coverage in the experiment.
 - **Hybrid** divides each strategy’s scores by its own maximum, then combines them as `α × Jaccard + (1 − α) × Cosine`, with α ranging from 0 to 1. Running both strategies adds computation and allows the user to shift the weight between their signals.
 
+**Similarity formulas** (binary interactions):
+
+| Strategy | Formula |
+| :--- | :--- |
+| User-based Jaccard | `intersection(A, B) / union(A, B)` |
+| Item-based cosine | `common_buyers / sqrt(buyers_A × buyers_B)` |
+| Hybrid | `α × normalized_user_score + (1 − α) × normalized_item_score` |
+
 The algorithms exclude unavailable and already-purchased products. Shoppers without enough history see popular in-stock items. Scores are ranking values with algorithm-specific scales and no purchase-probability interpretation. The explorer shows paths through a shared product and another buyer. Jaccard paths are restricted to the neighbors used by the algorithm.
 
-### Temporal evaluation
+### 📊 Temporal evaluation
 
 The evaluator splits each customer–product pair by its first completed purchase against the cutoff of 1 September 2026 at 00:00 UTC. The holdout keeps in-stock products unseen in training. The report contains 4,733 training and 971 held-out interactions across the data split. Metrics are evaluated for the 185 customers with both a training history and an eligible held-out purchase, at K = 10 and hybrid α = 0.5.
 
@@ -154,7 +266,9 @@ Precision, recall, and F1 are averaged across eligible customers. Hit rate is th
 
 The rounded figures come from the [original evaluation artifact](datasets/processed/evaluation_results.json). The synthetic experiment does not establish real-world commercial effectiveness.
 
-## Database performance
+<a name="database-performance"></a>
+
+## ⚡ Database performance
 
 The table shows one observed run on MongoDB 8.0.40 and Neo4j 5.26.35. The UI measures the currently connected databases on request. MongoDB uses `explain("executionStats")` and reports documents read, index keys examined, and server-reported milliseconds. Neo4j sums DB Hits across its `PROFILE` operators and displays driver-reported server result availability plus consumption time. The counts are different measurement units. Single-run times vary with cache, workload, and timer resolution. A reported 0 ms is possible at millisecond resolution.
 
@@ -169,7 +283,9 @@ The table shows one observed run on MongoDB 8.0.40 and Neo4j 5.26.35. The UI mea
 
 The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `IXSCAN`. All nine Neo4j profiles returned matching rows within each workload. The baseline used `NodeByLabelScan`, and both indexed variants used `NodeIndexSeek`. The source workloads are in the [MongoDB benchmark](database/mongodb/benchmark.js) and [Neo4j benchmark](database/neo4j/benchmark.cypher).
 
-## Academic scope & reproducibility
+<a name="academic-scope"></a>
+
+## 🎓 Academic scope & reproducibility
 
 | Deliverable | Implementation |
 | :--- | :--- |
@@ -186,7 +302,9 @@ The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `
 
 The academic graph uses stable business identifiers and a replayable `MERGE`-based projection. Replaying the same snapshot does not create duplicates. The original experiment is intentionally kept separate from demonstration purchases and catalog presentation overrides.
 
-## Quick start
+<a name="quick-start"></a>
+
+## 🚀 Quick start
 
 Clone the repository first if it is not already on your machine.
 
@@ -258,26 +376,9 @@ On the presentation machine, use the locally provisioned credentials if an ignor
 4. Sign in as an administrator and open **Workspace → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
 5. Use **Products** and **Customers** to update listings and accounts. **Categories & Brands** opens the presentation taxonomy and bilingual brand editor. Open **Recommendation Lab → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid for the storefront. The academic preview and stored comparison remain reproducible.
 
-## Application preview
+<a name="api-reference"></a>
 
-![Customer storefront homepage with category navigation and featured products](docs/assets/storefront.jpg)
-
-![Product gallery and French product details](docs/assets/product-fr.jpg)
-
-![Administration dashboard in French with demonstration activity and academic analytics](docs/assets/overview.jpg)
-
-![Interactive graph explorer showing recommendation paths](docs/assets/graph.jpg)
-
-The storefront hero was created with the built-in ImageGen tool. [Hero asset](frontend/public/store/hero.jpg)
-
-<details>
-<summary>Image generation prompt</summary>
-
-Use case: product-mockup. Create one landscape 3:2 editorial still life for a boutique ecommerce homepage image. On a deep juniper green and teal backdrop (dark matte evergreen walls and floor), photograph a forest green over-ear wireless headphone pair with generous rounded ear cups, a small graphite smart watch with a subtle warm reflection, and a graphite compact portable speaker on simple moss-green and dark teal sculptural plinths. Crisp contemporary premium studio photography, directional softbox from upper left, subtle shadows and realistic texture, art directed composition with a prominent upright headphone silhouette center-right. Crop-safe objects mostly inside the middle 80 percent. Dark and sophisticated, bright enough to read at small sizes, gentle tonal variations, no text, no letters, no logos, no humans, no watermark. Full bleed studio photograph, no margin.
-
-</details>
-
-## API reference
+## 🔌 API reference
 
 All API paths below are relative to `/api`. The admin and academic analytics endpoints accept optional `start` and `end` dates in YYYY-MM-DD format. Sales and order figures cover that UTC range, and catalog and customer totals are current snapshots. Browse routes are public. A session cookie grants account access and the server checks the role and record ownership. Write requests require JSON where applicable and the `X-SmartCommerce-Action: 1` header. The API also verifies the browser origin. Use Swagger UI to inspect schemas and errors. [Swagger UI](http://localhost:5173/docs)
 
@@ -303,7 +404,9 @@ curl 'http://localhost:5173/api/shop/products?category_id=CAT001&sort=price&dire
 curl 'http://localhost:5173/api/shop/products/P0001/similar'
 ```
 
-## Repository structure
+<a name="repository-structure"></a>
+
+## 📂 Repository structure
 
 ```text
 smartcommerce-graph-recommender/
@@ -322,7 +425,9 @@ smartcommerce-graph-recommender/
 └── README.md
 ```
 
-## Development and tests
+<a name="development-and-tests"></a>
+
+## 🧪 Development and tests
 
 For local development, use Python 3.13 and Node.js 26. With both databases running, use two terminals for hot reload. Stop the Compose application services first if they hold ports 8000 and 5173.
 
@@ -357,7 +462,9 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-## Known limitations
+<a name="known-limitations"></a>
+
+## 📋 Known limitations
 
 - The synthetic buying patterns and single temporal split limit how far the measured results can generalize.
 - Recommendation ranking reads the purchase graph into memory for each request and is sized for demonstrations. Shoppers without purchase history receive popular products.
@@ -365,19 +472,28 @@ npm run test:e2e
 - Demo graph updates may briefly be pending while the synchronizer retries. The academic graph continues to use the original explicit synchronization workflow.
 - The default deployment binds to loopback and simulates payments and fulfillment. HTTPS deployments should enable secure session cookies and use deployment-specific database accounts.
 
-## Author
+<a name="author"></a>
 
-**Moujtahid Adam**  
-Computer Science & Networks Engineering  
-École Marocaine des Sciences de l’Ingénieur (EMSI)
+## 👨‍💻 Author
 
-[GitHub profile](https://github.com/admoujta)
+<div align="center">
+
+<h3>Moujtahid Adam</h3>
+
+<p>Computer Science &amp; Networks Engineering<br>École Marocaine des Sciences de l’Ingénieur (EMSI)</p>
+
+<a href="https://github.com/admoujta"><img alt="GitHub · admoujta" src="https://img.shields.io/badge/GitHub%20%C2%B7%20admoujta-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+
+<p><sub>Personal engineering portfolio · Academic Big Data project</sub></p>
+
+</div>
 
 ---
 
 <div align="center">
 
 <strong>SmartCommerce</strong><br>
-From connected data to intelligent shopping.
+<sub>From connected data to intelligent shopping.</sub>
 
 </div>
+
