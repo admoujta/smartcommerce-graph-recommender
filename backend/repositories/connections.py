@@ -4,7 +4,7 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from typing import Any
 
-from neo4j import Driver, GraphDatabase, READ_ACCESS, Session
+from neo4j import Driver, GraphDatabase, READ_ACCESS, WRITE_ACCESS, Session
 from neo4j.exceptions import DriverError
 from pymongo import MongoClient
 from pymongo.database import Database
@@ -32,10 +32,19 @@ class Connections:
             raise DatabaseUnavailable("MongoDB")
         return self.mongo[self.settings.mongo_database]
 
-    def graph_session(self) -> Session:
+    @property
+    def shop_documents(self) -> Database[dict[str, Any]]:
+        if self.mongo is None:
+            raise DatabaseUnavailable("MongoDB")
+        name = self.settings.shop_database or f"{self.settings.mongo_database}_demo"
+        if name == self.settings.mongo_database:
+            raise RuntimeError("The storefront database must differ from the academic database")
+        return self.mongo[name]
+
+    def graph_session(self, *, write: bool = False) -> Session:
         if self.neo4j is None:
             raise DatabaseUnavailable("Neo4j")
-        return self.neo4j.session(database=self.settings.neo4j_database, default_access_mode=READ_ACCESS)
+        return self.neo4j.session(database=self.settings.neo4j_database, default_access_mode=WRITE_ACCESS if write else READ_ACCESS)
 
 
 @contextmanager
@@ -63,6 +72,7 @@ def connect(settings: Settings) -> Iterator[Connections]:
                         auth=(settings.neo4j_user, settings.neo4j_password),
                         connection_timeout=3,
                         connection_acquisition_timeout=5,
+                        max_transaction_retry_time=3,
                     )
                 )
             except (DriverError, ValueError) as error:

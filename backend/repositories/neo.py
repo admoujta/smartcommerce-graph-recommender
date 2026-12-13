@@ -68,10 +68,11 @@ class NeoRepository:
 
     def stats(self) -> GraphStats:
         node_types = dict(self.session.run(
-            Query("MATCH (n) RETURN head(labels(n)) AS label, count(*) AS total", timeout=5)
+            Query("MATCH (n) WHERE any(label IN labels(n) WHERE label IN $labels) RETURN head(labels(n)) AS label, count(*) AS total", timeout=5), labels=list(ENTITY_KEYS),
         ).values())
         relationship_types = dict(self.session.run(
-            Query("MATCH ()-[r]->() RETURN type(r) AS label, count(*) AS total", timeout=5)
+            Query("MATCH ()-[r]->() WHERE type(r) IN $types RETURN type(r) AS label, count(*) AS total", timeout=5),
+            types=list(RelationshipType),
         ).values())
         return GraphStats(
             nodes=sum(node_types.values()),

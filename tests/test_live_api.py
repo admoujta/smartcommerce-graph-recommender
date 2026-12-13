@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.main import create_app
+from backend.shop.auth import administrator
 
 pytestmark = [
     pytest.mark.integration,
@@ -13,7 +14,9 @@ pytestmark = [
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(create_app()) as http:
+    app = create_app()
+    app.dependency_overrides[administrator] = lambda: None
+    with TestClient(app) as http:
         yield http
 
 

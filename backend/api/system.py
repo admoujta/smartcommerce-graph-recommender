@@ -2,7 +2,7 @@ import logging
 from time import perf_counter
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Response
 from neo4j import Query
 from neo4j.exceptions import DriverError, Neo4jError
 from pymongo.errors import PyMongoError
@@ -13,6 +13,7 @@ from backend.config.settings import ROOT
 from backend.models.schemas import Benchmarks, DependencyStatus, Evaluation, SystemStatus
 from backend.repositories.connections import Connections, DatabaseUnavailable
 from backend.services.benchmarks import mongo_benchmarks, neo_benchmarks
+from backend.shop.auth import administrator
 
 router = APIRouter(tags=["Experiments and system"])
 logger = logging.getLogger(__name__)
@@ -51,7 +52,7 @@ def database_health(database: DatabaseName, databases: Databases, response: Resp
     return status
 
 
-@router.get("/evaluation")
+@router.get("/evaluation", dependencies=[Depends(administrator)])
 def evaluation() -> Evaluation:
     """Serve the stored temporal evaluation, with no live recomputation."""
     try:
@@ -62,7 +63,7 @@ def evaluation() -> Evaluation:
         raise HTTPException(503, "Evaluation results are unavailable") from None
 
 
-@router.get("/benchmarks/{database}")
+@router.get("/benchmarks/{database}", dependencies=[Depends(administrator)])
 def benchmarks(database: DatabaseName, databases: Databases) -> Benchmarks:
     """Measure scan, planner-selected and forced-index variants against current data."""
     if database == "mongodb":

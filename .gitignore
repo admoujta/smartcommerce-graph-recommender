@@ -23,3 +23,7 @@ dist/
 
 # Logs
 *.log
+
+# Local storefront credentials and environment backups
+.env.demo-access
+.env.before-storefront-setup

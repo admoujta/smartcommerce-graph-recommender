@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from backend.config.settings import ROOT, Settings
 from backend.main import create_app
+from backend.shop.auth import administrator
 from backend.models.schemas import Algorithm, ProductFilters
 from backend.repositories.mongo import text_filter
 from backend.services.recommendations import rank
@@ -14,7 +15,9 @@ from backend.services.recommendations import rank
 @pytest.fixture
 def offline():
     settings = Settings(None, "smartcommerce", None, "neo4j", None, "neo4j", ("http://localhost:5173",))
-    with TestClient(create_app(settings)) as client:
+    app = create_app(settings)
+    app.dependency_overrides[administrator] = lambda: None
+    with TestClient(app) as client:
         yield client
 
 

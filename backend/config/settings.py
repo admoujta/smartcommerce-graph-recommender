@@ -17,6 +17,8 @@ class Settings:
     neo4j_password: str | None = field(repr=False)
     neo4j_database: str
     cors_origins: tuple[str, ...]
+    shop_database: str | None = None
+    secure_session_cookie: bool = False
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -32,6 +34,8 @@ class Settings:
             )
         return cls(
             mongo_uri=mongo_uri,
+            shop_database=os.getenv("SHOP_MONGO_DATABASE") or None,
+            secure_session_cookie=os.getenv("SESSION_COOKIE_SECURE", "").lower() == "true",
             mongo_database=os.getenv("MONGO_DATABASE", "smartcommerce"),
             neo4j_uri=os.getenv("NEO4J_URI"),
             neo4j_user=os.getenv("NEO4J_USERNAME", "neo4j"),
