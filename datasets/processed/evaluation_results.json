@@ -1,0 +1,22 @@
+{
+    "cutoff": "2026-09-01T00:00:00Z",
+    "top_k": 10,
+    "user_based": {
+        "evaluated_customers": 185,
+        "precision_at_10": 0.08162162162162162,
+        "recall_at_10": 0.17546252546252547,
+        "f1_at_10": 0.10628027923491647,
+        "hit_rate_at_10": 0.5567567567567567,
+        "coverage": 0.21580928481806774,
+        "average_execution_ms": 0.5027885248293043
+    },
+    "item_based": {
+        "evaluated_customers": 185,
+        "precision_at_10": 0.0718918918918919,
+        "recall_at_10": 0.15223195723195723,
+        "f1_at_10": 0.0937913452289546,
+        "hit_rate_at_10": 0.5297297297297298,
+        "coverage": 0.3199498117942284,
+        "average_execution_ms": 3.7819085672585846
+    }
+}
