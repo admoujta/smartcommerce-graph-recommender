@@ -2,9 +2,9 @@
 
 ![SmartCommerce project banner](docs/assets/smartcommerce-banner.svg)
 
-SmartCommerce is an academic engineering project for exploring graph-based e-commerce recommendations. It combines a MongoDB catalog and transaction store with a Neo4j projection of customer, product, and purchase relationships. A read-only FastAPI service powers a React dashboard for commerce analytics, recommendation explanations, and database experiments.
+SmartCommerce is an academic engineering project for exploring graph-based e-commerce recommendations. It combines a MongoDB catalog and transaction store with a Neo4j projection of customer, product, and purchase relationships. FastAPI powers two React interfaces. The customer storefront supports shopping, simulated checkout, purchase history, reviews, and recommendations. The administration dashboard combines storefront operations with the original analytics, interactive graph explorer, and academic experiments.
 
-The shipped dataset contains 4,855 documents, 4,855 graph nodes, and 19,519 relationships. All people, orders, reviews, and amounts are synthetic. Revenue is simulated in Moroccan dirhams (MAD).
+The shipped dataset contains 4,855 documents, 4,855 graph nodes, and 19,519 relationships. The shipped records are synthetic. The storefront records separate demonstration transactions, with simulated prices and revenue in Moroccan dirhams (MAD).
 
 ## Run locally
 
@@ -12,7 +12,7 @@ You need Docker Engine or Docker Desktop with Compose v2. The database and appli
 
 ### Existing SmartCommerce databases
 
-Use the existing repository-root `.env` and start the application. Compose reuses the configured database volumes and their credentials.
+Start the application with the existing repository-root `.env`. Compose reuses the configured database volumes and their credentials.
 
 ```sh
 docker compose up -d --build
@@ -32,7 +32,8 @@ docker compose up -d --build
 
 | Service | URL or address |
 | --- | --- |
-| React application | [localhost:5173](http://localhost:5173) |
+| Customer storefront | [localhost:5173](http://localhost:5173) |
+| Administration dashboard | [localhost:5173/admin](http://localhost:5173/admin) |
 | Swagger UI | [localhost:5173/docs](http://localhost:5173/docs) |
 | Direct FastAPI service | [localhost:8000/docs](http://localhost:8000/docs) |
 | MongoDB | `127.0.0.1:27018`, authentication database `admin` |
@@ -47,27 +48,55 @@ docker compose down
 
 `docker compose down` retains the named database volumes. Credentials are applied when a database volume is first initialized. Keep the matching credentials when reusing a volume. Compose builds its MongoDB connection with the existing username and password variables. A host-side Python process reads `MONGO_URI`.
 
+### Create demonstration accounts
+
+Shoppers can self-register at [the storefront sign-in page](http://localhost:5173/sign-in). Provision an administrator from a terminal after Compose starts. The script prompts for a password of 10–128 characters. An optional shopper account linked to an academic profile can demonstrate personalization immediately.
+
+```sh
+docker compose exec backend python -m scripts.create_account \
+  --email admin@smartcommerce.test --name "Demo Administrator"
+
+docker compose exec backend python -m scripts.create_account \
+  --email shopper@smartcommerce.test --name "Demo Shopper" \
+  --role customer --academic-customer C0001
+```
+
+On the presentation machine, use the locally provisioned credentials if an ignored `.env.demo-access` file is available.
+
+### Demonstrate an order
+
+1. Open the storefront, use a customer account, and add an in-stock product to the cart.
+2. At checkout, enter fictional delivery details and select **Approve simulated payment**. The receipt appears in the customer’s purchase history. **Decline simulated payment** exercises the payment error flow.
+3. Open **For you** to see Neo4j recommendations that exclude products the customer already bought. The product page also shows similar products and accepts a review from verified buyers.
+4. Sign in as an administrator and open **Manage live orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
+5. Use **Manage products** and **Manage shoppers** to update storefront listings and accounts. Open **Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid for the storefront. The academic preview and stored comparison remain reproducible.
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    files["Shipped synthetic JSON"] --> ingest["Python import and validation"]
-    ingest --> mongo[("MongoDB 8.0")]
-    mongo --> sync["Idempotent graph synchronization"]
-    sync --> neo[("Neo4j 5.26")]
-    browser["React workspace"] --> nginx["NGINX"]
-    nginx --> api["FastAPI · REST and OpenAPI"]
+    source["Shipped synthetic JSON"] --> ingest["Python import and validation"]
+    ingest --> mongo[("MongoDB academic collections")]
+    mongo --> sync["Original graph synchronization"]
+    sync --> neo[("Neo4j academic graph")]
+    buyer["Customer storefront"] --> nginx["NGINX"]
+    admin["Administration dashboard"] --> nginx
+    nginx --> api["FastAPI"]
     api --> mongo
     api --> neo
-    eval["Stored temporal evaluation JSON"] --> api
+    api --> store[("MongoDB demo database")]
+    store --> project["Order projection and retries"]
+    project --> live[("Neo4j demo projection")]
+    live --> api
+    evaluation["Stored temporal evaluation"] --> api
 ```
 
 | Layer | Technology | Responsibility |
 | --- | --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide | Responsive workspace, global search, dark mode, catalog and commerce views |
-| Visualizations | Recharts, Cytoscape.js | Monthly revenue, status distribution, and bounded graph exploration |
-| API | Python 3.13, FastAPI, Pydantic, PyMongo, Neo4j Python driver | Validation, health, aggregations, recommendations, and benchmark results |
-| Data | MongoDB 8.0 and Neo4j 5.26 Community | Canonical documents and derived graph |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide | Responsive storefront and admin workspace |
+| Visualizations | Recharts, Cytoscape.js | Revenue and status charts, bounded academic graph and live order graph |
+| API | Python 3.13, FastAPI, Pydantic, PyMongo, Neo4j Python driver | Validation, session auth, role checks, commerce, recommendations, and experiments |
+| Data | MongoDB 8.0 and Neo4j 5.26 Community | Academic data, demonstration commerce, and graph projections |
 | Runtime | Docker Compose, Uvicorn, NGINX | Container orchestration and same-origin frontend/API routing |
 
 ### Data model
@@ -93,37 +122,43 @@ MongoDB enforces JSON Schema validators and unique business-key indexes. Neo4j p
 | `Product → BELONGS_TO → Category` | Catalog classification | 800 |
 | `Product → MADE_BY → Brand` | Manufacturer | 800 |
 
+### Demonstration data and synchronization
+
+The MongoDB demo database defaults to `smartcommerce_demo`. It stores shopper and administrator accounts, hashed sessions, storefront reviews, catalog overrides, inventory changes, and orders. Checkout calculates prices from the server-side catalog and atomically saves the receipt with its inventory deductions. A per-account idempotency key lets clients retry an unchanged checkout without duplicating the order.
+
+Approved orders are stored as completed purchases for the simulation. Fulfillment is tracked separately. A persisted revision tracks each order’s Neo4j projection. FastAPI attempts the graph write after saving the order and retries outstanding updates every five seconds while the backend is running. Relationships between `SCShopper`, `SCOrder`, and `SCItem` are scoped to the demo database name. Storefront recommendations combine these completed purchases with the academic interaction graph. Administrative academic analytics, graph counts, experiment files, and benchmark workloads use the original collections and labels.
+
 ## API
 
-All application endpoints use `GET` under `/api`. List responses expose `items`, `total`, `page`, and `page_size`. The API returns 404 for missing records, 422 for invalid input, and 503 for dependency failures. The aggregate health response reports both database statuses even when one check fails.
+All API paths below are relative to `/api`. Browse routes are public. A session cookie grants account access and the server checks the role and record ownership. Write requests require JSON where applicable and the `X-SmartCommerce-Action: 1` header. The API also verifies the browser origin. Use Swagger UI to inspect schemas and errors. [Swagger UI](http://localhost:5173/docs)
 
-| Endpoint | Purpose |
+| Endpoints | Access and purpose |
 | --- | --- |
+| `/auth/register`, `/auth/login`, `/auth/logout`, `/auth/me` | Create a shopper account, establish or revoke a session, read the current account |
+| `/shop/products`, `/shop/products/{id}`, `/shop/categories`, `/shop/brands` | Public catalog, inventory, specifications and reviews |
+| `/shop/featured`, `/shop/products/{id}/similar` | Public graph-powered discovery |
+| `/shop/checkout`, `/shop/orders`, `/shop/orders/{id}`, `/shop/account` | Shopper checkout, own order history, and profile |
+| `/shop/recommendations`, `/shop/products/{id}/review` | Shopper personalization and verified-purchase reviews |
+| `/admin/products`, `/admin/products/{id}`, `/admin/customers`, `/admin/customers/{id}` | Admin product creation and editing, publishing, inventory, and account management |
+| `/admin/summary`, `/admin/orders`, `/admin/orders/{id}/actions/{action}`, `/admin/orders/{id}/graph` | Admin demo analytics, fulfillment, synchronization and live graph |
+| `/admin/recommendation-settings` | Admin-published storefront algorithm and hybrid weight |
+| `/analytics/overview`, `/products`, `/customers`, `/orders`, `/reviews`, `/search` | Admin access to the academic dataset |
+| `/recommendations/{customer_id}`, `/graph/stats`, `/graph/neighborhood/{kind}/{id}`, `/graph/recommendation-paths/{customer_id}/{product_id}` | Admin academic graph and recommendation evidence |
+| `/evaluation`, `/benchmarks/mongodb`, `/benchmarks/neo4j` | Admin access to the committed evaluation and live benchmark workloads |
 | `/health`, `/health/mongodb`, `/health/neo4j` | Connection probes |
-| `/products`, `/products/{id}`, `/categories`, `/brands` | Catalog filters, stock, specifications, and ratings |
-| `/customers`, `/customers/{id}`, `/customers/{id}/purchases` | Profiles and completed purchase history |
-| `/orders`, `/orders/{id}`, `/reviews`, `/reviews/{id}` | Commerce records and filters |
-| `/search?q=...` | Literal search across the six entity types |
-| `/analytics/overview` | Order and catalog KPIs, completed-order revenue, best sellers, ratings, stock |
-| `/recommendations/{customer_id}` | Jaccard, cosine, or hybrid scores and supporting evidence |
-| `/graph/stats`, `/graph/neighborhood/{kind}/{id}` | Graph counts and bounded, filterable one-hop traversal |
-| `/graph/recommendation-paths/{customer_id}/{product_id}` | Purchase paths that support a candidate |
-| `/evaluation` | Committed temporal evaluation artifact |
-| `/benchmarks/mongodb`, `/benchmarks/neo4j` | Live scan, automatic planner, and forced-index plans |
 
 ```sh
-curl 'http://localhost:5173/api/products?category_id=CAT001&sort=price&direction=asc&page_size=5'
-curl 'http://localhost:5173/api/recommendations/C0001?algorithm=hybrid&alpha=0.7&limit=5'
-curl 'http://localhost:5173/api/graph/neighborhood/Customer/C0001?relationships=PURCHASED&relationships=PLACED&limit=20'
+curl 'http://localhost:5173/api/shop/products?category_id=CAT001&sort=price&direction=asc&page_size=5'
+curl 'http://localhost:5173/api/shop/products/P0001/similar'
 ```
 
 ## Recommendation algorithms
 
-- **Jaccard collaborative filtering** compares the target customer’s purchase set with other customers using intersection divided by union. It sums the similarities of up to 20 neighbors who bought each candidate. The API uses Jaccard by default because it led precision, recall, F1, and execution time in the shipped experiment.
+- **Jaccard collaborative filtering** compares the target customer’s purchase set with other customers using intersection divided by union. It sums the similarities of up to 20 neighbors who bought each candidate. The storefront and academic preview default to Jaccard because it led precision, recall, F1, and execution time in the shipped experiment.
 - **Cosine collaborative filtering** compares binary buyer sets for product pairs and sums candidate similarities across the target customer’s previously purchased products. It achieved the widest catalog coverage in the experiment.
 - **Hybrid** divides each strategy’s scores by its own maximum, then combines them as `α × Jaccard + (1 − α) × Cosine`, with α ranging from 0 to 1. Running both strategies adds computation and allows the user to shift the weight between their signals.
 
-The algorithms exclude unavailable and already-purchased products. Scores are ranking values with algorithm-specific scales and no purchase-probability interpretation. The explorer shows paths through a shared product and another buyer. Jaccard paths are restricted to the neighbors used by the algorithm.
+The algorithms exclude unavailable and already-purchased products. Shoppers without enough history see popular in-stock items. Scores are ranking values with algorithm-specific scales and no purchase-probability interpretation. The explorer shows paths through a shared product and another buyer. Jaccard paths are restricted to the neighbors used by the algorithm.
 
 ### Temporal evaluation
 
@@ -159,9 +194,20 @@ The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `
 
 ## Screenshots
 
-![Overview dashboard with live synthetic order and revenue analytics](docs/assets/overview.jpg)
+![Customer storefront homepage with category navigation and featured products](docs/assets/storefront.jpg)
+
+![Administration dashboard with demonstration activity and academic analytics](docs/assets/overview.jpg)
 
 ![Interactive graph explorer showing recommendation paths](docs/assets/graph.jpg)
+
+The storefront hero was created with the built-in ImageGen tool. [Hero asset](frontend/public/store/hero.jpg)
+
+<details>
+<summary>Image generation prompt</summary>
+
+Use case: product-mockup. Create one landscape 3:2 editorial still life for a boutique ecommerce homepage image. On a deep juniper green and teal backdrop (dark matte evergreen walls and floor), photograph a forest green over-ear wireless headphone pair with generous rounded ear cups, a small graphite smart watch with a subtle warm reflection, and a graphite compact portable speaker on simple moss-green and dark teal sculptural plinths. Crisp contemporary premium studio photography, directional softbox from upper left, subtle shadows and realistic texture, art directed composition with a prominent upright headphone silhouette center-right. Crop-safe objects mostly inside the middle 80 percent. Dark and sophisticated, bright enough to read at small sizes, gentle tonal variations, no text, no letters, no logos, no humans, no watermark. Full bleed studio photograph, no margin.
+
+</details>
 
 ## Development and tests
 
@@ -182,14 +228,14 @@ npm ci
 npm run dev
 ```
 
-Run the backend tests from the repository root. The integration suite expects the initialized dataset and benchmark indexes.
+Run the backend tests from the repository root. Integration tests use the initialized academic dataset and separate, temporary demonstrator records.
 
 ```sh
 .venv/bin/python -m pytest -q
 SMARTCOMMERCE_INTEGRATION=1 .venv/bin/python -m pytest -q
 ```
 
-Run the frontend checks from `frontend/`. The browser suite expects a live application at port 5173, or at `PLAYWRIGHT_BASE_URL` when configured.
+Run the frontend checks from `frontend/`. The browser suite expects a live application at port 5173, or at `PLAYWRIGHT_BASE_URL` when configured. It places demonstration orders and changes storefront records. Use an isolated demo deployment if you want to preserve a presentation workspace. Admin browser tests read `PLAYWRIGHT_ADMIN_EMAIL` and `PLAYWRIGHT_ADMIN_PASSWORD`, or the values in an ignored `.env.demo-access` file.
 
 ```sh
 npm run lint
@@ -201,10 +247,10 @@ npm run test:e2e
 ## Known limitations
 
 - The synthetic buying patterns and single temporal split limit how far the measured results can generalize.
-- A customer with no purchase history can receive an empty recommendation list. The engine ranks against an in-memory snapshot of the relevant Neo4j purchases and products per request, which suits the demonstration dataset.
-- MongoDB is the source of record. The graph reflects the most recent synchronization and has no background change-stream replication.
-- Local search uses bounded, case-insensitive literal matching. The explorer bounds results to one neighborhood or a small set of purchase paths.
-- The app is designed for a loopback-bound academic demonstration using synthetic records. A shared deployment would require application authentication, least-privilege database accounts, and HTTPS.
+- Recommendation ranking reads the purchase graph into memory for each request and is sized for demonstrations. Shoppers without purchase history receive popular products.
+- The demonstration ledger uses single-document atomic updates with standalone MongoDB. MongoDB’s document size limit bounds the volume of live orders and overrides. [MongoDB atomicity documentation](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)
+- Demo graph updates may briefly be pending while the synchronizer retries. The academic graph continues to use the original explicit synchronization workflow.
+- The default deployment binds to loopback and simulates payments and fulfillment. HTTPS deployments should enable secure session cookies and use deployment-specific database accounts.
 
 ## Author
 
