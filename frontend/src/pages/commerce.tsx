@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowRight, MessageSquare, Search, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
@@ -36,19 +37,19 @@ export function Customers() {
   const { q, debounced, page, update } = useListingFilters()
   const query = useApi<Page<Customer>>(queryPath('/customers', { q: debounced, page }))
   return <>
-    <PageHeader title="Customers" description="Explore customer profiles, preferences, and purchase histories." />
+    <PageHeader title={t("Customers")} description={t("Explore customer profiles, preferences, and purchase histories.")} />
     <Panel>
-      <div className="filter-bar compact-filters"><ListingSearch label="Search customers" placeholder="Name, ID, city or profile" value={q} change={(value) => update('q', value)} /></div>
-      <DataState query={query} label="Loading customers">{(data) => <>
+      <div className="filter-bar compact-filters"><ListingSearch label={t("Search customers")} placeholder={t("Name, ID, city or profile")} value={q} change={(value) => update('q', value)} /></div>
+      <DataState query={query} label={t("Loading customers")}>{(data) => <>
         {data.items.length ? <div className="table-wrap"><table className="data-table">
-          <thead><tr><th scope="col">Customer</th><th scope="col">Email</th><th scope="col">City</th><th scope="col">Profile</th><th scope="col">Joined</th></tr></thead>
+          <thead><tr><th scope="col">{t("Customer")}</th><th scope="col">{t("Email")}</th><th scope="col">{t("City")}</th><th scope="col">{t("Profile")}</th><th scope="col">{t("Joined")}</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.customer_id}>
             <td><div className="product-cell"><span className="initials">{initials(item.name)}</span><div>
               <Link className="row-primary" to={`/admin/customers/${item.customer_id}`}>{item.name}</Link><small>{item.customer_id}</small>
             </div></div></td>
-            <td>{item.email}</td><td>{item.city ?? '—'}</td><td>{item.profile ? <Badge variant="secondary">{item.profile}</Badge> : '—'}</td><td>{date(item.created_at)}</td>
+            <td>{item.email}</td><td>{item.city ?? '—'}</td><td>{item.profile ? <Badge variant="secondary">{t(item.profile)}</Badge> : '—'}</td><td>{date(item.created_at)}</td>
           </tr>)}</tbody>
-        </table></div> : <Empty title="No matching customers" description="Try another name, customer ID, or city." />}
+        </table></div> : <Empty title={t("No matching customers")} description={t("Try another name, customer ID, or city.")} />}
         <Pagination page={data} onPage={(next) => update('page', String(next))} />
       </>}</DataState>
     </Panel>
@@ -57,7 +58,7 @@ export function Customers() {
 
 function OrdersTable({ orders, showCustomer = true }: { orders: Order[]; showCustomer?: boolean }) {
   return <div className="table-wrap"><table className="data-table">
-    <thead><tr><th scope="col">Order</th>{showCustomer && <th scope="col">Customer</th>}<th scope="col">Date</th><th scope="col">Status</th><th scope="col" className="numeric">Units</th><th scope="col" className="numeric">Total</th></tr></thead>
+    <thead><tr><th scope="col">{t("Order")}</th>{showCustomer && <th scope="col">{t("Customer")}</th>}<th scope="col">{t("Date")}</th><th scope="col">{t("Status")}</th><th scope="col" className="numeric">{t("Units")}</th><th scope="col" className="numeric">{t("Total")}</th></tr></thead>
     <tbody>{orders.map((order) => <tr key={order.order_id}>
       <td><Link className="row-primary" to={`/admin/orders/${order.order_id}`}>{order.order_id}</Link></td>
       {showCustomer && <td><Link className="row-primary" to={`/admin/customers/${order.customer_id}`}>{order.customer_id}</Link></td>}
@@ -77,31 +78,31 @@ export function CustomerPage() {
   }), { enabled: Boolean(customer.data) })
 
   return <>
-    <PageHeader title={customer.data?.name ?? 'Customer details'} description={customerId}>
+    <PageHeader title={customer.data?.name ?? t("Customer details")} description={customerId}>
       {customer.data && <>
         <GraphLink type="customer" id={customerId} />
-        <Link to={`/admin/recommendations?customer=${encodeURIComponent(customerId)}`} className="primary-link"><Sparkles size={16} />Recommendations</Link>
+        <Link to={`/admin/recommendations?customer=${encodeURIComponent(customerId)}`} className="primary-link"><Sparkles size={16} />{t("Recommendations")}</Link>
       </>}
     </PageHeader>
-    <DataState query={customer} label="Loading customer">{(data) => <>
+    <DataState query={customer} label={t("Loading customer")}>{(data) => <>
       <div className="detail-grid">
-        <Panel title="Customer profile">
-          <Facts values={[['Email', data.email], ['City', data.city ?? '—'], ['Profile', data.profile ?? '—'], ['Joined', date(data.created_at)]]} />
+        <Panel title={t("Customer profile")}>
+          <Facts values={[[t("Email"), data.email], [t("City"), data.city ?? '—'], [t("Profile"), data.profile ? t(data.profile) : '—'], [t("Joined"), date(data.created_at)]]} />
         </Panel>
-        <Panel title="Shopping activity">
+        <Panel title={t("Shopping activity")}>
           <Facts values={[
-            ['Orders placed', number(data.order_count)], ['Completed orders', number(data.completed_order_count)],
-            ['Total spent', currency(data.total_spent)], ['Category preferences', data.categories.map((item) => item.name).join(', ') || '—'],
+            [t("Orders placed"), number(data.order_count)], [t("Completed orders"), number(data.completed_order_count)],
+            [t("Total spent"), currency(data.total_spent)], [t("Category preferences"), data.categories.map((item) => t(item.name)).join(', ') || '—'],
           ]} />
         </Panel>
       </div>
-      <Panel title="Purchase history" description="Completed orders" action={<Link to={`/admin/orders?customer_id=${customerId}`} className="text-link">All orders <ArrowRight size={14} /></Link>}>
-        <DataState query={history} label="Loading purchase history">{(result) => <>
-          {result.items.length ? <OrdersTable orders={result.items} showCustomer={false} /> : <Empty title="No completed purchases" />}
+      <Panel title={t("Purchase history")} description={t("Completed orders")} action={<Link to={`/admin/orders?customer_id=${customerId}`} className="text-link">{t("All orders")} <ArrowRight size={14} /></Link>}>
+        <DataState query={history} label={t("Loading purchase history")}>{(result) => <>
+          {result.items.length ? <OrdersTable orders={result.items} showCustomer={false} /> : <Empty title={t("No completed purchases")} />}
           <Pagination page={result} onPage={(next) => update('page', String(next))} />
         </>}</DataState>
       </Panel>
-      <Link className="outline-link detail-footer" to={`/admin/reviews?customer_id=${customerId}`}><MessageSquare size={16} />Customer reviews</Link>
+      <Link className="outline-link detail-footer" to={`/admin/reviews/academic?customer_id=${customerId}`}><MessageSquare size={16} />{t("Customer reviews")}</Link>
     </>}</DataState>
   </>
 }
@@ -112,17 +113,17 @@ export function Orders() {
   const customer = filters.get('customer_id') ?? ''
   const query = useApi<Page<Order>>(queryPath('/orders', { q: debounced, status, customer_id: customer, page }))
   return <>
-    <PageHeader title="Orders" description="Track completed, pending, and cancelled orders." />
+    <PageHeader title={t("Orders")} description={t("Track completed, pending, and cancelled orders.")} />
     <Panel>
       <div className="filter-bar compact-filters">
-        <ListingSearch label="Search orders" placeholder="Order or customer ID" value={q} change={(value) => update('q', value)} />
-        <Field label="Status"><select value={status} onChange={(event) => update('status', event.target.value)}>
-          <option value="">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option>
+        <ListingSearch label={t("Search orders")} placeholder={t("Order or customer ID")} value={q} change={(value) => update('q', value)} />
+        <Field label={t("Status")}><select value={status} onChange={(event) => update('status', event.target.value)}>
+          <option value="">{t("All statuses")}</option><option value="completed">{t("Completed")}</option><option value="pending">{t("Pending")}</option><option value="cancelled">{t("Cancelled")}</option>
         </select></Field>
-        {customer && <button type="button" className="outline-link" onClick={() => update('customer_id', '')}>Clear customer {customer}</button>}
+        {customer && <button type="button" className="outline-link" onClick={() => update('customer_id', '')}>{t("Clear customer")} {customer}</button>}
       </div>
-      <DataState query={query} label="Loading orders">{(data) => <>
-        {data.items.length ? <OrdersTable orders={data.items} /> : <Empty title="No matching orders" description="Try another search or order status." />}
+      <DataState query={query} label={t("Loading orders")}>{(data) => <>
+        {data.items.length ? <OrdersTable orders={data.items} /> : <Empty title={t("No matching orders")} description={t("Try another search or order status.")} />}
         <Pagination page={data} onPage={(next) => update('page', String(next))} />
       </>}</DataState>
     </Panel>
@@ -133,20 +134,20 @@ export function OrderPage() {
   const { orderId = '' } = useParams()
   const query = useApi<Order>(`/orders/${encodeURIComponent(orderId)}`)
   return <>
-    <PageHeader title={orderId || 'Order details'} description={query.data ? `Placed on ${date(query.data.created_at)}` : undefined}>
+    <PageHeader title={orderId || t("Order details")} description={query.data ? t("Placed on {{v1}}", { v1: date(query.data.created_at) }) : undefined}>
       {query.data && <GraphLink type="order" id={orderId} />}
     </PageHeader>
-    <DataState query={query} label="Loading order">{(data) => <>
-      <Panel title="Order summary">
+    <DataState query={query} label={t("Loading order")}>{(data) => <>
+      <Panel title={t("Order summary")}>
         <Facts values={[
-          ['Status', <OrderBadge key="order-status" status={data.status} />],
-          ['Customer', <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
-          ['Total', currency(data.total)],
+          [t("Status"), <OrderBadge key="order-status" status={data.status} />],
+          [t("Customer"), <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
+          [t("Total"), currency(data.total)],
         ]} />
       </Panel>
-      <Panel title="Order items">
+      <Panel title={t("Order items")}>
         <div className="table-wrap"><table className="data-table">
-          <thead><tr><th scope="col">Product</th><th scope="col" className="numeric">Quantity</th><th scope="col" className="numeric">Unit price</th><th scope="col" className="numeric">Subtotal</th></tr></thead>
+          <thead><tr><th scope="col">{t("Product")}</th><th scope="col" className="numeric">{t("Quantity")}</th><th scope="col" className="numeric">{t("Unit price")}</th><th scope="col" className="numeric">{t("Subtotal")}</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.product_id}>
             <td><Link className="row-primary" to={`/admin/products/${item.product_id}`}>{item.product_id}</Link></td>
             <td className="numeric">{number(item.quantity)}</td><td className="numeric">{currency(item.price)}</td>
@@ -165,26 +166,26 @@ export function Reviews() {
   const product = filters.get('product_id') ?? ''
   const query = useApi<Page<Review>>(queryPath('/reviews', { q: debounced, rating, customer_id: customer, product_id: product, page }))
   return <>
-    <PageHeader title="Reviews" description="Read customer feedback and filter reviews by rating." />
+    <PageHeader title={t("Academic reviews")} description={t("Read customer feedback and filter reviews by rating.")} />
     <Panel>
       <div className="filter-bar compact-filters">
-        <ListingSearch label="Search reviews" placeholder="Comment, review, product or customer ID" value={q} change={(value) => update('q', value)} />
-        <Field label="Rating"><select value={rating} onChange={(event) => update('rating', event.target.value)}>
-          <option value="">All ratings</option>{[5, 4, 3, 2, 1].map((value) => <option key={value} value={value}>{value} / 5</option>)}
+        <ListingSearch label={t("Search reviews")} placeholder={t("Comment, review, product or customer ID")} value={q} change={(value) => update('q', value)} />
+        <Field label={t("Rating")}><select value={rating} onChange={(event) => update('rating', event.target.value)}>
+          <option value="">{t("All ratings")}</option>{[5, 4, 3, 2, 1].map((value) => <option key={value} value={value}>{value} / 5</option>)}
         </select></Field>
-        {customer && <button type="button" className="outline-link" onClick={() => update('customer_id', '')}>Clear customer {customer}</button>}
-        {product && <button type="button" className="outline-link" onClick={() => update('product_id', '')}>Clear product {product}</button>}
+        {customer && <button type="button" className="outline-link" onClick={() => update('customer_id', '')}>{t("Clear customer")} {customer}</button>}
+        {product && <button type="button" className="outline-link" onClick={() => update('product_id', '')}>{t("Clear product")} {product}</button>}
       </div>
-      <DataState query={query} label="Loading reviews">{(data) => <>
+      <DataState query={query} label={t("Loading reviews")}>{(data) => <>
         {data.items.length ? <div className="table-wrap"><table className="data-table">
-          <thead><tr><th scope="col">Review</th><th scope="col">Product</th><th scope="col">Customer</th><th scope="col">Rating</th><th scope="col">Date</th></tr></thead>
+          <thead><tr><th scope="col">{t("Review")}</th><th scope="col">{t("Product")}</th><th scope="col">{t("Customer")}</th><th scope="col">{t("Rating")}</th><th scope="col">{t("Date")}</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.review_id}>
-            <td><Link className="row-primary" to={`/admin/reviews/${item.review_id}`}>{item.comment ?? item.review_id}</Link><small>{item.review_id}</small></td>
+            <td><Link className="row-primary" to={`/admin/reviews/${item.review_id}`}>{item.comment ? t(item.comment) : item.review_id}</Link><small>{item.review_id}</small></td>
             <td><Link className="row-primary" to={`/admin/products/${item.product_id}`}>{item.product_id}</Link></td>
             <td><Link className="row-primary" to={`/admin/customers/${item.customer_id}`}>{item.customer_id}</Link></td>
             <td><Rating value={item.rating} /></td><td>{date(item.created_at)}</td>
           </tr>)}</tbody>
-        </table></div> : <Empty title="No matching reviews" description="Try a different search or rating." />}
+        </table></div> : <Empty title={t("No matching reviews")} description={t("Try a different search or rating.")} />}
         <Pagination page={data} onPage={(next) => update('page', String(next))} />
       </>}</DataState>
     </Panel>
@@ -195,14 +196,14 @@ export function ReviewPage() {
   const { reviewId = '' } = useParams()
   const query = useApi<Review>(`/reviews/${encodeURIComponent(reviewId)}`)
   return <>
-    <PageHeader title={reviewId || 'Review details'} description="Customer review">
+    <PageHeader title={reviewId || t("Review details")} description={t("Customer review")}>
       {query.data && <GraphLink type="review" id={reviewId} />}
     </PageHeader>
-    <DataState query={query} label="Loading review">{(data) => <Panel title="Review information">
+    <DataState query={query} label={t("Loading review")}>{(data) => <Panel title={t("Review information")}>
       <Facts values={[
-        ['Product', <Link key="review-product" className="row-primary" to={`/admin/products/${data.product_id}`}>{data.product_id}</Link>],
-        ['Customer', <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
-        ['Rating', <Rating key="review-rating" value={data.rating} />], ['Date', date(data.created_at)], ['Comment', data.comment ?? '—'],
+        [t("Product"), <Link key="review-product" className="row-primary" to={`/admin/products/${data.product_id}`}>{data.product_id}</Link>],
+        [t("Customer"), <Link key="order-customer" className="row-primary" to={`/admin/customers/${data.customer_id}`}>{data.customer_id}</Link>],
+        [t("Rating"), <Rating key="review-rating" value={data.rating} />], [t("Date"), date(data.created_at)], [t("Comment"), data.comment ? t(data.comment) : '—'],
       ]} />
     </Panel>}</DataState>
   </>

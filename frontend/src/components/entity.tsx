@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n'
 import { AudioLines, BookOpen, Cable, CookingPot, Dumbbell, Footprints, Gamepad2, House, Laptop, Monitor, NotebookPen, Package, Shirt, Smartphone, Sparkles, Watch, Network } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { graphHref } from '@/lib/entities'
@@ -9,7 +10,7 @@ const categoryIcons = {
   CAT009: BookOpen, CAT010: House, CAT011: CookingPot, CAT012: Sparkles, CAT013: Cable, CAT014: NotebookPen, CAT015: Watch,
 }
 export function GraphLink({ type, id }: { type: SearchType; id: string }) {
-  return <Link className="outline-link" to={graphHref(type, id)}><Network size={16} />View in graph</Link>
+  return <Link className="outline-link" to={graphHref(type, id)}><Network size={16} />{t("View in graph")}</Link>
 }
 
 export function ProductMark({ category, large = false }: { category: string; large?: boolean }) {

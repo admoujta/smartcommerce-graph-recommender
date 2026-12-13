@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n'
 import { useState } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -12,7 +13,7 @@ import { useSession } from './use-session'
 export function RequireRole({ role }: { role: Account['role'] }) {
   const query = useSession()
   const { pathname, search } = useLocation()
-  if (query.isPending) return <Loading label="Checking your session" />
+  if (query.isPending) return <Loading label={t("Checking your session")} />
   if (query.isError) return <ErrorState error={query.error} retry={() => void query.refetch()} />
   if (!query.data) return <Navigate to={role === 'admin' ? '/admin/sign-in' : '/sign-in'} state={{ returnTo: pathname + search }} replace />
   if (query.data.role !== role) return <Navigate to={role === 'admin' ? '/admin/sign-in' : '/admin'} state={{ returnTo: pathname + search }} replace />
@@ -51,18 +52,18 @@ export function SignIn({ admin = false }: { admin?: boolean }) {
   return <section className="store-auth">
     <div className="store-auth-intro">
       {admin ? <LockKeyhole size={31} /> : <Waypoints size={31} />}
-      <h1>{admin ? 'Admin sign-in' : registering ? 'Create your account' : 'Welcome back'}</h1>
-      <p>{admin ? 'Sign in to manage the store and review the academic experiments.' : 'See your orders and recommendations based on your purchases.'}</p>
+      <h1>{admin ? t("Admin sign-in") : registering ? t("Create your account") : t("Welcome back")}</h1>
+      <p>{admin ? t("Sign in to manage the store and review the academic experiments.") : t("See your orders and recommendations based on your purchases.")}</p>
     </div>
     <form onSubmit={(event) => { event.preventDefault(); setFeedback(''); auth.mutate() }}>
-      {registering && <Field label="Name"><Input autoComplete="name" required minLength={2} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} /></Field>}
-      <Field label="Email"><Input type="email" autoComplete="username" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></Field>
-      <Field label="Password"><Input type="password" autoComplete={registering ? 'new-password' : 'current-password'} required minLength={10} maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} /></Field>
-      {feedback && <p className="store-error" role="alert">{feedback}</p>}
-      <Button disabled={auth.isPending} type="submit">{auth.isPending ? 'Please wait…' : registering ? 'Create account' : 'Sign in'} <ArrowRight size={17} /></Button>
+      {registering && <Field label={t("Name")}><Input autoComplete="name" required minLength={2} maxLength={80} value={name} onChange={(event) => setName(event.target.value)} /></Field>}
+      <Field label={t("Email")}><Input type="email" autoComplete="username" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></Field>
+      <Field label={t("Password")}><Input type="password" autoComplete={registering ? 'new-password' : 'current-password'} required minLength={10} maxLength={128} value={password} onChange={(event) => setPassword(event.target.value)} /></Field>
+      {feedback && <p className="store-error" role="alert">{t(feedback)}</p>}
+      <Button disabled={auth.isPending} type="submit">{auth.isPending ? t("Please wait…") : registering ? t("Create account") : t("Sign in")} <ArrowRight size={17} /></Button>
     </form>
     {!admin && <button className="text-link" onClick={() => { setMode(registering ? 'login' : 'register'); setFeedback('') }}>
-      {registering ? 'Already have an account? Sign in' : 'New to SmartCommerce? Create an account'}
+      {registering ? t("Already have an account? Sign in") : t("New to SmartCommerce? Create an account")}
     </button>}
   </section>
 }

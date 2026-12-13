@@ -1,4 +1,4 @@
-import type { Algorithm, Brand, Category, Order, Product } from '@/lib/types'
+import type { Algorithm, Analytics, Category, Order, Product } from '@/lib/types'
 
 export interface Account {
   account_id: string
@@ -12,6 +12,15 @@ export interface Account {
 export interface ShopProduct extends Product {
   price_minor: number
   description: string
+  description_fr: string
+  brand_slug: string | null
+  brand_name: string | null
+  image: string | null
+  image_alt: Partial<Record<'en' | 'fr', string>>
+  variant: Partial<Record<'en' | 'fr', string>>
+  specifications: Partial<Record<'en' | 'fr', Record<string, string>>>
+  average_rating: number | null
+  reviews_count: number
   active: boolean
 }
 
@@ -26,7 +35,7 @@ export interface ShopReview {
 
 export interface ShopProductDetails extends ShopProduct {
   category: Category | null
-  brand: Brand | null
+  brand: DisplayBrand | null
   average_rating: number | null
   reviews_count: number
   reviews: ShopReview[]
@@ -36,7 +45,7 @@ export interface CartLine { product_id: string; quantity: number }
 export interface DemoOrder {
   order_id: string
   account_id: string
-  items: (CartLine & { name: string; unit_price_minor: number })[]
+  items: (CartLine & { name: string; unit_price_minor: number; image?: string | null; variant?: Partial<Record<'en' | 'fr', string>> })[]
   total_minor: number
   status: 'completed' | 'cancelled'
   fulfillment: 'unfulfilled' | 'shipped' | 'delivered'
@@ -63,4 +72,24 @@ export interface DemoStats {
   revenue_minor: number
   registered_customers: number
   pending_graph_sync: number
+  recent_orders: DemoOrder[]
+  monthly_revenue: Analytics['monthly_revenue']
 }
+
+export interface DisplayBrand {
+  slug: string
+  name: string
+  description: Partial<Record<'en' | 'fr', string>>
+  logo: string | null
+  product_count: number
+}
+
+export interface CollectionSet {
+  featured: ShopProduct[]
+  best_sellers: ShopProduct[]
+  new_arrivals: ShopProduct[]
+}
+
+export type PresentationIndex = Record<string, { name: string; image: string; brand: string }>
+
+export interface ManagedReview extends ShopReview { product_id: string }

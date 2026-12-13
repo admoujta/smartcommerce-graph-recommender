@@ -1,3 +1,5 @@
+import { t } from '@/lib/i18n'
+import { usePresentation } from '@/store/presentation'
 import { useEffect, useRef, useState } from 'react'
 import cytoscape from 'cytoscape'
 import type { Core, ElementDefinition, EventObject, StylesheetJson } from 'cytoscape'
@@ -97,12 +99,12 @@ export function GraphCanvas({ data, selected, onSelect }: { data: Graph; selecte
   }
 
   return <div className="graph-stage">
-    <div className="graph-controls" aria-label="Graph viewport controls">
-      <Button type="button" variant="outline" size="icon-sm" onClick={() => zoom(1.2)} aria-label="Zoom in"><Plus /></Button>
-      <Button type="button" variant="outline" size="icon-sm" onClick={() => zoom(1 / 1.2)} aria-label="Zoom out"><Minus /></Button>
-      <Button type="button" variant="outline" size="icon-sm" onClick={fit} aria-label="Fit graph"><Focus /></Button>
+    <div className="graph-controls" aria-label={t("Graph viewport controls")}>
+      <Button type="button" variant="outline" size="icon-sm" onClick={() => zoom(1.2)} aria-label={t("Zoom in")}><Plus /></Button>
+      <Button type="button" variant="outline" size="icon-sm" onClick={() => zoom(1 / 1.2)} aria-label={t("Zoom out")}><Minus /></Button>
+      <Button type="button" variant="outline" size="icon-sm" onClick={fit} aria-label={t("Fit graph")}><Focus /></Button>
     </div>
-    <div ref={target} className="graph-canvas" aria-label="Interactive Neo4j graph" />
+    <div ref={target} className="graph-canvas" aria-label={t("Interactive Neo4j graph")} />
   </div>
 }
 
@@ -113,51 +115,53 @@ function EntityForm({ kind, seed, onExplore }: { kind: EntityType; seed: string;
     event.preventDefault()
     onExplore(draftKind, draftId.trim().toUpperCase())
   }}>
-    <Field label="Entity type"><select value={draftKind} onChange={(event) => {
+    <Field label={t("Entity type")}><select value={draftKind} onChange={(event) => {
       setDraftKind(event.target.value as EntityType)
       setDraftId('')
-    }}>{entityTypes.map((label) => <option key={label}>{label}</option>)}</select></Field>
-    <Field label="Business ID"><Input value={draftId} placeholder={`${prefixes[draftKind]}…`} required maxLength={13}
+    }}>{entityTypes.map((label) => <option key={label} value={label}>{t(label)}</option>)}</select></Field>
+    <Field label={t("Business ID")}><Input value={draftId} placeholder={`${prefixes[draftKind]}…`} required maxLength={13}
       onChange={(event) => setDraftId(event.target.value)} /></Field>
-    <Button type="submit" disabled={!draftId.trim()}><Network size={15} />Explore</Button>
+    <Button type="submit" disabled={!draftId.trim()}><Network size={15} />{t("Explore")}</Button>
   </form>
 }
 
 function GraphResult({ data, onExplore, paths }: { data: Graph; onExplore: (type: EntityType, id: string) => void; paths: boolean }) {
+  const presentation = usePresentation()
   const [selection, setSelection] = useState(data.root_id)
   const selected = data.nodes.find((node) => node.id === selection) ?? data.nodes[0]
   const kind = selected.type.toLowerCase() as SearchType
 
   function nodeLabel(node: GraphNode) {
-    return node.id === node.label ? node.id : `${node.label} · ${node.id}`
+    const label = presentation.data?.[node.id]?.name ?? t(node.label)
+    return node.id === label ? node.id : `${label} · ${node.id}`
   }
 
   return <div className="graph-layout">
-    <Panel title={paths ? 'Recommendation paths' : 'Graph neighborhood'} description={
-      `${number(data.nodes.length)} nodes · ${number(data.edges.length)} relationships${data.truncated ? ' · bounded view' : ''}`
+    <Panel title={paths ? t("Recommendation paths") : t("Graph neighborhood")} description={
+      t("{{v1}} nodes · {{v2}} relationships{{v3}}", { v1: number(data.nodes.length), v2: number(data.edges.length), v3: data.truncated ? ' · bounded view' : '' })
     }>
-      {paths && !data.paths.length && <Empty title="No supporting paths" description="Select a recommended product with purchase evidence." />}
+      {paths && !data.paths.length && <Empty title={t("No supporting paths")} description={t("Select a recommended product with purchase evidence.")} />}
       <GraphCanvas data={data} selected={selected.id} onSelect={setSelection} />
-      <div className="graph-node-legend" aria-label="Node legend">{entityTypes.map((type) => <span key={type}><i className="legend-dot" style={{ background: nodeColors[type] }} />{type}</span>)}</div>
+      <div className="graph-node-legend" aria-label={t("Node legend")}>{entityTypes.map((type) => <span key={type}><i className="legend-dot" style={{ background: nodeColors[type] }} />{t(type)}</span>)}</div>
       {data.paths.length > 0 && <details className="chart-data">
-        <summary>Path sequences</summary>
+        <summary>{t("Path sequences")}</summary>
         <ol>{data.paths.map((path) => <li key={path.join(' ')}>{path.join(' → ')}</li>)}</ol>
       </details>}
     </Panel>
-    <Panel title="Node details" description="Select a node in the graph or from the list.">
-      <div className="graph-node-picker"><Field label="Visible nodes"><select value={selected.id} onChange={(event) => setSelection(event.target.value)}>
+    <Panel title={t("Node details")} description={t("Select a node in the graph or from the list.")}>
+      <div className="graph-node-picker"><Field label={t("Visible nodes")}><select value={selected.id} onChange={(event) => setSelection(event.target.value)}>
         {data.nodes.map((node) => <option key={node.id} value={node.id}>{nodeLabel(node)}</option>)}
       </select></Field></div>
       <header className="graph-node-header">
-        <Badge variant="secondary"><i className="legend-dot" style={{ background: nodeColors[selected.type] }} />{selected.type}</Badge>
-        <strong>{selected.label}</strong>
+        <Badge variant="secondary"><i className="legend-dot" style={{ background: nodeColors[selected.type] }} />{t(selected.type)}</Badge>
+        <strong>{presentation.data?.[selected.id]?.name ?? t(selected.label)}</strong>
         <small>{selected.id}</small>
       </header>
       <Facts values={Object.entries(selected.properties).filter(([key]) => key !== 'name' && key !== `${kind}_id`)
         .map(([key, value]) => [titleCase(key), key === 'created_at' && typeof value === 'string' ? date(value) : propertyValue(value)])} />
       <div className="graph-node-actions">
-        <Button variant="outline" type="button" onClick={() => onExplore(selected.type, selected.id)}><GitFork size={15} />Explore this node</Button>
-        {kind !== 'category' && kind !== 'brand' && <Link to={entityHref(kind, selected.id)} className="text-link">Open record <ArrowUpRight size={14} /></Link>}
+        <Button variant="outline" type="button" onClick={() => onExplore(selected.type, selected.id)}><GitFork size={15} />{t("Explore this node")}</Button>
+        {kind !== 'category' && kind !== 'brand' && <Link to={entityHref(kind, selected.id)} className="text-link">{t("Open record")} <ArrowUpRight size={14} /></Link>}
       </div>
     </Panel>
   </div>
@@ -194,22 +198,22 @@ export default function GraphExplorer() {
     setParams(next, { replace: true })
   }
   return <>
-    <PageHeader title="Graph Explorer" description="Inspect Neo4j records, traverse their relationships, and follow recommendation paths.">
-      {inPaths && <Link to={queryPath('/admin/recommendations', { customer, algorithm, alpha: params.get('alpha') })} className="outline-link">Back to recommendations</Link>}
+    <PageHeader title={t("Graph Explorer")} description={t("Inspect Neo4j records, traverse their relationships, and follow recommendation paths.")}>
+      {inPaths && <Link to={queryPath('/admin/recommendations', { customer, algorithm, alpha: params.get('alpha') })} className="outline-link">{t("Back to recommendations")}</Link>}
     </PageHeader>
     <Panel>
       <EntityForm key={`${kind}/${id}`} kind={kind} seed={id} onExplore={explore} />
       {!inPaths && <fieldset className="relationship-filters">
-        <legend>Relationship filters</legend>
+        <legend>{t("Relationship filters")}</legend>
         <div>{relationshipTypes.map((type) => <label key={type}>
           <input type="checkbox" checked={activeTypes.includes(type)} disabled={activeTypes.length === 1 && activeTypes.includes(type)}
             onChange={(event) => setRelationships(event.target.checked ? [...activeTypes, type] : activeTypes.filter((active) => active !== type))} />
-          <span>{type}</span>
+          <span title={type}>{t(type)}</span>
         </label>)}
-        <Button variant="ghost" size="sm" disabled={activeTypes.length === relationshipTypes.length} onClick={() => setRelationships([...relationshipTypes])}>Reset filters</Button></div>
+        <Button variant="ghost" size="sm" disabled={activeTypes.length === relationshipTypes.length} onClick={() => setRelationships([...relationshipTypes])}>{t("Reset filters")}</Button></div>
       </fieldset>}
-      {inPaths && <div className="graph-path-context"><GitFork size={17} /><span>{customer} → {product} · shared purchase evidence</span></div>}
+      {inPaths && <div className="graph-path-context"><GitFork size={17} /><span>{customer} → {product} {t("· shared purchase evidence")}</span></div>}
     </Panel>
-    <DataState query={query} label="Loading graph">{(data) => <GraphResult key={`${data.root_id}/${inPaths ? product : kind}`} data={data} onExplore={explore} paths={inPaths} />}</DataState>
+    <DataState query={query} label={t("Loading graph")}>{(data) => <GraphResult key={`${data.root_id}/${inPaths ? product : kind}`} data={data} onExplore={explore} paths={inPaths} />}</DataState>
   </>
 }

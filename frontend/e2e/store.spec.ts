@@ -8,11 +8,11 @@ test('a shopper registers, checks out, gets graph recommendations, and writes a 
   const email = `shopper-${run}@example.test`
   const review = `An excellent simulated purchase, reference ${run}.`
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: /Good finds for/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Well chosen/ })).toBeVisible()
   await expect(page.getByRole('img', { name: /Green headphones/ })).toBeVisible()
   await page.getByRole('searchbox', { name: 'Search the store' }).fill('P0001')
   await page.getByRole('searchbox', { name: 'Search the store' }).press('Enter')
-  await page.getByRole('link', { name: 'Computers - Model 0001', exact: true }).click()
+  await page.getByRole('link', { name: 'Lenovo ThinkPad T14 Gen 5', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Similar products' })).toBeVisible()
   await page.locator('.store-product-info').getByRole('button', { name: 'Add to cart' }).click()
   await page.getByRole('link', { name: 'Cart, 1 item' }).click()
@@ -39,7 +39,7 @@ test('a shopper registers, checks out, gets graph recommendations, and writes a 
   await page.getByRole('link', { name: 'Shop your recommendations' }).click()
   await expect(page.getByRole('heading', { name: 'Picked for you' })).toBeVisible()
 
-  await page.getByRole('link', { name: 'My account' }).click()
+  await page.getByRole('link', { name: 'My account' }).first().click()
   await expect(page.getByRole('heading', { name: 'Purchase history' })).toBeVisible()
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await page.goto('/products/P0001')
@@ -58,12 +58,12 @@ test('an administrator edits catalog visibility and publishes a recommendation s
   test.skip(!hasAdmin, 'Set browser test administrator credentials')
   await adminLogin(page)
   await expect(page.getByRole('heading', { name: 'Storefront activity' })).toBeVisible()
-  await page.getByRole('link', { name: 'Manage products', exact: true }).click()
+  await page.getByRole('link', { name: 'Products', exact: true }).click()
   await page.getByRole('link', { name: 'Add product' }).click()
   const name = `Browser demo headphones ${Date.now()}`
   await page.getByLabel('Product name', { exact: true }).fill(name)
   await page.getByRole('combobox', { name: 'Category', exact: true }).selectOption('CAT004')
-  await page.getByRole('combobox', { name: 'Brand', exact: true }).selectOption('BR001')
+  await page.getByRole('combobox', { name: 'Brand', exact: true }).selectOption('sony')
   await page.getByLabel('Price (MAD)', { exact: true }).fill('12.50')
   await page.getByLabel('Available stock', { exact: true }).fill('5')
   await page.getByRole('button', { name: 'Save product' }).click()
@@ -75,6 +75,7 @@ test('an administrator edits catalog visibility and publishes a recommendation s
   await page.getByRole('searchbox', { name: 'Search storefront products' }).fill(name)
   await expect(page.getByText('Archived', { exact: true })).toBeVisible()
 
+  await page.getByRole('button', { name: 'Recommendation Lab', exact: true }).click()
   await page.getByRole('link', { name: 'Recommendation Engine', exact: true }).click()
   const setting = page.getByRole('combobox', { name: 'Storefront algorithm' })
   await setting.selectOption('hybrid')
@@ -83,9 +84,9 @@ test('an administrator edits catalog visibility and publishes a recommendation s
   await expect(page.getByText('95%', { exact: true }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Save storefront strategy' }).click()
   await expect(page.getByText('Storefront strategy saved.')).toBeVisible()
-  await page.getByRole('link', { name: 'Manage shoppers', exact: true }).click()
+  await page.getByRole('link', { name: 'Customers', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Manage shoppers' })).toBeVisible()
-  await page.getByRole('link', { name: 'Manage live orders', exact: true }).click()
+  await page.getByRole('link', { name: 'Orders', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Manage live orders' })).toBeVisible()
 })
 
@@ -117,7 +118,7 @@ test('an administrator fulfills an order through its interactive graph view', as
 test('the storefront supports mobile navigation without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  await expect(page.getByRole('heading', { name: /Good finds for/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Well chosen/ })).toBeVisible()
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390)
   await page.getByRole('navigation', { name: 'Store navigation' }).getByRole('link', { name: 'Shop', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Shop the catalog' })).toBeVisible()
