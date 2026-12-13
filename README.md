@@ -6,6 +6,8 @@ SmartCommerce is an academic engineering project for exploring graph-based e-com
 
 The shipped dataset contains 4,855 documents, 4,855 graph nodes, and 19,519 relationships. The shipped records are synthetic. The storefront records separate demonstration transactions, with simulated prices and revenue in Moroccan dirhams (MAD).
 
+The storefront and administration workspace support French and English. Use the persistent language selector in either header. Dates, prices, ratings, and numeric indicators follow the selected locale. Commercial model names use their original spelling.
+
 ## Run locally
 
 You need Docker Engine or Docker Desktop with Compose v2. The database and application ports bind to the loopback interface.
@@ -68,8 +70,8 @@ On the presentation machine, use the locally provisioned credentials if an ignor
 1. Open the storefront, use a customer account, and add an in-stock product to the cart.
 2. At checkout, enter fictional delivery details and select **Approve simulated payment**. The receipt appears in the customer’s purchase history. **Decline simulated payment** exercises the payment error flow.
 3. Open **For you** to see Neo4j recommendations that exclude products the customer already bought. The product page also shows similar products and accepts a review from verified buyers.
-4. Sign in as an administrator and open **Manage live orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
-5. Use **Manage products** and **Manage shoppers** to update storefront listings and accounts. Open **Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid for the storefront. The academic preview and stored comparison remain reproducible.
+4. Sign in as an administrator and open **Workspace → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
+5. Use **Products** and **Customers** to update listings and accounts. **Categories & Brands** opens the presentation taxonomy and bilingual brand editor. Open **Recommendation Lab → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid for the storefront. The academic preview and stored comparison remain reproducible.
 
 ## Architecture
 
@@ -89,11 +91,12 @@ flowchart LR
     project --> live[("Neo4j demo projection")]
     live --> api
     evaluation["Stored temporal evaluation"] --> api
+    presentation["Catalog identities and bilingual specifications"] --> api
 ```
 
 | Layer | Technology | Responsibility |
 | --- | --- | --- |
-| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide | Responsive storefront and admin workspace |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide, i18next | Responsive French and English storefront and admin workspace |
 | Visualizations | Recharts, Cytoscape.js | Revenue and status charts, bounded academic graph and live order graph |
 | API | Python 3.13, FastAPI, Pydantic, PyMongo, Neo4j Python driver | Validation, session auth, role checks, commerce, recommendations, and experiments |
 | Data | MongoDB 8.0 and Neo4j 5.26 Community | Academic data, demonstration commerce, and graph projections |
@@ -122,6 +125,29 @@ MongoDB enforces JSON Schema validators and unique business-key indexes. Neo4j p
 | `Product → BELONGS_TO → Category` | Catalog classification | 800 |
 | `Product → MADE_BY → Brand` | Manufacturer | 800 |
 
+### Catalog presentation
+
+The application overlays 800 commercial display records on the original business IDs. The original academic product and brand IDs, prices, stock, purchase relationships, orders, and source files remain available to the evaluation and benchmark scripts. Storefront sales and administrator overrides remain in the demo database. Customers can search by commercial name, ID, brand, or description. The storefront uses the commercial brand slug for public filters and brand pages. Real published product ratings are aggregated from the academic and storefront review collections.
+
+The overlay contains bilingual descriptions, variants, image alternatives, and specifications. The declared retail pack counts are demonstration listing variants. The featured shelf is curated. Best sellers are ranked by units in completed orders. New arrivals prioritize storefront listings by publication time and use a deterministic ID order for the imported catalog.
+
+To regenerate and verify the metadata from the repository root:
+
+```sh
+.venv/bin/python -m scripts.build_presentation
+.venv/bin/python -m scripts.validate_catalog_assets
+```
+
+The asset check verifies all 800 existing IDs, category and brand consistency, path safety, image dimensions, WebP format, and duplicate paths and hashes. The image files ship with the application, so shopping does not depend on third-party image URLs. Product pages provide an enlarged view of each image.
+
+### Assets and brand identifiers
+
+The catalog uses 800 independently assigned, optimized 320 × 320 WebP crop exports from 15 studio contact sheets produced with built-in ImageGen. The photographs are illustrated representations of the relevant product type. They are labeled in the product gallery and footer. Product titles identify commercial models for demonstration, and photo details and specifications are unsuitable for retail purchasing decisions.
+
+The contact-sheet prompt requested nine columns and six rows of isolated products, with an ivory backdrop, natural studio lighting, no legible text, and no logos. The 15 subjects were laptops, smartphones, game controllers, headphones, portable speakers, outdoor jackets, sneakers, sports backpacks, books, lamps, coffee makers, skincare packaging, computer mice, notebooks, and smartwatches.
+
+The brand directory uses 31 locally vendored Simple Icons symbols where available. Other brands are shown using their name in a neutral typographic treatment. SmartCommerce is an independent academic demonstration. Third-party marks identify their respective owners. [Simple Icons disclaimer](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md) · [Simple Icons license](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md)
+
 ### Demonstration data and synchronization
 
 The MongoDB demo database defaults to `smartcommerce_demo`. It stores shopper and administrator accounts, hashed sessions, storefront reviews, catalog overrides, inventory changes, and orders. Checkout calculates prices from the server-side catalog and atomically saves the receipt with its inventory deductions. A per-account idempotency key lets clients retry an unchanged checkout without duplicating the order.
@@ -130,17 +156,19 @@ Approved orders are stored as completed purchases for the simulation. Fulfillmen
 
 ## API
 
-All API paths below are relative to `/api`. Browse routes are public. A session cookie grants account access and the server checks the role and record ownership. Write requests require JSON where applicable and the `X-SmartCommerce-Action: 1` header. The API also verifies the browser origin. Use Swagger UI to inspect schemas and errors. [Swagger UI](http://localhost:5173/docs)
+All API paths below are relative to `/api`. The admin and academic analytics endpoints accept optional `start` and `end` dates in YYYY-MM-DD format. Sales and order figures cover that UTC range, and catalog and customer totals are current snapshots. Browse routes are public. A session cookie grants account access and the server checks the role and record ownership. Write requests require JSON where applicable and the `X-SmartCommerce-Action: 1` header. The API also verifies the browser origin. Use Swagger UI to inspect schemas and errors. [Swagger UI](http://localhost:5173/docs)
 
 | Endpoints | Access and purpose |
 | --- | --- |
 | `/auth/register`, `/auth/login`, `/auth/logout`, `/auth/me` | Create a shopper account, establish or revoke a session, read the current account |
 | `/shop/products`, `/shop/products/{id}`, `/shop/categories`, `/shop/brands` | Public catalog, inventory, specifications and reviews |
-| `/shop/featured`, `/shop/products/{id}/similar` | Public graph-powered discovery |
+| `/shop/featured`, `/shop/products/{id}/similar`, `/shop/collections` | Public discovery, featured products, best sellers and new arrivals |
+| `/shop/brands/{slug}`, `/shop/presentation` | Commercial brand profile and academic-to-presentation label index |
 | `/shop/checkout`, `/shop/orders`, `/shop/orders/{id}`, `/shop/account` | Shopper checkout, own order history, and profile |
 | `/shop/recommendations`, `/shop/products/{id}/review` | Shopper personalization and verified-purchase reviews |
 | `/admin/products`, `/admin/products/{id}`, `/admin/customers`, `/admin/customers/{id}` | Admin product creation and editing, publishing, inventory, and account management |
 | `/admin/summary`, `/admin/orders`, `/admin/orders/{id}/actions/{action}`, `/admin/orders/{id}/graph` | Admin demo analytics, fulfillment, synchronization and live graph |
+| `/admin/brands/{slug}`, `/admin/reviews` | Bilingual brand descriptions and storefront reviews |
 | `/admin/recommendation-settings` | Admin-published storefront algorithm and hybrid weight |
 | `/analytics/overview`, `/products`, `/customers`, `/orders`, `/reviews`, `/search` | Admin access to the academic dataset |
 | `/recommendations/{customer_id}`, `/graph/stats`, `/graph/neighborhood/{kind}/{id}`, `/graph/recommendation-paths/{customer_id}/{product_id}` | Admin academic graph and recommendation evidence |
@@ -196,7 +224,9 @@ The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `
 
 ![Customer storefront homepage with category navigation and featured products](docs/assets/storefront.jpg)
 
-![Administration dashboard with demonstration activity and academic analytics](docs/assets/overview.jpg)
+![Product gallery and French product details](docs/assets/product-fr.jpg)
+
+![Administration dashboard in French with demonstration activity and academic analytics](docs/assets/overview.jpg)
 
 ![Interactive graph explorer showing recommendation paths](docs/assets/graph.jpg)
 
