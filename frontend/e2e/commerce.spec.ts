@@ -18,6 +18,13 @@ test('displays real business metrics and navigates the catalog and global search
   await page.getByRole('button', { name: /Computers - Model 0001/ }).click()
   await expect(page.getByRole('heading', { name: 'Computers - Model 0001' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Specifications' })).toBeVisible()
+  await page.getByRole('button', { name: 'Next page' }).click()
+  await expect(page.getByText('Page 2 of 4')).toBeVisible()
+  await page.getByRole('button', { name: 'Open global search' }).click()
+  await page.getByRole('searchbox', { name: 'Search all records' }).fill('P0800')
+  await page.getByRole('button', { name: /Electronics - Model 0800/ }).click()
+  await expect(page.getByRole('heading', { name: 'Electronics - Model 0800' })).toBeVisible()
+  await expect(page.locator('.review-list li')).toHaveCount(2)
 
   await page.getByRole('button', { name: 'Collapse sidebar' }).click()
   await expect(page.getByRole('button', { name: 'Expand sidebar' })).toBeVisible()

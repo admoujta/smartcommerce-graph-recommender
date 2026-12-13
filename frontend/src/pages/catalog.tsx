@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { FilterX, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -85,7 +84,8 @@ export function ProductCatalog() {
 export function ProductPage() {
   const { productId = '' } = useParams()
   const product = useApi<ProductDetails>(`/products/${encodeURIComponent(productId)}`)
-  const [page, setPage] = useState(1)
+  const [filters, setFilters] = useSearchParams()
+  const page = Number(filters.get('page') ?? 1)
   const reviews = useApi<Page<Review>>(queryPath('/reviews', { product_id: productId, page, page_size: 6 }), { enabled: Boolean(product.data) })
 
   return <>
@@ -112,13 +112,13 @@ export function ProductPage() {
         </Panel>
       </div>
       <Panel title="Customer reviews" description="Feedback from customers with a completed purchase">
-        <DataState query={reviews} label="Loading reviews">{(result) => result.total ? <>
-          <ul className="review-list">{result.items.map((review) => <li key={review.review_id}>
+        <DataState query={reviews} label="Loading reviews">{(result) => <>
+          {result.items.length ? <ul className="review-list">{result.items.map((review) => <li key={review.review_id}>
             <header><Link className="row-primary" to={`/customers/${review.customer_id}`}>{review.customer_id}</Link><Rating value={review.rating} /><time>{date(review.created_at)}</time></header>
             <p>{review.comment ?? 'No written comment.'}</p>
-          </li>)}</ul>
-          <Pagination page={result} onPage={setPage} />
-        </> : <Empty title="No reviews for this product" />}</DataState>
+          </li>)}</ul> : <Empty title={result.total ? 'No reviews on this page' : 'No reviews for this product'} />}
+          {result.total > 0 && <Pagination page={result} onPage={(next) => setFilters(next === 1 ? {} : { page: String(next) })} />}
+        </>}</DataState>
       </Panel>
     </>}</DataState>
   </>
