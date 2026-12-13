@@ -1,297 +1,211 @@
-<a id="top"></a>
+# SmartCommerce
 
-<div align="center">
+![SmartCommerce project banner](docs/assets/smartcommerce-banner.svg)
 
-<img src="docs/assets/smartcommerce-banner.svg" alt="SmartCommerce — Graph-based recommendation engine" width="100%">
+SmartCommerce is an academic engineering project for exploring graph-based e-commerce recommendations. It combines a MongoDB catalog and transaction store with a Neo4j projection of customer, product, and purchase relationships. A read-only FastAPI service powers a React dashboard for commerce analytics, recommendation explanations, and database experiments.
 
-<br>
+The shipped dataset contains 4,855 documents, 4,855 graph nodes, and 19,519 relationships. All people, orders, reviews, and amounts are synthetic. Revenue is simulated in Moroccan dirhams (MAD).
 
-[![MongoDB](https://img.shields.io/badge/MongoDB-8.0-00684A?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![Neo4j](https://img.shields.io/badge/Neo4j-5.26-018BFF?style=for-the-badge&logo=neo4j&logoColor=white)](https://neo4j.com/)
-[![Python](https://img.shields.io/badge/Python-Planned-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+## Run locally
 
-![Development](https://img.shields.io/badge/STATUS-ACTIVE%20DEVELOPMENT-16A34A?style=flat-square)
-![Architecture](https://img.shields.io/badge/ARCHITECTURE-HYBRID%20NOSQL-0891B2?style=flat-square)
-![Domain](https://img.shields.io/badge/DOMAIN-DATA%20ENGINEERING-64748B?style=flat-square)
+You need Docker Engine or Docker Desktop with Compose v2. The database and application ports bind to the loopback interface.
 
-**From disconnected data to connected intelligence.**
+### Existing SmartCommerce databases
 
-[Overview](#01--overview) &nbsp;·&nbsp; [Architecture](#02--architecture) &nbsp;·&nbsp; [Data Model](#03--data-modeling) &nbsp;·&nbsp; [Quickstart](#05--quickstart) &nbsp;·&nbsp; [Roadmap](#08--roadmap)
+Use the existing repository-root `.env` and start the application. Compose reuses the configured database volumes and their credentials.
 
-</div>
-
----
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-**01 — STORE**
-
-MongoDB for flexible, document-oriented operational data.
-
-</td>
-<td width="33%" valign="top">
-
-**02 — CONNECT**
-
-Neo4j for modeling and traversing meaningful relationships.
-
-</td>
-<td width="33%" valign="top">
-
-**03 — RECOMMEND**
-
-Planned Python-powered ranking and explainable suggestions.
-
-</td>
-</tr>
-</table>
-
-## 01 / Overview
-
-SmartCommerce is an engineering project exploring how document-oriented and graph databases can work together to deliver personalized, explainable e-commerce recommendations.
-
-Traditional product catalogs are effective at storing product information, but recommendations also depend on the relationships between customers, products and interactions. SmartCommerce is designed to combine the flexibility of MongoDB with the relationship traversal capabilities of Neo4j.
-
-The objective is to move beyond isolated product records and discover meaningful connections in customer behavior.
-
-> **Project status:** The Docker-based database infrastructure is established. The Python data pipeline, recommendation engine and application layer are planned; this repository is not yet a complete recommendation service.
-
-| Engineering objective | Intended outcome |
-| :--- | :--- |
-| Polyglot persistence | Select the appropriate database for each workload |
-| Behavioral modeling | Represent customer interactions as graph relationships |
-| Personalization | Discover relevant products from shared purchasing patterns |
-| Explainability | Expose the relationships behind a recommendation |
-| Reproducibility | Run the database environment consistently with Docker Compose |
-
-## 02 / Architecture
-
-The target architecture separates operational data storage, graph projection and recommendation logic. Implementation status is documented in the [roadmap](#08--roadmap); the diagram below describes the intended system, not a deployed application.
-
-```mermaid
-flowchart LR
-    A["E-commerce events<br/>and product catalog"] --> B["Python ingestion<br/>and validation"]
-    B --> M[("MongoDB<br/>Document storage")]
-    M --> S["Graph projection<br/>and synchronization"]
-    S --> N[("Neo4j<br/>Relationship graph")]
-    N --> R["Recommendation<br/>and ranking engine"]
-    M --> R
-    R --> O["Ranked products<br/>and explanations"]
-    classDef database fill:#123c4a,stroke:#38bdf8,color:#fff
-    class M,N database
-```
-
-| Layer | Technology | Responsibility |
-| :--- | :--- | :--- |
-| Document database | MongoDB 8.0 | Product metadata, customer records and interaction events |
-| Graph database | Neo4j 5.26 Community | Customer-product relationships and graph traversal |
-| Processing | Python (planned) | Data validation, ingestion, projection and ranking |
-| Infrastructure | Docker Compose | Service isolation, networking and persistent volumes |
-| Query languages | MongoDB Query API / Cypher | Document queries, aggregations and relationship traversal |
-
-**Design decision:** MongoDB is intended to hold the canonical operational records. Neo4j is intended to contain a derived graph projection, linked by stable business identifiers. Keeping these responsibilities separate avoids treating two databases as independent sources of truth.
-
-## 03 / Data modeling
-
-### MongoDB — proposed document structure
-
-The following is an illustrative product document, not a record already seeded in the repository.
-
-```json
-{
-  "productId": "P001",
-  "name": "Mechanical Keyboard",
-  "categoryId": "electronics",
-  "price": 89.99,
-  "currency": "USD",
-  "active": true
-}
-```
-
-Proposed collections include `users`, `products`, and `interactions`. Unique business identifiers and indexes will support lookups and graph synchronization.
-
-### Neo4j — proposed property graph
-
-```mermaid
-flowchart LR
-    U1(("User A")) -->|PURCHASED| P1(("Product A"))
-    U2(("User B")) -->|PURCHASED| P1
-    U2 -->|PURCHASED| P2(("Product B"))
-    U1 -. "Candidate recommendation" .-> P2
-    P1 -->|BELONGS_TO| C(("Category"))
-    P2 -->|BELONGS_TO| C
-```
-
-| Graph element | Purpose |
-| :--- | :--- |
-| `User` | Customer identity |
-| `Product` | Catalog item |
-| `Category` | Product classification |
-| `PURCHASED` | Observed purchase behavior |
-| `VIEWED` | Observed browsing behavior |
-| `BELONGS_TO` | Product categorization |
-
-The initial graph model is a proposal. Constraints, indexes, relationship properties and synchronization rules will be introduced alongside the data pipeline.
-
-## 04 / Recommendation strategy
-
-The first planned algorithm is a graph-based collaborative filtering baseline. Customers who purchased common products are used to identify candidate products that the target customer has not purchased.
-
-```cypher
-MATCH (u:User {userId: $userId})-[:PURCHASED]->(shared:Product)
-      <-[:PURCHASED]-(peer:User)-[:PURCHASED]->(candidate:Product)
-WHERE peer <> u
-  AND NOT EXISTS {
-    MATCH (u)-[:PURCHASED]->(candidate)
-  }
-RETURN candidate.productId AS productId,
-       count(DISTINCT peer) AS score,
-       collect(DISTINCT shared.productId) AS sharedProducts
-ORDER BY score DESC, productId ASC
-LIMIT 10;
-```
-
-This illustrative query assumes the proposed labels, relationships and properties have been created and populated. It ranks candidates by the number of distinct supporting peers and returns shared product identifiers as evidence for an explanation.
-
-Later iterations can incorporate interaction weighting, recency, product availability and cold-start strategies. Recommendation quality should be evaluated with a time-aware holdout and metrics such as Precision@K, Recall@K and NDCG@K. No benchmark results are claimed at this stage.
-
-## 05 / Quickstart
-
-### Prerequisites
-
-- Git
-- Docker Engine or Docker Desktop
-- Docker Compose v2
-- Available local ports: `27018`, `7474`, `7687`
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/admoujta/smartcommerce-graph-recommender.git
-cd smartcommerce-graph-recommender
-```
-
-### 2. Configure the environment
-
-Create a local `.env` file in the repository root. Replace the example values with strong, unique passwords before starting the services.
-
-```dotenv
-MONGO_USERNAME=smartcommerce_admin
-MONGO_PASSWORD=replace_with_a_strong_password
-NEO4J_PASSWORD=replace_with_another_strong_password
-```
-
-The existing `.gitignore` excludes `.env` files. Do not commit real credentials.
-
-### 3. Start the infrastructure
-
-```bash
-docker compose up -d
+```sh
+docker compose up -d --build
 docker compose ps
 ```
 
-### 4. Connect to the databases
+### First launch with empty volumes
 
-| Service | Local endpoint | Authentication |
-| :--- | :--- | :--- |
-| MongoDB | `127.0.0.1:27018` | Configured MongoDB username/password; auth source `admin` |
-| Neo4j Browser | http://localhost:7474 | User `neo4j` and configured password |
-| Neo4j Bolt | `bolt://localhost:7687` | User `neo4j` and configured password |
+Copy the example only on a fresh checkout. Set unique passwords and update the password in `MONGO_URI` if you also plan to run Python tools on the host. The bootstrap loads the committed dataset through the existing importer and synchronizer, sets up the validators and indexes, and preserves the shipped business identifiers.
 
-MongoDB shell:
-
-```bash
-docker compose exec mongodb mongosh --authenticationDatabase admin --username smartcommerce_admin --password
+```sh
+cp .env.example .env
+# Edit .env before running the next command.
+./scripts/bootstrap.sh
+docker compose up -d --build
 ```
 
-Enter the MongoDB password when prompted, then run:
+| Service | URL or address |
+| --- | --- |
+| React application | [localhost:5173](http://localhost:5173) |
+| Swagger UI | [localhost:5173/docs](http://localhost:5173/docs) |
+| Direct FastAPI service | [localhost:8000/docs](http://localhost:8000/docs) |
+| MongoDB | `127.0.0.1:27018`, authentication database `admin` |
+| Neo4j Browser | [localhost:7474](http://localhost:7474) |
+| Neo4j Bolt | `bolt://127.0.0.1:7687` |
 
-```javascript
-use smartcommerce
-db.runCommand({ ping: 1 })
-```
-
-Neo4j shell:
-
-```bash
-docker compose exec neo4j cypher-shell -u neo4j
-```
-
-Enter the Neo4j password when prompted, then run:
-
-```cypher
-RETURN 1 AS connection_check;
-```
-
-### 5. Manage the environment
-
-```bash
-# Inspect service logs
-docker compose logs --tail=100
-
-# Stop services and preserve data
+```sh
+curl --fail http://localhost:5173/api/health
+docker compose logs --tail=100 backend frontend
 docker compose down
 ```
 
-> **Data persistence:** MongoDB and Neo4j use named Docker volumes. Running `docker compose down -v` removes these volumes and deletes stored database data. Use that command only for an intentional reset.
+`docker compose down` retains the named database volumes. Credentials are applied when a database volume is first initialized. Keep the matching credentials when reusing a volume. Compose builds its MongoDB connection with the existing username and password variables. A host-side Python process reads `MONGO_URI`.
 
-## 06 / Repository essentials
+## Architecture
 
-```text
-smartcommerce-graph-recommender/
-├── docs/
-│   └── assets/
-│       └── smartcommerce-banner.svg  # Project visual identity
-├── docker-compose.yml   # MongoDB and Neo4j infrastructure
-├── requirements.txt     # Reserved for Python dependencies
-├── .gitignore           # Local secrets and generated files
-└── README.md            # Technical documentation
+```mermaid
+flowchart LR
+    files["Shipped synthetic JSON"] --> ingest["Python import and validation"]
+    ingest --> mongo[("MongoDB 8.0")]
+    mongo --> sync["Idempotent graph synchronization"]
+    sync --> neo[("Neo4j 5.26")]
+    browser["React workspace"] --> nginx["NGINX"]
+    nginx --> api["FastAPI · REST and OpenAPI"]
+    api --> mongo
+    api --> neo
+    eval["Stored temporal evaluation JSON"] --> api
 ```
 
-The infrastructure can be started independently of the future Python application. The requirements file is currently empty; no Python entry point is documented until one is available.
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Lucide | Responsive workspace, global search, dark mode, catalog and commerce views |
+| Visualizations | Recharts, Cytoscape.js | Monthly revenue, status distribution, and bounded graph exploration |
+| API | Python 3.13, FastAPI, Pydantic, PyMongo, Neo4j Python driver | Validation, health, aggregations, recommendations, and benchmark results |
+| Data | MongoDB 8.0 and Neo4j 5.26 Community | Canonical documents and derived graph |
+| Runtime | Docker Compose, Uvicorn, NGINX | Container orchestration and same-origin frontend/API routing |
 
-## 07 / Security & reliability
+### Data model
 
-The existing Compose configuration binds database ports to the loopback interface and configures database authentication through environment variables. Data is persisted using named volumes.
+| MongoDB collection | Business key | Seeded records | Important fields |
+| --- | --- | ---: | --- |
+| `customers` | `customer_id` | 500 | Name, email, city, profile, category preferences |
+| `products` | `product_id` | 800 | Category and brand IDs, price, stock, attributes |
+| `orders` | `order_id` | 1,500 | Customer ID, embedded items, status, total, creation time |
+| `reviews` | `review_id` | 2,000 | Customer and product IDs, rating, comment |
+| `categories` | `category_id` | 15 | Name and description |
+| `brands` | `brand_id` | 40 | Name and country |
 
-For future deployment, the project should introduce least-privilege application accounts, secret management, encrypted database connections, automated backups, health checks and integration testing. The local Compose environment is not presented as production hardened.
+MongoDB enforces JSON Schema validators and unique business-key indexes. Neo4j projects the same IDs into `Customer`, `Product`, `Order`, `Review`, `Category`, and `Brand` labels with uniqueness constraints.
 
-Database initialization credentials are generally applied on first initialization. Changing the environment file alone may not rotate credentials in existing persistent volumes.
+| Directed relationship | Meaning | Seeded edges |
+| --- | --- | ---: |
+| `Customer → PLACED → Order` | Order ownership | 1,500 |
+| `Order → CONTAINS → Product` | Line item with quantity and historical price | 6,709 |
+| `Customer → PURCHASED → Product` | Aggregate quantity from completed orders | 5,710 |
+| `Customer → WRITES → Review` | Review authorship | 2,000 |
+| `Review → ABOUT → Product` | Reviewed product | 2,000 |
+| `Product → BELONGS_TO → Category` | Catalog classification | 800 |
+| `Product → MADE_BY → Brand` | Manufacturer | 800 |
 
-## 08 / Roadmap
+## API
 
-| Milestone | Status |
-| :--- | :--- |
-| Docker Compose infrastructure | Complete |
-| MongoDB and Neo4j service configuration | Complete |
-| Environment variable and Git ignore configuration | Complete |
-| Document schemas and graph constraints | Planned |
-| Dataset ingestion and graph synchronization | Planned |
-| Collaborative filtering and explanation engine | Planned |
-| Cold-start and ranking improvements | Planned |
-| API, tests and recommendation evaluation | Planned |
+All application endpoints use `GET` under `/api`. List responses expose `items`, `total`, `page`, and `page_size`. The API returns 404 for missing records, 422 for invalid input, and 503 for dependency failures. The aggregate health response reports both database statuses even when one check fails.
 
-## 09 / Author
+| Endpoint | Purpose |
+| --- | --- |
+| `/health`, `/health/mongodb`, `/health/neo4j` | Connection probes |
+| `/products`, `/products/{id}`, `/categories`, `/brands` | Catalog filters, stock, specifications, and ratings |
+| `/customers`, `/customers/{id}`, `/customers/{id}/purchases` | Profiles and completed purchase history |
+| `/orders`, `/orders/{id}`, `/reviews`, `/reviews/{id}` | Commerce records and filters |
+| `/search?q=...` | Literal search across the six entity types |
+| `/analytics/overview` | Order and catalog KPIs, completed-order revenue, best sellers, ratings, stock |
+| `/recommendations/{customer_id}` | Jaccard, cosine, or hybrid scores and supporting evidence |
+| `/graph/stats`, `/graph/neighborhood/{kind}/{id}` | Graph counts and bounded, filterable one-hop traversal |
+| `/graph/recommendation-paths/{customer_id}/{product_id}` | Purchase paths that support a candidate |
+| `/evaluation` | Committed temporal evaluation artifact |
+| `/benchmarks/mongodb`, `/benchmarks/neo4j` | Live scan, automatic planner, and forced-index plans |
 
-**Moujtahid Adam**  
-Engineering student — Computer Science & Networks  
-École Marocaine des Sciences de l'Ingénieur (EMSI)
+```sh
+curl 'http://localhost:5173/api/products?category_id=CAT001&sort=price&direction=asc&page_size=5'
+curl 'http://localhost:5173/api/recommendations/C0001?algorithm=hybrid&alpha=0.7&limit=5'
+curl 'http://localhost:5173/api/graph/neighborhood/Customer/C0001?relationships=PURCHASED&relationships=PLACED&limit=20'
+```
 
-[![GitHub](https://img.shields.io/badge/GitHub-admoujta-181717?style=flat-square&logo=github)](https://github.com/admoujta)
+## Recommendation algorithms
 
-This project is part of an academic exploration of Big Data, NoSQL systems and graph-based recommendation techniques.
+- **Jaccard collaborative filtering** compares the target customer’s purchase set with other customers using intersection divided by union. It sums the similarities of up to 20 neighbors who bought each candidate. The API uses Jaccard by default because it led precision, recall, F1, and execution time in the shipped experiment.
+- **Cosine collaborative filtering** compares binary buyer sets for product pairs and sums candidate similarities across the target customer’s previously purchased products. It achieved the widest catalog coverage in the experiment.
+- **Hybrid** divides each strategy’s scores by its own maximum, then combines them as `α × Jaccard + (1 − α) × Cosine`, with α ranging from 0 to 1. Running both strategies adds computation and allows the user to shift the weight between their signals.
 
----
+The algorithms exclude unavailable and already-purchased products. Scores are ranking values with algorithm-specific scales and no purchase-probability interpretation. The explorer shows paths through a shared product and another buyer. Jaccard paths are restricted to the neighbors used by the algorithm.
 
-<div align="center">
+### Temporal evaluation
 
-**SMARTCOMMERCE**
+The evaluator splits each customer–product pair by its first completed purchase against the cutoff of 1 September 2026 at 00:00 UTC. The holdout keeps in-stock products unseen in training. The report contains 4,733 training and 971 held-out interactions across the data split. Metrics are evaluated for the 185 customers with both a training history and an eligible held-out purchase, at K = 10 and hybrid α = 0.5.
 
-*Designed to turn relationships into relevant recommendations.*
+Precision, recall, and F1 are averaged across eligible customers. Hit rate is the share with at least one hit. Coverage is the share of the in-stock catalog recommended at least once. Execution time is mean Python ranking time per eligible customer and excludes API and database I/O.
 
-[Back to top](#top) &nbsp;·&nbsp; [GitHub profile](https://github.com/admoujta)
+| Metric | Jaccard | Cosine | Hybrid |
+| --- | ---: | ---: | ---: |
+| Precision@10 | **8.16%** | 7.19% | 7.78% |
+| Recall@10 | **17.55%** | 15.22% | 16.44% |
+| F1-score@10 | **10.63%** | 9.38% | 10.12% |
+| Hit Rate@10 | **55.68%** | 52.97% | 53.51% |
+| Catalog coverage | 21.58% | **31.99%** | 23.34% |
+| Mean execution time | **0.5025 ms** | 3.8374 ms | 5.1851 ms |
 
-</div>
+The rounded figures come from the [original evaluation artifact](datasets/processed/evaluation_results.json). The synthetic experiment does not establish real-world commercial effectiveness.
+
+## Database benchmarks
+
+The table shows one observed run on MongoDB 8.0.40 and Neo4j 5.26.35. The UI measures the currently connected databases on request. MongoDB uses `explain("executionStats")` and reports documents read, index keys examined, and server-reported milliseconds. Neo4j sums DB Hits across its `PROFILE` operators and displays driver-reported server result availability plus consumption time. The counts are different measurement units. Single-run times vary with cache, workload, and timer resolution. A reported 0 ms is possible at millisecond resolution.
+
+| Database and workload | Rows | Scan → forced index | Scan time → forced index |
+| --- | ---: | --- | ---: |
+| MongoDB · Category and price | 14 | 800 → 14 documents examined | 2 → 0 ms |
+| MongoDB · Customer order history | 3 | 1,500 → 3 documents examined | 0 → 0 ms |
+| MongoDB · Out of stock | 3 | 800 → 3 documents examined | 0 → 0 ms |
+| Neo4j · Category and price | 14 | 1,683 → 43 DB Hits | 10 → 0 ms |
+| Neo4j · Out of stock | 3 | 1,607 → 10 DB Hits | 2 → 0 ms |
+| Neo4j · Completed orders in September | 127 | 4,626 → 384 DB Hits | 5 → 1 ms |
+
+The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `IXSCAN`. All nine Neo4j profiles returned matching rows within each workload. The baseline used `NodeByLabelScan`, and both indexed variants used `NodeIndexSeek`. The source workloads are in the [MongoDB benchmark](database/mongodb/benchmark.js) and [Neo4j benchmark](database/neo4j/benchmark.cypher).
+
+## Screenshots
+
+![Overview dashboard with live synthetic order and revenue analytics](docs/assets/overview.jpg)
+
+![Interactive graph explorer showing recommendation paths](docs/assets/graph.jpg)
+
+## Development and tests
+
+For local development, use Python 3.13 and Node.js 26. With both databases running, use two terminals for hot reload. Stop the Compose application services first if they hold ports 8000 and 5173.
+
+```sh
+docker compose stop backend frontend
+docker compose up -d mongodb neo4j
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m uvicorn backend.main:app --reload
+```
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Run the backend tests from the repository root. The integration suite expects the initialized dataset and benchmark indexes.
+
+```sh
+.venv/bin/python -m pytest -q
+SMARTCOMMERCE_INTEGRATION=1 .venv/bin/python -m pytest -q
+```
+
+Run the frontend checks from `frontend/`. The browser suite expects a live application at port 5173, or at `PLAYWRIGHT_BASE_URL` when configured.
+
+```sh
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+## Known limitations
+
+- The synthetic buying patterns and single temporal split limit how far the measured results can generalize.
+- A customer with no purchase history can receive an empty recommendation list. The engine ranks against an in-memory snapshot of the relevant Neo4j purchases and products per request, which suits the demonstration dataset.
+- MongoDB is the source of record. The graph reflects the most recent synchronization and has no background change-stream replication.
+- Local search uses bounded, case-insensitive literal matching. The explorer bounds results to one neighborhood or a small set of purchase paths.
+- The app is designed for a loopback-bound academic demonstration using synthetic records. A shared deployment would require application authentication, least-privilege database accounts, and HTTPS.
+
+## Author
+
+**Moujtahid Adam** · Computer Science & Networks Engineering · École Marocaine des Sciences de l’Ingénieur. [GitHub](https://github.com/admoujta)
