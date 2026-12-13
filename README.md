@@ -1,24 +1,53 @@
+<a id="top"></a>
+
 <div align="center">
 
-# SMARTCOMMERCE
+<img src="docs/assets/smartcommerce-banner.svg" alt="SmartCommerce — Graph-based recommendation engine" width="100%">
 
-### Graph-Based E-Commerce Recommendation System
+<br>
 
-**Connecting customer behavior, product data and graph intelligence.**
-
-[![Python](https://img.shields.io/badge/Python-Planned-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-8.0-00684A?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![Neo4j](https://img.shields.io/badge/Neo4j-5.26-018BFF?style=for-the-badge&logo=neo4j&logoColor=white)](https://neo4j.com/)
+[![Python](https://img.shields.io/badge/Python-Planned-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-![Development status](https://img.shields.io/badge/Status-Active%20Development-E3B341?style=flat-square)
-![Architecture](https://img.shields.io/badge/Architecture-Polyglot%20Persistence-64748B?style=flat-square)
+![Development](https://img.shields.io/badge/STATUS-ACTIVE%20DEVELOPMENT-16A34A?style=flat-square)
+![Architecture](https://img.shields.io/badge/ARCHITECTURE-HYBRID%20NOSQL-0891B2?style=flat-square)
+![Domain](https://img.shields.io/badge/DOMAIN-DATA%20ENGINEERING-64748B?style=flat-square)
 
-[Overview](#01--overview) · [Architecture](#02--architecture) · [Quickstart](#05--quickstart) · [Roadmap](#08--roadmap)
+**From disconnected data to connected intelligence.**
+
+[Overview](#01--overview) &nbsp;·&nbsp; [Architecture](#02--architecture) &nbsp;·&nbsp; [Data Model](#03--data-modeling) &nbsp;·&nbsp; [Quickstart](#05--quickstart) &nbsp;·&nbsp; [Roadmap](#08--roadmap)
 
 </div>
 
 ---
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**01 — STORE**
+
+MongoDB for flexible, document-oriented operational data.
+
+</td>
+<td width="33%" valign="top">
+
+**02 — CONNECT**
+
+Neo4j for modeling and traversing meaningful relationships.
+
+</td>
+<td width="33%" valign="top">
+
+**03 — RECOMMEND**
+
+Planned Python-powered ranking and explainable suggestions.
+
+</td>
+</tr>
+</table>
 
 ## 01 / Overview
 
@@ -40,7 +69,7 @@ The objective is to move beyond isolated product records and discover meaningful
 
 ## 02 / Architecture
 
-The target architecture separates operational data storage, graph projection and recommendation logic. Solid implementation status is documented in the [roadmap](#08--roadmap); the diagram below describes the intended system, not a deployed application.
+The target architecture separates operational data storage, graph projection and recommendation logic. Implementation status is documented in the [roadmap](#08--roadmap); the diagram below describes the intended system, not a deployed application.
 
 ```mermaid
 flowchart LR
@@ -213,6 +242,9 @@ docker compose down
 
 ```text
 smartcommerce-graph-recommender/
+├── docs/
+│   └── assets/
+│       └── smartcommerce-banner.svg  # Project visual identity
 ├── docker-compose.yml   # MongoDB and Neo4j infrastructure
 ├── requirements.txt     # Reserved for Python dependencies
 ├── .gitignore           # Local secrets and generated files
@@ -256,8 +288,10 @@ This project is part of an academic exploration of Big Data, NoSQL systems and g
 
 <div align="center">
 
-**SmartCommerce** · Data Engineering · NoSQL · Graph Intelligence
+**SMARTCOMMERCE**
 
-Designed to turn relationships into relevant recommendations.
+*Designed to turn relationships into relevant recommendations.*
+
+[Back to top](#top) &nbsp;·&nbsp; [GitHub profile](https://github.com/admoujta)
 
 </div>
