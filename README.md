@@ -4,31 +4,34 @@
 
 <h3>Graph-Based E-Commerce Recommendation System</h3>
 
-<p><em>From connected data to intelligent shopping.</em></p>
+<p><strong>Connected data. Explainable recommendations. Intelligent shopping.</strong></p>
 
-<p>
-  <img alt="Big Data &amp; NoSQL" src="https://img.shields.io/badge/Big%20Data%20%26%20NoSQL-123D32?style=for-the-badge">
-  <img alt="Full-stack demo" src="https://img.shields.io/badge/Full--stack%20demo-334155?style=for-the-badge">
-  <img alt="FR / EN" src="https://img.shields.io/badge/FR%20%2F%20EN-147D64?style=for-the-badge">
-</p>
+<p>Personal Engineering Project · Big Data &amp; NoSQL · Full-Stack Development</p>
 
 <p>
   <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&amp;logo=mongodb&amp;logoColor=white">
   <img alt="Neo4j" src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&amp;logo=neo4j&amp;logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB">
+  <img alt="React" src="https://img.shields.io/badge/React-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white">
 </p>
 
 <p>
+  <img alt="800 products" src="https://img.shields.io/badge/800%20products-123D32?style=flat-square">
+  <img alt="3 recommendation engines" src="https://img.shields.io/badge/3%20recommendation%20engines-123D32?style=flat-square">
+  <img alt="FR / EN" src="https://img.shields.io/badge/FR%20%2F%20EN-334155?style=flat-square">
+  <img alt="Light / Dark" src="https://img.shields.io/badge/Light%20%2F%20Dark-334155?style=flat-square">
+</p>
+
+<p>
   <a href="#overview">Overview</a> ·
-  <a href="#application-preview">Preview</a> ·
-  <a href="#technology-stack">Stack</a> ·
+  <a href="#application-preview">Screenshots</a> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#recommendation-engine">Recommendations</a> ·
-  <a href="#quick-start">Quick start</a>
+  <a href="#recommendation-engine">Algorithms</a> ·
+  <a href="#database-performance">Benchmarks</a>
 </p>
 
 </div>
@@ -39,64 +42,82 @@
 
 ## 📌 Overview
 
-SmartCommerce is a full-stack engineering project exploring **personalized and explainable product recommendations through graph-based analysis**. It combines document-oriented operational storage with a graph projection of customer behavior, exposing recommendation strategies through a bilingual e-commerce application and an administration workspace.
+**SmartCommerce** is a personal full-stack engineering project developed in an academic Big Data and NoSQL context. It integrates a complete e-commerce demonstration with a graph-based recommendation engine, an analytical administration workspace and reproducible database experiments.
 
-> **Research question:** How can relationships between customers, purchases and preferences be used to recommend relevant products?
+The central idea is to turn customer–product relationships into relevant, explainable recommendations rather than randomly selecting products.
 
-| Academic dataset | Graph projection | Recommendation engine |
-| :--- | :--- | :--- |
-| **4,855** documents | **4,855** nodes | **3** strategies |
-| 6 MongoDB collections | 19,519 relationships · 7 types | Jaccard · Cosine · Hybrid |
-| 800 products · 500 customers | 6 node labels | Temporal evaluation at K = 10 |
+<table>
+  <tr>
+    <td align="center" width="25%"><strong>4,855</strong><br><sub>MongoDB documents</sub></td>
+    <td align="center" width="25%"><strong>4,855</strong><br><sub>Neo4j nodes</sub></td>
+    <td align="center" width="25%"><strong>19,519</strong><br><sub>Graph relationships</sub></td>
+    <td align="center" width="25%"><strong>3</strong><br><sub>Recommendation strategies</sub></td>
+  </tr>
+</table>
 
-### 🛒 Product experience
+*Figures refer to the original synthetic academic dataset, not live demonstration transactions.*
 
-| Customer storefront | Administration workspace |
+### Product experience
+
+| 🛒 Customer storefront | 📊 Administration workspace |
 | :--- | :--- |
-| Search, catalog, brands and product details | Product, brand, customer and order management |
-| Shopping cart and simulated checkout | Sales analytics and inventory monitoring |
-| Purchase history and verified-purchase reviews | Interactive Neo4j graph exploration |
-| Personalized and similar-product recommendations | Algorithm comparison and database benchmarks |
+| 800 enriched products and 89 commercial brand profiles | Commerce, catalog, customer and brand management |
+| Search autocomplete, filters and product details | Order fulfillment, stock alerts and sales analytics |
+| Shopping bag, simulated checkout and order history | Interactive Neo4j graph and recommendation paths |
+| Personalized discovery, related products and reviews | Algorithm comparison, database profiling and health checks |
 
-Both interfaces support French and English and share a persistent choice of light, dark, or system appearance. Prices are expressed in Moroccan dirhams (MAD). The original academic dataset is synthetic; live demonstration transactions are isolated from the reproducible experiments. Commercial names and representative generated imagery are used for demonstration, not as verified retail listings.
+Both experiences share a visual identity with French and English localization, persistent light/dark/system appearance, and responsive layouts. Prices are displayed in MAD. The original dataset remains separate from live demo transactions. Product imagery and commercial listings are representative, not verified retail offers.
+
+> **Research question:** How can customer, purchase and preference relationships be used to recommend relevant products?
 
 <a name="application-preview"></a>
 
 ## 🖼️ Application preview
 
+<p align="center">
+  <a href="docs/assets/storefront.jpg"><img src="docs/assets/storefront.jpg" alt="SmartCommerce flagship storefront homepage" width="100%"></a>
+  <br><sub><strong>01 / Storefront</strong> — Premium product discovery, navigation and personalized shopping.</sub>
+</p>
+
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/assets/storefront.jpg"><img src="docs/assets/storefront.jpg" alt="SmartCommerce customer storefront" width="100%"></a><br><strong>01 · Storefront</strong><br><sub>Catalog discovery and shopping experience</sub></td>
-    <td width="50%" align="center"><a href="docs/assets/product-fr.jpg"><img src="docs/assets/product-fr.jpg" alt="French product details" width="100%"></a><br><strong>02 · Product details</strong><br><sub>Commercial catalog and product recommendations</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/product-fr.jpg"><img src="docs/assets/product-fr.jpg" alt="Product detail page in French" width="100%"></a><br><strong>02 / Product details</strong><br><sub>Bilingual catalog and specifications</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/overview.jpg"><img src="docs/assets/overview.jpg" alt="Administration dashboard" width="100%"></a><br><strong>03 / Administration</strong><br><sub>Business intelligence and operations</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/assets/overview.jpg"><img src="docs/assets/overview.jpg" alt="Administration dashboard" width="100%"></a><br><strong>03 · Administration</strong><br><sub>Commerce management and analytics</sub></td>
-    <td width="50%" align="center"><a href="docs/assets/graph.jpg"><img src="docs/assets/graph.jpg" alt="Neo4j graph explorer" width="100%"></a><br><strong>04 · Graph explorer</strong><br><sub>Interactive recommendation evidence</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><a href="docs/assets/storefront-mobile.jpg"><img src="docs/assets/storefront-mobile.jpg" alt="French mobile storefront in dark mode" width="290"></a><br><strong>05 · Mobile storefront</strong><br><sub>French interface with dark appearance</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/graph.jpg"><img src="docs/assets/graph.jpg" alt="Interactive Neo4j graph explorer" width="100%"></a><br><strong>04 / Graph explorer</strong><br><sub>Connected data and recommendation evidence</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/storefront-mobile.jpg"><img src="docs/assets/storefront-mobile.jpg" alt="Mobile storefront in French dark mode" width="240"></a><br><strong>05 / Mobile experience</strong><br><sub>Responsive layout and dark appearance</sub></td>
   </tr>
 </table>
 
-<sub>Click a screenshot to view the full-size application capture.</sub>
+<sub>Actual application captures from the repository. Select any image to view it at full size.</sub>
+
+<details>
+<summary><strong>Artwork, image generation and asset provenance</strong></summary>
 
 The flagship storefront photograph was generated with the built-in ImageGen tool and exported as [desktop](frontend/public/store/flagship-hero.webp) and [mobile](frontend/public/store/flagship-hero-small.webp) WebP assets. Individual product listings use their original representative WebP imagery.
 
-<details>
-<summary>ImageGen prompt</summary>
+
+
+**ImageGen prompt**
+
 
 ```text
 Wide 3:2 flagship editorial ecommerce photograph, photorealistic luxury technology still life. On the RIGHT HALF only: elegant forest-green wireless over-ear headphones perched on a pale limestone plinth, a small brushed aluminium and fine dark olive woven portable speaker beside it, a slim matte black smartwatch with dim blank display lying nearby. Use precise manufacturing details, cinematic grazing late-afternoon warm daylight from upper right, rich studio forest shadows, premium tactile materials, graphite and subdued warm ivory accents. The LEFT 48% of the image is spacious homogeneous very dark deep forest studio wall, naturally shadowed, for responsive white typographic overlay later. Strong architectural shadow shapes stay on right. Composition is balanced like an art directed design magazine, no apps, no people, no logos, no lettering or watermarks. Keep subjects away from the far right edge. Designed for crop to a 2.7:1 horizontal hero; place all objects in center vertical 65%.
 ```
 
-</details>
 
-<details>
-<summary>Original storefront hero asset and prompt</summary>
+
+
+
+**Original storefront hero asset and prompt**
+
 
 [Original hero asset](frontend/public/store/hero.jpg)
 
 Use case: product-mockup. Create one landscape 3:2 editorial still life for a boutique ecommerce homepage image. On a deep juniper green and teal backdrop (dark matte evergreen walls and floor), photograph a forest green over-ear wireless headphone pair with generous rounded ear cups, a small graphite smart watch with a subtle warm reflection, and a graphite compact portable speaker on simple moss-green and dark teal sculptural plinths. Crisp contemporary premium studio photography, directional softbox from upper left, subtle shadows and realistic texture, art directed composition with a prominent upright headphone silhouette center-right. Crop-safe objects mostly inside the middle 80 percent. Dark and sophisticated, bright enough to read at small sizes, gentle tonal variations, no text, no letters, no logos, no humans, no watermark. Full bleed studio photograph, no margin.
+
+
 
 </details>
 
@@ -157,6 +178,83 @@ Interactive analytics and graph exploration.
 </p>
 
 Container orchestration, same-origin routing and automated tests.
+
+<a name="quick-start"></a>
+
+## 🚀 Quick start
+
+Clone the repository first if it is not already on your machine.
+
+```sh
+git clone https://github.com/admoujta/smartcommerce-graph-recommender.git
+cd smartcommerce-graph-recommender
+```
+
+You need Docker Engine or Docker Desktop with Compose v2. The database and application ports bind to the loopback interface.
+
+### Existing installation
+
+Start the application with the existing repository-root `.env`. Compose reuses the configured database volumes and their credentials.
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+### Fresh installation
+
+Copy the example only on a fresh checkout. Set unique passwords and update the password in `MONGO_URI` if you also plan to run Python tools on the host. The bootstrap loads the committed dataset through the existing importer and synchronizer, sets up the validators and indexes, and preserves the shipped business identifiers.
+
+```sh
+cp .env.example .env
+# Edit .env before running the next command.
+./scripts/bootstrap.sh
+docker compose up -d --build
+```
+
+| Service | URL or address |
+| --- | --- |
+| Customer storefront | [localhost:5173](http://localhost:5173) |
+| Administration dashboard | [localhost:5173/admin](http://localhost:5173/admin) |
+| Swagger UI | [localhost:5173/docs](http://localhost:5173/docs) |
+| Direct FastAPI service | [localhost:8000/docs](http://localhost:8000/docs) |
+| MongoDB | `127.0.0.1:27018`, authentication database `admin` |
+| Neo4j Browser | [localhost:7474](http://localhost:7474) |
+| Neo4j Bolt | `bolt://127.0.0.1:7687` |
+
+```sh
+curl --fail http://localhost:5173/api/health
+docker compose logs --tail=100 backend frontend
+docker compose down
+```
+
+`docker compose down` retains the named database volumes. Credentials are applied when a database volume is first initialized. Keep the matching credentials when reusing a volume. Compose builds its MongoDB connection with the existing username and password variables. A host-side Python process reads `MONGO_URI`.
+
+### Create demonstration accounts
+
+Shoppers can self-register at [the storefront sign-in page](http://localhost:5173/sign-in). Provision an administrator from a terminal after Compose starts. The script prompts for a password of 10–128 characters. An optional shopper account linked to an academic profile can demonstrate personalization immediately.
+
+```sh
+docker compose exec backend python -m scripts.create_account \
+  --email admin@smartcommerce.test --name "Demo Administrator"
+
+docker compose exec backend python -m scripts.create_account \
+  --email shopper@smartcommerce.test --name "Demo Shopper" \
+  --role customer --academic-customer C0001
+```
+
+On the presentation machine, use the locally provisioned credentials if an ignored `.env.demo-access` file is available.
+
+### Demonstrate an order
+
+1. Search for a product, use the arrow keys to pick a suggestion, and add an in-stock item. Open the bag to review quantities or continue to checkout.
+2. At checkout, enter fictional delivery details and select **Approve simulated payment**. The receipt appears in the customer’s purchase history. **Decline simulated payment** exercises the payment error flow.
+3. Open **For you** to see recommendations based on completed purchases. Expand **Why this recommendation?** to see the purchase relationship behind an item. Product pages also show co-purchases or same-category alternatives, and accept reviews after a completed purchase.
+4. Sign in as an administrator and open **Commerce → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
+5. Use **Commerce** to manage products, shoppers, and orders, review product feedback, browse categories, and edit the bilingual brand profiles. The **Dashboard** shows demonstration sales, inventory and customer activity. **Analytics → Business Analytics** shows the academic dataset.
+6. Open **Intelligence → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid. **Intelligence → Algorithm Comparison** shows the temporal evaluation. **Analytics → Database Performance** shows measured timing, examined documents or keys, and Neo4j DB Hits in separate units.
+
+In administration, press **Ctrl+K** or **⌘K** to open global search. Use the arrow keys to move through the results, **Enter** to open a record and **Escape** to return to the search button.
 
 <a name="architecture"></a>
 
@@ -263,6 +361,10 @@ Approved orders are stored as completed purchases for the simulation. Fulfillmen
 
 The algorithms exclude unavailable and already-purchased products. Shoppers without enough history see popular in-stock items. Scores are ranking values with algorithm-specific scales and no purchase-probability interpretation. The explorer shows paths through a shared product and another buyer. Jaccard paths are restricted to the neighbors used by the algorithm.
 
+### Recommendation behavior
+
+Personalized ranking is based on purchase relationships and the selected algorithm. Refreshing the page does not by itself require a new random ranking. Recommendations may change when the relevant purchase graph, product availability or strategy changes.
+
 ### 📊 Temporal evaluation
 
 The evaluator splits each customer–product pair by its first completed purchase against the cutoff of 1 September 2026 at 00:00 UTC. The holdout keeps in-stock products unseen in training. The report contains 4,733 training and 971 held-out interactions across the data split. Metrics are evaluated for the 185 customers with both a training history and an eligible held-out purchase, at K = 10 and hybrid α = 0.5.
@@ -315,83 +417,6 @@ The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `
 | Interactive application and REST API | [Frontend](frontend/) · [Backend](backend/) |
 
 The academic graph uses stable business identifiers and a replayable `MERGE`-based projection. Replaying the same snapshot does not create duplicates. The original experiment is intentionally kept separate from demonstration purchases and catalog presentation overrides.
-
-<a name="quick-start"></a>
-
-## 🚀 Quick start
-
-Clone the repository first if it is not already on your machine.
-
-```sh
-git clone https://github.com/admoujta/smartcommerce-graph-recommender.git
-cd smartcommerce-graph-recommender
-```
-
-You need Docker Engine or Docker Desktop with Compose v2. The database and application ports bind to the loopback interface.
-
-### Existing SmartCommerce databases
-
-Start the application with the existing repository-root `.env`. Compose reuses the configured database volumes and their credentials.
-
-```sh
-docker compose up -d --build
-docker compose ps
-```
-
-### First launch with empty volumes
-
-Copy the example only on a fresh checkout. Set unique passwords and update the password in `MONGO_URI` if you also plan to run Python tools on the host. The bootstrap loads the committed dataset through the existing importer and synchronizer, sets up the validators and indexes, and preserves the shipped business identifiers.
-
-```sh
-cp .env.example .env
-# Edit .env before running the next command.
-./scripts/bootstrap.sh
-docker compose up -d --build
-```
-
-| Service | URL or address |
-| --- | --- |
-| Customer storefront | [localhost:5173](http://localhost:5173) |
-| Administration dashboard | [localhost:5173/admin](http://localhost:5173/admin) |
-| Swagger UI | [localhost:5173/docs](http://localhost:5173/docs) |
-| Direct FastAPI service | [localhost:8000/docs](http://localhost:8000/docs) |
-| MongoDB | `127.0.0.1:27018`, authentication database `admin` |
-| Neo4j Browser | [localhost:7474](http://localhost:7474) |
-| Neo4j Bolt | `bolt://127.0.0.1:7687` |
-
-```sh
-curl --fail http://localhost:5173/api/health
-docker compose logs --tail=100 backend frontend
-docker compose down
-```
-
-`docker compose down` retains the named database volumes. Credentials are applied when a database volume is first initialized. Keep the matching credentials when reusing a volume. Compose builds its MongoDB connection with the existing username and password variables. A host-side Python process reads `MONGO_URI`.
-
-### Create demonstration accounts
-
-Shoppers can self-register at [the storefront sign-in page](http://localhost:5173/sign-in). Provision an administrator from a terminal after Compose starts. The script prompts for a password of 10–128 characters. An optional shopper account linked to an academic profile can demonstrate personalization immediately.
-
-```sh
-docker compose exec backend python -m scripts.create_account \
-  --email admin@smartcommerce.test --name "Demo Administrator"
-
-docker compose exec backend python -m scripts.create_account \
-  --email shopper@smartcommerce.test --name "Demo Shopper" \
-  --role customer --academic-customer C0001
-```
-
-On the presentation machine, use the locally provisioned credentials if an ignored `.env.demo-access` file is available.
-
-### Demonstrate an order
-
-1. Search for a product, use the arrow keys to pick a suggestion, and add an in-stock item. Open the bag to review quantities or continue to checkout.
-2. At checkout, enter fictional delivery details and select **Approve simulated payment**. The receipt appears in the customer’s purchase history. **Decline simulated payment** exercises the payment error flow.
-3. Open **For you** to see recommendations based on completed purchases. Expand **Why this recommendation?** to see the purchase relationship behind an item. Product pages also show co-purchases or same-category alternatives, and accept reviews after a completed purchase.
-4. Sign in as an administrator and open **Commerce → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
-5. Use **Commerce** to manage products, shoppers, and orders, review product feedback, browse categories, and edit the bilingual brand profiles. The **Dashboard** shows demonstration sales, inventory and customer activity. **Analytics → Business Analytics** shows the academic dataset.
-6. Open **Intelligence → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid. **Intelligence → Algorithm Comparison** shows the temporal evaluation. **Analytics → Database Performance** shows measured timing, examined documents or keys, and Neo4j DB Hits in separate units.
-
-In administration, press **Ctrl+K** or **⌘K** to open global search. Use the arrow keys to move through the results, **Enter** to open a record and **Escape** to return to the search button.
 
 <a name="api-reference"></a>
 
@@ -515,3 +540,4 @@ The flagship verification exercised 25 routes in each of four combinations of la
 <sub>From connected data to intelligent shopping.</sub>
 
 </div>
+
