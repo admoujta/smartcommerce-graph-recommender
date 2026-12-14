@@ -4,6 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="SmartCommerce commerce analytics, graph exploration and explainable recommendations." />
+    <script>
+      (() => {
+        let theme = 'system'
+        try {
+          const saved = localStorage.getItem('smartcommerce-theme')
+          if (saved === 'light' || saved === 'dark') theme = saved
+        } catch {}
+        const root = document.documentElement
+        root.dataset.theme = theme
+        root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches))
+      })()
+    </script>
+    <style>
+      html { background: #f7f7f2; color-scheme: light }
+      html.dark { background: #121916; color-scheme: dark }
+    </style>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>Overview · SmartCommerce</title>
   </head>

@@ -30,11 +30,11 @@ function graphStyle(): StylesheetJson {
   return [
     { selector: 'node', style: {
       'background-color': 'data(color)', 'border-width': 2, 'border-color': css('--card'),
-      width: 22, height: 22, label: 'data(id)', 'font-family': 'Inter Variable, sans-serif', 'font-size': 10,
+      width: 22, height: 22, label: 'data(id)', 'font-family': 'Inter Variable, sans-serif', 'font-size': 12,
       'font-weight': 600, color: css('--foreground'), 'text-margin-y': 5, 'text-valign': 'bottom',
       'text-outline-width': 2, 'text-outline-color': css('--card'),
     } },
-    { selector: '.root', style: { width: 34, height: 34, 'border-width': 3, 'border-color': css('--primary') } },
+    { selector: '.root', style: { width: 34, height: 34, 'border-width': 3, 'border-color': css('--primary'), 'font-weight': 800 } },
     { selector: '.selected-node', style: { 'border-width': 4, 'border-color': css('--ring'), 'z-index': 5 } },
     { selector: 'edge', style: {
       width: 1.5, 'curve-style': 'bezier', 'line-color': css('--graph-edge'),
@@ -104,7 +104,7 @@ export function GraphCanvas({ data, selected, onSelect }: { data: Graph; selecte
       <Button type="button" variant="outline" size="icon-sm" onClick={() => zoom(1 / 1.2)} aria-label={t("Zoom out")}><Minus /></Button>
       <Button type="button" variant="outline" size="icon-sm" onClick={fit} aria-label={t("Fit graph")}><Focus /></Button>
     </div>
-    <div ref={target} className="graph-canvas" aria-label={t("Interactive Neo4j graph")} />
+    <div ref={target} className="graph-canvas" role="img" aria-label={t("Interactive Neo4j graph")} />
   </div>
 }
 
@@ -129,6 +129,7 @@ function GraphResult({ data, onExplore, paths }: { data: Graph; onExplore: (type
   const presentation = usePresentation()
   const [selection, setSelection] = useState(data.root_id)
   const selected = data.nodes.find((node) => node.id === selection) ?? data.nodes[0]
+  if (!selected) return <Empty title={t('No visible nodes')} />
   const kind = selected.type.toLowerCase() as SearchType
 
   function nodeLabel(node: GraphNode) {
@@ -138,7 +139,7 @@ function GraphResult({ data, onExplore, paths }: { data: Graph; onExplore: (type
 
   return <div className="graph-layout">
     <Panel title={paths ? t("Recommendation paths") : t("Graph neighborhood")} description={
-      t("{{v1}} nodes · {{v2}} relationships{{v3}}", { v1: number(data.nodes.length), v2: number(data.edges.length), v3: data.truncated ? ' · bounded view' : '' })
+      t("{{v1}} nodes · {{v2}} relationships{{v3}}", { v1: number(data.nodes.length), v2: number(data.edges.length), v3: data.truncated ? t(' · bounded view') : '' })
     }>
       {paths && !data.paths.length && <Empty title={t("No supporting paths")} description={t("Select a recommended product with purchase evidence.")} />}
       <GraphCanvas data={data} selected={selected.id} onSelect={setSelection} />

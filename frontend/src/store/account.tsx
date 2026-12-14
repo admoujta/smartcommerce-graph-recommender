@@ -1,4 +1,7 @@
 import { t } from '@/lib/i18n'
+import { LanguageSelector } from '@/components/language'
+import { ThemeSelector } from '@/theme/selector'
+import { StoreBreadcrumbs } from './layout'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -37,12 +40,21 @@ export function AccountPage() {
   const products = usePresentation()
   const history = useApi<OrderHistory>('/shop/orders')
   return <>
+    <StoreBreadcrumbs current={t('My account')} />
     <header className="store-page-head account-head"><div><h1>{t("My account")}</h1><p>{session.data?.name}</p></div>
       <Button variant="outline" disabled={logout.isPending} onClick={() => logout.mutate()}><LogOut size={16} /> {t("Sign out")}</Button></header>
     {logout.error && <p className="store-error" role="alert">{logout.error.message}</p>}
     <div className="store-account-grid">
-      {session.data && <Profile key={session.data.account_id} account={session.data} />}
       <div className="stack">
+        {session.data && <Profile key={session.data.account_id} account={session.data} />}
+        <Panel title={t('Preferences')}>
+          <div className="preference-rows">
+            <div><span>{t('Language')}</span><LanguageSelector /></div>
+            <div><span>{t('Appearance')}</span><ThemeSelector withLabel /></div>
+          </div>
+        </Panel>
+      </div>
+      <div className="stack" id="purchase-history">
         <Panel title={t("Purchase history")} description={t("Orders placed at the demonstration storefront")} action={<Link className="text-link" to="/for-you">{t("For you")} <ArrowUpRight size={14} /></Link>}>
           <DataState query={history} label={t("Loading purchase history")}>{(data) => data.demo.length ?
             <div className="table-wrap"><table className="data-table">

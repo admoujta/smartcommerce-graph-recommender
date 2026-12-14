@@ -88,6 +88,9 @@ export default function App() {
         <Route path="algorithms" element={<AlgorithmComparison />} />
         <Route path="performance" element={<DatabasePerformance />} />
         <Route path="system" element={<SystemHealthPage />} />
+        <Route path="store/categories" element={<TaxonomyPage key="categories" scope="categories" />} />
+        <Route path="store/brands" element={<TaxonomyPage key="brands" scope="brands" />} />
+        <Route path="store/brands/:brandSlug" element={<AdminBrandPage />} />
         <Route path="store/products" element={<StoreCatalogAdmin />} />
         <Route path="store/products/new" element={<ManageProductPage key="new" />} />
         <Route path="store/products/:productId" element={<ManageProductPage />} />

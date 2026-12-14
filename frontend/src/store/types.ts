@@ -58,10 +58,17 @@ export interface DemoOrder {
 
 export interface OrderHistory { demo: DemoOrder[]; academic: Order[] }
 
+export interface RecommendationReason {
+  kind: 'co_purchase' | 'similar_shoppers' | 'purchase_history'
+  count?: number | null
+  source_product_name?: string | null
+}
+
 export interface ShopRecommendations {
   strategy: 'personalized' | 'popular' | 'co_purchase' | 'category'
   algorithm: Algorithm | null
   items: ShopProduct[]
+  reasons: Record<string, RecommendationReason>
 }
 
 export interface RecommendationSettings { algorithm: Algorithm; alpha: number }
@@ -72,6 +79,12 @@ export interface DemoStats {
   revenue_minor: number
   registered_customers: number
   pending_graph_sync: number
+  active_customers: number
+  active_products: number
+  inventory_units: number
+  unavailable_products: number
+  low_stock_products: ShopProduct[]
+  best_sellers: Analytics['best_sellers']
   recent_orders: DemoOrder[]
   monthly_revenue: Analytics['monthly_revenue']
 }
@@ -82,6 +95,7 @@ export interface DisplayBrand {
   description: Partial<Record<'en' | 'fr', string>>
   logo: string | null
   product_count: number
+  category_ids: string[]
 }
 
 export interface CollectionSet {

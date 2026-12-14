@@ -33,7 +33,7 @@ export function AlgorithmComparison() {
             <div><strong>{number(data.training_interactions)}</strong><span>{t("Training interactions")}</span></div>
             <div><strong>{number(data.test_interactions)}</strong><span>{t("Held-out interactions")}</span></div>
           </div>
-          <div className="table-wrap"><table className="data-table">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label={t("Temporal evaluation")}><table className="data-table">
             <thead><tr><th scope="col">{t("Metric")}</th>{strategies.map((id) => <th scope="col" key={id} className="numeric">{t(algorithms[id].name)}</th>)}</tr></thead>
             <tbody>{metricRows.map(({ key, label, format }) => {
               const best = (key === 'average_execution_ms' ? Math.min : Math.max)(...results.map((result) => result[key]))
@@ -61,6 +61,19 @@ export function AlgorithmComparison() {
 
 const databaseLabels = { mongodb: 'MongoDB', neo4j: 'Neo4j' }
 
+const variants = ['Scan baseline', 'Planner selected', 'Forced index'] as const
+
+function PlanComparison({ values, label, unit }: { values: number[]; label: string; unit?: string }) {
+  const max = Math.max(1, ...values)
+  return <figure className="plan-comparison">
+    <figcaption>{label}</figcaption>
+    {values.map((value, index) => <div key={variants[index]}>
+      <span>{t(variants[index])}</span><span className="plan-track" aria-hidden="true"><i style={{ width: `${value / max * 100}%` }} /></span>
+      <strong>{unit ? `${number(value)} ${unit}` : number(value)}</strong>
+    </div>)}
+  </figure>
+}
+
 function BenchmarkTable({ data }: { data: Benchmarks }) {
   function rows(plans: [string, BenchmarkPlan][]) {
     return plans.map(([name, plan]) => <tr key={name}>
@@ -81,7 +94,14 @@ function BenchmarkTable({ data }: { data: Benchmarks }) {
       action={<Badge variant={item.same_results ? 'secondary' : 'destructive'}>
         {item.same_results ? (data.database === 'mongodb' ? t("Matching row counts") : t("Matching rows")) : t("Result mismatch")}
       </Badge>}>
-      <div className="table-wrap"><table className="data-table benchmark-table">
+      <div className="benchmark-comparison">
+        <PlanComparison label={t('Measured time')} unit="ms" values={[item.scan, item.automatic, item.index].map((plan) => plan.execution_ms)} />
+        {data.database === 'mongodb' ? <>
+          <PlanComparison label={t('Documents examined')} values={[item.scan, item.automatic, item.index].map((plan) => plan.documents_examined ?? 0)} />
+          <PlanComparison label={t('Keys examined')} values={[item.scan, item.automatic, item.index].map((plan) => plan.keys_examined ?? 0)} />
+        </> : <PlanComparison label={t('DB Hits')} values={[item.scan, item.automatic, item.index].map((plan) => plan.db_hits ?? 0)} />}
+      </div>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label={t(item.query)}><table className="data-table benchmark-table">
         <thead><tr><th scope="col">{t("Variant")}</th><th scope="col">{t("Plan operators")}</th><th scope="col" className="numeric">{t("Rows")}</th>
           {data.database === 'mongodb'
             ? <><th scope="col" className="numeric">{t("Documents examined")}</th><th scope="col" className="numeric">{t("Keys examined")}</th></>

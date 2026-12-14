@@ -3,20 +3,21 @@ import {
   PackageX, ShoppingBag, Users, Wallet, Waypoints,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { useId } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import {
   Area, AreaChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
-import { DataState, Empty, Field, PageHeader, Panel, Rating } from '@/components/shared'
+import { DataState, Empty, Field, OrderBadge, PageHeader, Panel, Rating, StockBadge } from '@/components/shared'
 import { ProductImage } from '@/store/images'
 import { usePresentation } from '@/store/presentation'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { t } from '@/lib/i18n'
 import { queryPath, useApi } from '@/lib/api'
-import { compact, currency, monthName, number, percent, titleCase } from '@/lib/format'
+import { compact, currency, date, monthName, number, percent, titleCase } from '@/lib/format'
 import type { Analytics, GraphStats } from '@/lib/types'
-import { DemoSummary } from './administration'
+import type { DemoStats } from '@/store/types'
 
 function Metric({ label, value, note, icon: Icon, featured = false }: {
   label: string; value: string; note: string; icon: LucideIcon; featured?: boolean
@@ -34,12 +35,13 @@ const tooltipStyle = {
 }
 
 function RevenueChart({ months }: { months: Analytics['monthly_revenue'] }) {
+  const fill = useId()
   if (!months.length) return <Empty title={t("No completed orders")} />
   return <div className="revenue-chart" role="img" aria-label={t("Monthly simulated revenue in Moroccan dirhams")}>
     <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 650, height: 247 }}>
       <AreaChart data={months} margin={{ top: 12, right: 18, bottom: 4, left: 0 }}>
         <defs>
-          <linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--chart-green)" stopOpacity={0.22} />
             <stop offset="100%" stopColor="var(--chart-green)" stopOpacity={0.025} />
           </linearGradient>
@@ -51,7 +53,7 @@ function RevenueChart({ months }: { months: Analytics['monthly_revenue'] }) {
           tick={{ fill: 'var(--muted-foreground)', fontSize: 11 }} domain={[0, 'auto']} />
         <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: 'var(--foreground)' }} itemStyle={{ color: 'var(--foreground)' }}
           formatter={(value) => [currency(Number(value)), t('Revenue')]} labelFormatter={(value) => `${monthName(String(value))} ${String(value).slice(0, 4)}`} />
-        <Area type="monotone" dataKey="revenue" fill="url(#revenue-fill)" stroke="var(--chart-green)" strokeWidth={2.5}
+        <Area type="monotone" dataKey="revenue" fill={`url(#${fill})`} dot={months.length === 1} stroke="var(--chart-green)" strokeWidth={2.5}
           activeDot={{ r: 5, stroke: 'var(--card)', strokeWidth: 2 }} isAnimationActive={false} />
       </AreaChart>
     </ResponsiveContainer>
@@ -144,12 +146,76 @@ function DashboardContent({ data }: { data: Analytics }) {
   </>
 }
 
+function CommerceDashboard({ data }: { data: DemoStats }) {
+  const products = usePresentation()
+  return <section className="commerce-dashboard" aria-labelledby="storefront-activity">
+    <div className="dashboard-section-head">
+      <div><h2 id="storefront-activity">{t('Storefront activity')}</h2><p>{t('Demonstration transactions')}</p></div>
+      <Link className="text-link" to="/admin/store/orders">{t('Manage live orders')}<ArrowUpRight size={15} /></Link>
+    </div>
+    <div className="metric-grid executive-metrics">
+      <Metric label={t('Simulated revenue')} value={currency(data.revenue_minor / 100)} note="From completed orders" icon={Wallet} featured />
+      <Metric label={t('Live orders')} value={number(data.total_orders)} note={t('{{v1}} completed', { v1: number(data.completed_orders) })} icon={ShoppingBag} />
+      <Metric label={t('Shopper accounts')} value={number(data.registered_customers)} note={t('{{v1}} purchased in this period', { v1: number(data.active_customers) })} icon={Users} />
+      <Metric label={t('Units in inventory')} value={number(data.inventory_units)} note={t('{{v1}} active products', { v1: number(data.active_products) })} icon={Package} />
+    </div>
+    <div className="dashboard-grid executive-grid">
+      <Panel title={t('Monthly storefront revenue')} action={<span className="chart-unit">MAD</span>}>
+        <RevenueChart months={data.monthly_revenue} />
+        {data.monthly_revenue.length > 0 && <details className="chart-data">
+          <summary>{t('Monthly values')}</summary>
+          <dl>{data.monthly_revenue.map((row) => <div key={row.month}><dt>{monthName(row.month)} {row.month.slice(0, 4)}</dt><dd>{currency(row.revenue)}</dd></div>)}</dl>
+        </details>}
+      </Panel>
+      <Panel title={t('Order status')}>
+        <OrderChart statuses={{ completed: data.completed_orders, pending: 0, cancelled: data.total_orders - data.completed_orders }} total={data.total_orders} />
+      </Panel>
+      <Panel title={t('Recent orders')} action={<Link className="text-link" to="/admin/store/orders">{t('View orders')}<ArrowUpRight size={14} /></Link>}>
+        {data.recent_orders.length ? <div className="table-wrap"><table className="data-table">
+          <thead><tr><th scope="col">{t('Order')}</th><th scope="col">{t('Recipient')}</th><th scope="col">{t('Status')}</th><th scope="col">{t('Date')}</th><th scope="col" className="numeric">{t('Total')}</th></tr></thead>
+          <tbody>{data.recent_orders.map((order) => <tr key={order.order_id}>
+            <td><Link className="row-primary" to={`/admin/store/orders/${order.order_id}`}>{order.order_id}</Link></td>
+            <td>{order.recipient}</td><td><OrderBadge status={order.status} /></td><td>{date(order.created_at)}</td><td className="numeric">{currency(order.total_minor / 100)}</td>
+          </tr>)}</tbody>
+        </table></div> : <Empty title={t('No recent storefront orders')} />}
+      </Panel>
+      <div className="stack">
+        <Panel title={t('Inventory alerts')} description={t('{{v1}} products unavailable', { v1: number(data.unavailable_products) })}
+          action={<Link to="/admin/store/products?sort=stock:asc" className="icon-link" aria-label={t('View inventory')}><ArrowUpRight size={17} /></Link>}>
+          {data.low_stock_products.length ? <ul className="compact-list inventory-list">{data.low_stock_products.map((item) => <li key={item.product_id}>
+            <ProductImage image={item.image} alt="" className="table-photo" />
+            <Link to={`/admin/store/products/${item.product_id}`} className="row-primary">{item.name}</Link>
+            <StockBadge stock={item.stock} />
+          </li>)}</ul> : <Empty title={t('No products at or below five units')} />}
+        </Panel>
+        <Panel title={t('System activity')} action={<Link to="/admin/graph" className="icon-link" aria-label={t('Open graph explorer')}><ArrowUpRight size={17} /></Link>}>
+          <div className="executive-activity"><GitFork size={17} /><strong>{number(data.pending_graph_sync)}</strong><span>{t('Graph updates pending')}</span></div>
+        </Panel>
+      </div>
+      <Panel title={t('Best-selling products')} description={t('Ranked by units sold in completed orders')}>
+        {data.best_sellers.length ? <div className="table-wrap"><table className="data-table">
+          <thead><tr><th scope="col">{t('Product')}</th><th scope="col" className="numeric">{t('Units sold')}</th><th scope="col" className="numeric">{t('Revenue')}</th></tr></thead>
+          <tbody>{data.best_sellers.map((item) => <tr key={item.product_id}>
+            <td><div className="product-cell"><ProductImage image={products.data?.[item.product_id]?.image} alt="" className="table-photo" />
+              <Link to={`/admin/store/products/${item.product_id}`} className="row-primary">{item.name}</Link></div></td>
+            <td className="numeric">{number(item.quantity_sold)}</td><td className="numeric">{currency(item.revenue)}</td>
+          </tr>)}</tbody>
+        </table></div> : <Empty title={t('No sales to rank')} />}
+      </Panel>
+      <Panel title={t('Customer activity')} action={<Link to="/admin/store/customers" className="icon-link" aria-label={t('Customers')}><ArrowUpRight size={17} /></Link>}>
+        <div className="executive-activity"><Users size={17} /><strong>{number(data.active_customers)}</strong><span>{t('Shoppers with a completed order in this period')}</span></div>
+      </Panel>
+    </div>
+  </section>
+}
+
 export default function Overview({ analytics = false }: { analytics?: boolean }) {
   const [params, setParams] = useSearchParams()
   const start = params.get('start') ?? ''
   const end = params.get('end') ?? ''
   const invalid = !!start && !!end && start > end
-  const query = useApi<Analytics>(queryPath('/analytics/overview', { start, end }), { enabled: !invalid })
+  const query = useApi<Analytics>(queryPath('/analytics/overview', { start, end }), { enabled: analytics && !invalid })
+  const demo = useApi<DemoStats>(queryPath('/admin/summary', { start, end }), { enabled: !analytics && !invalid, poll: 15_000 })
   function dateFilter(key: 'start' | 'end', value: string) {
     const next = new URLSearchParams(params)
     if (value) next.set(key, value)
@@ -157,18 +223,17 @@ export default function Overview({ analytics = false }: { analytics?: boolean })
     setParams(next, { replace: true })
   }
   return <>
-    <PageHeader title={t(analytics ? 'Business Analytics' : 'Overview')} description={t('Monitor storefront activity and analytics from the academic dataset.')} />
+    <PageHeader title={t(analytics ? 'Business Analytics' : 'Dashboard')} description={t(analytics ? 'Explore results from the reproducible academic dataset.' : 'Monitor your storefront, inventory and order activity.')}>
+      <Link className="outline-link" to={analytics ? '/admin' : '/admin/analytics'}>{t(analytics ? 'Storefront activity' : 'Business Analytics')}<ArrowUpRight size={15} /></Link>
+    </PageHeader>
     <div className="dashboard-period">
       <Field label={t('Start date')}><Input type="date" value={start} onChange={(event) => dateFilter('start', event.target.value)} /></Field>
       <Field label={t('End date')}><Input type="date" value={end} onChange={(event) => dateFilter('end', event.target.value)} /></Field>
       <Button type="button" variant="outline" disabled={!start && !end} onClick={() => setParams({})}>{t('Clear dates')}</Button>
-      <Link className="text-link" to="/admin/orders">{t('Academic orders')} <ArrowUpRight size={14} /></Link>
+      {analytics && <Link className="text-link" to="/admin/orders">{t('Academic orders')} <ArrowUpRight size={14} /></Link>}
     </div>
-    {invalid ? <p role="alert" className="inline-error">{t('Start date must be on or before end date')}</p> : <>
-      <DemoSummary start={start} end={end} renderCharts={analytics
-        ? (data) => <div className="live-chart-panel"><h3>{t('Monthly storefront revenue')}</h3><RevenueChart months={data.monthly_revenue} /></div>
-        : undefined} />
-      <DataState query={query}>{(data) => <DashboardContent data={data} />}</DataState>
-    </>}
+    {invalid ? <p role="alert" className="inline-error">{t('Start date must be on or before end date')}</p>
+      : analytics ? <DataState query={query}>{(data) => <DashboardContent data={data} />}</DataState>
+        : <DataState query={demo} label={t('Loading storefront activity')}>{(data) => <CommerceDashboard data={data} />}</DataState>}
   </>
 }

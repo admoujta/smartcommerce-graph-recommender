@@ -1,8 +1,8 @@
 import { localized, t } from '@/lib/i18n'
 import { useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { useMutation, useQueries, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, ArrowRight, CheckCircle2, CreditCard, LockKeyhole, ShoppingBag, Trash2 } from 'lucide-react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { ArrowRight, CheckCircle2, CreditCard, LockKeyhole, ShoppingBag, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { DataState, Empty, Field, OrderBadge, Panel } from '@/components/shared'
@@ -10,31 +10,29 @@ import { ProductImage } from './images'
 import { usePresentation } from './presentation'
 import { apiRequest, useApi } from '@/lib/api'
 import { currency, date, titleCase } from '@/lib/format'
+import { StoreBreadcrumbs } from './layout'
+import { useCartProducts } from './cart-queries'
 import { useCart } from './cart-state'
 import { useSession } from './use-session'
-import type { DemoOrder, ShopProductDetails } from './types'
+import type { DemoOrder } from './types'
 
-function useCartProducts() {
+function PurchaseSummary({ viaCheckout = false, details }: {
+  viaCheckout?: boolean; details: ReturnType<typeof useCartProducts>
+}) {
   const { lines } = useCart()
-  const queries = useQueries({
-    queries: lines.map((line) => ({
-      queryKey: [`/shop/products/${line.product_id}`],
-      queryFn: ({ signal }: { signal: AbortSignal }) => apiRequest<ShopProductDetails>(`/shop/products/${line.product_id}`, { signal }),
-      staleTime: 0,
-      retry: false,
-    })),
-  })
-  const subtotal = queries.reduce((sum, result, index) => sum + (result.data?.price_minor ?? 0) * lines[index].quantity, 0)
-  const valid = lines.length > 0 && queries.every((result, index) => !result.isError && result.data && result.data.stock >= lines[index].quantity)
-  return { queries, subtotal, valid }
-}
-
-function PurchaseSummary({ viaCheckout = false, subtotal, valid }: { viaCheckout?: boolean; subtotal: number; valid: boolean }) {
-  const { lines } = useCart()
+  const { queries, subtotal, valid, ready } = details
   return <Panel title={t("Order summary")} className="store-totals">
+    {viaCheckout && <ul className="checkout-lines">{lines.map((line, index) => {
+      const item = queries[index].data
+      return <li key={line.product_id}>
+        <ProductImage image={item?.image} alt="" className="table-photo" />
+        <div><strong>{item?.name ?? line.product_id}</strong><small>{t('Quantity')} {line.quantity}</small></div>
+        <strong>{item && currency(item.price_minor * line.quantity / 100)}</strong>
+      </li>
+    })}</ul>}
     <dl><div><dt>{t("Items")}</dt><dd>{lines.reduce((count, line) => count + line.quantity, 0)}</dd></div>
       <div><dt>{t("Shipping")}</dt><dd>{t("Simulated · no charge")}</dd></div>
-      <div><dt>{t("Total")}</dt><dd>{currency(subtotal / 100)}</dd></div></dl>
+      <div className="checkout-total"><dt>{t("Total")}</dt><dd>{ready ? currency(subtotal / 100) : '—'}</dd></div></dl>
     {!viaCheckout && (valid ? <Link to="/checkout" className="primary-link">{t("Continue to checkout")} <ArrowRight size={16} /></Link>
       : <Button disabled>{t("Continue to checkout")}</Button>)}
     <p className="muted"><LockKeyhole size={14} /> {t("Simulated payments")}</p>
@@ -43,9 +41,11 @@ function PurchaseSummary({ viaCheckout = false, subtotal, valid }: { viaCheckout
 
 export function CartPage() {
   const { lines, change } = useCart()
-  const { queries, subtotal, valid } = useCartProducts()
+  const details = useCartProducts()
+  const { queries } = details
   return <>
-    <header className="store-page-head"><Link to="/products" className="text-link"><ArrowLeft size={15} /> {t("Continue shopping")}</Link><h1>{t("Your cart")}</h1></header>
+    <StoreBreadcrumbs current={t("Your cart")} />
+    <header className="store-page-head"><h1>{t("Your cart")}</h1></header>
     {!lines.length ? <Panel><Empty title={t("Your cart is empty")} description={t("Add a product from the catalog to start an order.")} /></Panel>
       : <div className="store-checkout-grid">
         <Panel title={t("Cart items")}>
@@ -66,7 +66,7 @@ export function CartPage() {
             </li>
           })}</ul>
         </Panel>
-        <PurchaseSummary subtotal={subtotal} valid={valid} />
+        <PurchaseSummary details={details} />
       </div>}
   </>
 }
@@ -74,7 +74,8 @@ export function CartPage() {
 export function CheckoutPage() {
   const { lines, clear } = useCart()
   const session = useSession()
-  const { subtotal, valid, queries } = useCartProducts()
+  const details = useCartProducts()
+  const { valid, queries } = details
   const navigate = useNavigate()
   const cache = useQueryClient()
   const [recipient, setRecipient] = useState(session.data?.name ?? '')
@@ -100,8 +101,8 @@ export function CheckoutPage() {
     },
   })
   return <>
-    <header className="store-page-head"><Link to="/cart" className="text-link"><ArrowLeft size={15} /> {t("Back to cart")}</Link>
-      <h1>{t("Checkout")}</h1><p>{t("Use fictional delivery details for this demonstration.")}</p></header>
+    <StoreBreadcrumbs current={t("Checkout")} links={[{ label: t("Cart"), to: "/cart" }]} />
+    <header className="store-page-head"><h1>{t("Checkout")}</h1><p>{t("Use fictional delivery details for this demonstration.")}</p></header>
     {!lines.length ? <Panel><Empty title={t("No items to checkout")} /><div className="store-empty-actions"><Link to="/products" className="primary-link"><ShoppingBag size={15} />{t("Shop the catalog")}</Link></div></Panel>
       : <div className="store-checkout-grid">
         <form className="store-checkout-form" onSubmit={(event) => { event.preventDefault(); if (valid) place.mutate() }}>
@@ -125,7 +126,7 @@ export function CheckoutPage() {
             </div>
           </Panel>
         </form>
-        <PurchaseSummary viaCheckout subtotal={subtotal} valid={valid} />
+        <PurchaseSummary viaCheckout details={details} />
       </div>}
   </>
 }
@@ -135,12 +136,12 @@ export function ReceiptPage() {
   const presentation = usePresentation()
   const order = useApi<DemoOrder>(`/shop/orders/${encodeURIComponent(orderId)}`, { poll: 5000 })
   return <>
-    <header className="store-page-head"><Link className="text-link" to="/account"><ArrowLeft size={15} /> {t("My account")}</Link>
-      <h1>{order.data?.status === 'cancelled' ? t("Order cancelled") : t("Order details")}</h1>
-      <p>{orderId}</p>
+    <StoreBreadcrumbs current={t("Order details")} links={[{ label: t("My account"), to: "/account" }]} />
+    <header className="store-page-head receipt-heading"><h1>{order.data?.status === 'cancelled' ? t("Order cancelled") : t("Order details")}</h1>
+      <p className="order-reference">{orderId}</p>
     </header>
     <DataState query={order} label={t("Loading order")}>{(data) => <>
-      {data.status === 'completed' && <div className="notice"><CheckCircle2 size={18} />{t("Order placed with an approved simulated payment.")}</div>}
+      {data.status === 'completed' && <div className="notice receipt-notice"><CheckCircle2 size={21} />{t("Order placed with an approved simulated payment.")}</div>}
       <div className="store-checkout-grid">
         <Panel title={t("Order items")} description={date(data.created_at)} action={<OrderBadge status={data.status} />}>
           <div className="table-wrap"><table className="data-table">

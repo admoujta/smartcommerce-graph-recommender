@@ -1,14 +1,14 @@
 import { useState } from 'react'
-import type { ReactNode } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ArrowRight, ArrowUpRight, PackagePlus, RefreshCw, Save, Search } from 'lucide-react'
+import { ArrowUpRight, PackagePlus, RefreshCw, Save, Search } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Slider } from '@/components/ui/slider'
 import { DataState, Empty, Facts, Field, OrderBadge, PageHeader, Pagination, Panel, Rating, StockBadge } from '@/components/shared'
 import { BrandLogo, ProductImage } from '@/store/images'
+import { ThemeSelector } from '@/theme/selector'
 import { LanguageSelector } from '@/components/language'
 import { localized, t } from '@/lib/i18n'
 import { useSession } from '@/store/use-session'
@@ -17,7 +17,7 @@ import { algorithms } from '@/lib/algorithms'
 import { apiRequest, queryPath, useApi, useDebouncedValue } from '@/lib/api'
 import { currency, date, number, percent, titleCase } from '@/lib/format'
 import type { Algorithm, Category, Graph, Page } from '@/lib/types'
-import type { Account, DemoOrder, DemoStats, DisplayBrand, ManagedReview, RecommendationSettings, ShopProduct } from '@/store/types'
+import type { Account, DemoOrder, DisplayBrand, ManagedReview, RecommendationSettings, ShopProduct } from '@/store/types'
 import { GraphCanvas } from './graph'
 
 function useSearchList(path: string) {
@@ -41,39 +41,15 @@ function ResultSearch({ value, onChange, label }: { value: string; onChange: (va
   </div></Field></div>
 }
 
-export function DemoSummary({ start, end, renderCharts }: { start?: string; end?: string; renderCharts?: (data: DemoStats) => ReactNode }) {
-  const summary = useApi<DemoStats>(queryPath('/admin/summary', { start, end }), { poll: 15_000 })
-  return <Panel title={t("Storefront activity")} description={t("Demonstration transactions")} className="live-summary"
-    action={<Link className="text-link" to="/admin/store/orders">{t("Manage live orders")} <ArrowRight size={15} /></Link>}>
-    <DataState query={summary} label={t("Loading storefront activity")}>{(data) => <><div className="experiment-summary demo-summary-grid">
-      <div><strong>{number(data.total_orders)}</strong><span>{t("Live orders")}</span></div>
-      <div><strong>{number(data.completed_orders)}</strong><span>{t("Completed orders")}</span></div>
-      <div><strong>{currency(data.revenue_minor / 100)}</strong><span>{t("Simulated revenue")}</span></div>
-      <div><strong>{number(data.registered_customers)}</strong><span>{t("Shopper accounts")}</span></div>
-      <div><strong>{number(data.pending_graph_sync)}</strong><span>{t("Graph updates pending")}</span></div>
-    </div>
-      {renderCharts?.(data)}
-      <div className="recent-orders">
-        <h3>{t('Recent orders')}</h3>
-        {data.recent_orders.length ? <div className="table-wrap"><table className="data-table"><thead><tr>
-          <th scope="col">{t('Order')}</th><th scope="col">{t('Recipient')}</th><th scope="col">{t('Status')}</th><th scope="col">{t('Date')}</th><th scope="col" className="numeric">{t('Total')}</th>
-        </tr></thead><tbody>{data.recent_orders.map((order) => <tr key={order.order_id}>
-          <td><Link className="row-primary" to={`/admin/store/orders/${order.order_id}`}>{order.order_id}</Link></td>
-          <td>{order.recipient}</td><td><OrderBadge status={order.status} /></td><td>{date(order.created_at)}</td><td className="numeric">{currency(order.total_minor / 100)}</td>
-        </tr>)}</tbody></table></div> : <Empty title={t('No recent storefront orders')} />}
-      </div>
-    </>}</DataState>
-  </Panel>
-}
-
 export function StoreCatalogAdmin() {
   const { search, q, page, change } = useSearchList('/admin/products')
   const [params, setParams] = useSearchParams()
   const brands = useApi<DisplayBrand[]>('/admin/brands')
+  const categories = useApi<Category[]>('/shop/categories')
   const [sort, direction] = (params.get('sort') ?? 'name:asc').split(':')
   const query = useApi<Page<ShopProduct>>(queryPath('/admin/products', {
     q, page,
-    brand: params.get('brand'), stock: params.get('stock'), sort, direction,
+    brand: params.get('brand'), category_id: params.get('category_id'), stock: params.get('stock'), sort, direction,
   }))
   const filter = (key: string, value: string) => {
     const next = new URLSearchParams(params)
@@ -92,6 +68,9 @@ export function StoreCatalogAdmin() {
         <Field label={t('Brand')}><select value={params.get('brand') ?? ''} onChange={(e) => filter('brand', e.target.value)}>
           <option value="">{t('All brands')}</option>{brands.data?.map((item) => <option value={item.slug} key={item.slug}>{item.name}</option>)}
         </select></Field>
+        <Field label={t('Category')}><select value={params.get('category_id') ?? ''} onChange={(e) => filter('category_id', e.target.value)}>
+          <option value="">{t('All categories')}</option>{categories.data?.map((item) => <option value={item.category_id} key={item.category_id}>{t(item.name)}</option>)}
+        </select></Field>
         <Field label={t('Stock')}><select value={params.get('stock') ?? ''} onChange={(e) => filter('stock', e.target.value)}>
           <option value="">{t('All stock levels')}</option><option value="in_stock">{t('In stock')}</option><option value="out_of_stock">{t('Out of stock')}</option>
         </select></Field>
@@ -101,10 +80,11 @@ export function StoreCatalogAdmin() {
       </div>
       <DataState query={query} label={t("Loading storefront products")}>{(data) => <>
         {data.items.length ? <div className="table-wrap"><table className="data-table">
-          <thead><tr><th scope="col">{t("Product")}</th><th scope="col">{t('Brand')}</th><th scope="col">{t("Visibility")}</th><th scope="col">{t("Inventory")}</th><th scope="col" className="numeric">{t("Price")}</th><th scope="col">{t("Actions")}</th></tr></thead>
+          <thead><tr><th scope="col">{t("Product")}</th><th scope="col">{t('Brand')}</th><th scope="col">{t('Category')}</th><th scope="col">{t("Visibility")}</th><th scope="col">{t("Inventory")}</th><th scope="col" className="numeric">{t("Price")}</th><th scope="col">{t("Actions")}</th></tr></thead>
           <tbody>{data.items.map((item) => <tr key={item.product_id}>
             <td><div className="product-cell"><ProductImage className="table-photo" image={item.image} alt={localized(item.image_alt, item.name)} /><div><Link className="row-primary" to={`/admin/store/products/${item.product_id}`}>{item.name}</Link><small>{item.product_id} · {localized(item.variant, '')}</small></div></div></td>
             <td><div className="table-brand">{item.brand_name && <><BrandLogo name={item.brand_name} logo={brands.data?.find((brand) => brand.slug === item.brand_slug)?.logo} />{item.brand_name}</>}</div></td>
+            <td>{t(categories.data?.find((category) => category.category_id === item.category_id)?.name ?? item.category_id)}</td>
             <td><Badge variant={item.active ? 'secondary' : 'outline'}>{item.active ? t("Active") : t("Archived")}</Badge></td>
             <td><StockBadge stock={item.stock} /></td><td className="numeric">{currency(item.price)}</td>
             <td><Link className="text-link" to={`/admin/store/products/${item.product_id}`}>{t("Edit")}</Link></td>
@@ -352,38 +332,47 @@ export function StorefrontStrategy() {
 }
 
 
-export function TaxonomyPage() {
-  const categories = useApi<Category[]>('/shop/categories')
-  const brands = useApi<DisplayBrand[]>('/admin/brands')
+export function TaxonomyPage({ scope }: { scope?: 'categories' | 'brands' }) {
+  const categories = useApi<Category[]>('/shop/categories', { enabled: scope !== 'brands' })
+  const brands = useApi<DisplayBrand[]>('/admin/brands', { enabled: scope !== 'categories' })
   const [search, setSearch] = useState('')
   return <>
-    <PageHeader title={t('Categories & Brands')} description={t('Browse storefront departments and commercial brand profiles.')} />
-    <Panel title={t('Categories')}><DataState query={categories}>{(items) =>
-      <ul className="taxonomy-categories">{items.map((item) => <li key={item.category_id}>
-        <Link className="text-link" to={`/products?category_id=${item.category_id}`}>{t(item.name)} <ArrowUpRight size={14} /></Link>
-      </li>)}</ul>
-    }</DataState></Panel>
-    <Panel title={t('Brands')}>
-      <ResultSearch value={search} onChange={setSearch} label={t('Search brands')} />
-      <DataState query={brands}>{(items) => <div className="table-wrap"><table className="data-table">
-        <thead><tr><th scope="col">{t('Brand')}</th><th scope="col">{t('Description')}</th><th scope="col" className="numeric">{t('Products')}</th><th scope="col">{t('Actions')}</th></tr></thead>
-        <tbody>{items.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase())).map((item) => <tr key={item.slug}>
-          <td><div className="table-brand"><BrandLogo name={item.name} logo={item.logo} /><strong>{item.name}</strong></div></td>
-          <td>{localized(item.description, '')}</td><td className="numeric">{number(item.product_count)}</td>
-          <td><div className="table-brand"><Link className="text-link" to={`/admin/taxonomy/${item.slug}`}>{t('Edit brand')}</Link><Link to={queryPath('/admin/store/products', { brand: item.slug })} className="text-link">{t('View products')}</Link></div></td>
+    <PageHeader title={t(scope === 'categories' ? 'Categories' : scope === 'brands' ? 'Brands' : 'Categories & Brands')}
+      description={t(scope === 'categories' ? 'Browse departments and open their storefront inventory.' : 'Browse and edit commercial brand profiles.')} />
+    {scope !== 'brands' && <Panel title={t('Store departments')}><DataState query={categories}>{(items) =>
+      <div className="table-wrap"><table className="data-table">
+        <thead><tr><th scope="col">{t('Category')}</th><th scope="col">{t('Business ID')}</th><th scope="col">{t('Actions')}</th></tr></thead>
+        <tbody>{items.map((item) => <tr key={item.category_id}><th scope="row">{t(item.name)}</th><td>{item.category_id}</td>
+          <td><Link className="text-link" to={queryPath('/admin/store/products', { category_id: item.category_id })}>{t('View products')}<ArrowUpRight size={14} /></Link></td>
         </tr>)}</tbody>
-      </table></div>}</DataState>
-    </Panel>
+      </table></div>
+    }</DataState></Panel>}
+    {scope !== 'categories' && <Panel title={t('Brand profiles')}>
+      <ResultSearch value={search} onChange={setSearch} label={t('Search brands')} />
+      <DataState query={brands}>{(items) => {
+        const found = items.filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
+        return found.length ? <div className="table-wrap"><table className="data-table">
+          <thead><tr><th scope="col">{t('Brand')}</th><th scope="col">{t('Description')}</th><th scope="col" className="numeric">{t('Products')}</th><th scope="col">{t('Actions')}</th></tr></thead>
+          <tbody>{found.map((item) => <tr key={item.slug}>
+            <td><div className="table-brand"><BrandLogo name={item.name} logo={item.logo} /><strong>{item.name}</strong></div></td>
+            <td>{localized(item.description, '')}</td><td className="numeric">{number(item.product_count)}</td>
+            <td><div className="table-brand"><Link className="text-link" to={`/admin/store/brands/${item.slug}`}>{t('Edit brand')}</Link><Link to={queryPath('/admin/store/products', { brand: item.slug })} className="text-link">{t('View products')}</Link></div></td>
+          </tr>)}</tbody>
+        </table></div> : <Empty title={t('No brands found')} />
+      }}</DataState>
+    </Panel>}
   </>
 }
 
 export function GeneralSettings() {
   const account = useSession().data
   return <>
-    <PageHeader title={t('General Settings')} description={t('View your administrator profile and choose your interface language.')} />
+    <PageHeader title={t('General Settings')} description={t('Manage your workspace preferences and review the storefront strategy.')} />
     <div className="detail-grid">
       <Panel title={t('Administrator profile')}><Facts values={[[t('Name'), account?.name], [t('Email'), account?.email], [t('Role'), t('Administrator')]]} /></Panel>
-      <Panel title={t('Language')}><div className="admin-form"><LanguageSelector /></div></Panel>
+      <Panel title={t('Preferences')}><div className="preference-rows">
+        <div><span>{t('Language')}</span><LanguageSelector /></div><div><span>{t('Appearance')}</span><ThemeSelector withLabel /></div>
+      </div></Panel>
     </div>
     <StorefrontStrategy />
   </>
@@ -419,7 +408,7 @@ export function AdminBrandPage() {
   const { brandSlug = '' } = useParams()
   const brand = useApi<DisplayBrand>(`/admin/brands/${encodeURIComponent(brandSlug)}`)
   return <>
-    <PageHeader title={t('Edit brand')}><Link className="outline-link" to="/admin/taxonomy">{t('Categories & Brands')}</Link></PageHeader>
+    <PageHeader title={t('Edit brand')}><Link className="outline-link" to="/admin/store/brands">{t('Brands')}</Link></PageHeader>
     <DataState query={brand} label={t('Loading brands')}>{(data) => <BrandForm key={data.slug} brand={data} />}</DataState>
   </>
 }

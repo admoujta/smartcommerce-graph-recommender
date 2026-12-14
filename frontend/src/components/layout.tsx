@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity, ArrowUpRight, BarChart3, ChevronDown, ChevronRight, CircleHelp, Database, LayoutDashboard,
-  LogOut, Menu, MessageSquare, Moon, Network, Package, PanelLeftClose, PanelLeftOpen, Settings2, Store,
-  Search, ShoppingCart, Sparkles, Sun, Tags, Users, Waypoints,
+  LogOut, Menu, MessageSquare, Network, Package, PanelLeftClose, PanelLeftOpen, Settings2, Store,
+  Search, ShoppingCart, Sparkles, Tag, Tags, Users, Waypoints,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -16,40 +16,47 @@ import { titleCase } from '@/lib/format'
 import { t } from '@/lib/i18n'
 import type { SearchResult, SystemHealth } from '@/lib/types'
 import { useSession, useSignOut } from '@/store/use-session'
+import { ThemeSelector } from '@/theme/selector'
+import { ProfileMenu } from '@/components/profile-menu'
 
-const workspace = [
-  { label: 'Overview', path: '/admin', icon: LayoutDashboard },
-  { label: 'Products', path: '/admin/store/products', icon: Package },
-  { label: 'Orders', path: '/admin/store/orders', icon: ShoppingCart },
-  { label: 'Customers', path: '/admin/store/customers', icon: Users },
-  { label: 'Categories & Brands', path: '/admin/taxonomy', icon: Tags },
-  { label: 'Reviews', path: '/admin/reviews', icon: MessageSquare },
-]
-const lab = [
-  { label: 'Recommendation Engine', path: '/admin/recommendations', icon: Sparkles },
-  { label: 'Graph Explorer', path: '/admin/graph', icon: Network },
-  { label: 'Algorithm Comparison', path: '/admin/algorithms', icon: BarChart3 },
-]
-const analytics = { label: 'Business Analytics', path: '/admin/analytics', icon: BarChart3 }
-const settings = [
-  { label: 'General Settings', path: '/admin/settings', icon: Settings2 },
-  { label: 'Database Performance', path: '/admin/performance', icon: Database },
-  { label: 'System Health', path: '/admin/system', icon: Activity },
+const sections = [
+  { label: 'Overview', items: [{ label: 'Dashboard', path: '/admin', icon: LayoutDashboard }] },
+  { label: 'Commerce', items: [
+    { label: 'Products', path: '/admin/store/products', icon: Package },
+    { label: 'Categories', path: '/admin/store/categories', icon: Tags },
+    { label: 'Brands', path: '/admin/store/brands', icon: Tag },
+    { label: 'Orders', path: '/admin/store/orders', icon: ShoppingCart },
+    { label: 'Customers', path: '/admin/store/customers', icon: Users },
+    { label: 'Reviews', path: '/admin/reviews', icon: MessageSquare },
+  ] },
+  { label: 'Intelligence', items: [
+    { label: 'Recommendation Engine', path: '/admin/recommendations', icon: Sparkles },
+    { label: 'Graph Explorer', path: '/admin/graph', icon: Network },
+    { label: 'Algorithm Comparison', path: '/admin/algorithms', icon: BarChart3 },
+  ] },
+  { label: 'Analytics', items: [
+    { label: 'Business Analytics', path: '/admin/analytics', icon: BarChart3 },
+    { label: 'Database Performance', path: '/admin/performance', icon: Database },
+  ] },
+  { label: 'Settings', items: [
+    { label: 'General Settings', path: '/admin/settings', icon: Settings2 },
+    { label: 'System Health', path: '/admin/system', icon: Activity },
+  ] },
 ]
 const routes = [
-  ...workspace, analytics, ...lab, ...settings,
+  ...sections.flatMap((section) => section.items),
   { label: 'Academic catalog', path: '/admin/products' },
   { label: 'Academic orders', path: '/admin/orders' },
   { label: 'Academic customers', path: '/admin/customers' },
+  { label: 'Categories & Brands', path: '/admin/taxonomy' },
 ]
 
 function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean; onNavigate?: () => void }) {
   const { pathname } = useLocation()
-  const [labToggle, setLabToggle] = useState<{ path: string; open: boolean }>()
-  const labOpen = labToggle?.path === pathname ? labToggle.open : lab.some(({ path }) => pathname.startsWith(path))
+  const [closed, setClosed] = useState<string[]>([])
   const account = useSession().data
   const logout = useSignOut()
-  const nav = ({ label, path, icon: Icon }: (typeof workspace)[number]) => <NavLink key={path} to={path} end={path === '/admin'}
+  const nav = ({ label, path, icon: Icon }: (typeof sections)[number]['items'][number]) => <NavLink key={path} to={path} end={path === '/admin'}
     onClick={onNavigate} title={collapsed ? t(label) : undefined} aria-label={t(label)}
     className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
     <Icon size={17} strokeWidth={1.8} />{!collapsed && <span>{t(label)}</span>}
@@ -60,26 +67,24 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
       {!collapsed && <span><strong>SmartCommerce</strong><small>{t('Administration')}</small></span>}
     </Link>
     <nav className="navigation" aria-label={t('Main navigation')}>
-      <div className="nav-group">
-        {!collapsed && <div className="nav-label">{t('Workspace')}</div>}
-        {workspace.map(nav)}
-      </div>
-      <div className="nav-group">
-        {!collapsed && <div className="nav-label">{t('Analytics')}</div>}
-        {nav(analytics)}
-        {!collapsed && <button className="nav-item lab-toggle" type="button" aria-expanded={labOpen}
-          onClick={() => setLabToggle({ path: pathname, open: !labOpen })}><Sparkles size={17} />{t('Recommendation Lab')}
-          <ChevronDown size={14} className={labOpen ? 'lab-chevron open' : 'lab-chevron'} />
-        </button>}
-        {(labOpen || collapsed) && <div className="lab-children">{lab.map(nav)}</div>}
-      </div>
-      <div className="nav-group">
-        {!collapsed && <div className="nav-label">{t('Settings')}</div>}
-        {settings.map(nav)}
-        <a href="/docs" target="_blank" rel="noreferrer" className="nav-item" title={t('API Documentation')} aria-label={t('API Documentation')}>
-          <CircleHelp size={17} />{!collapsed && <><span>{t('API Documentation')}</span><ArrowUpRight size={13} className="ml-auto" /></>}
-        </a>
-      </div>
+      {sections.map(({ label, items }) => {
+        const open = !closed.includes(label)
+        const active = items.some(({ path }) => path === pathname || (path !== '/admin' && pathname.startsWith(path + '/')))
+        const id = `nav-${label}-${onNavigate ? 'mobile' : 'desktop'}`
+        return <div className="nav-group" key={label}>
+          {!collapsed && (label === 'Overview' ? <div className="nav-label">{t(label)}</div> :
+            <button type="button" className={`nav-label nav-section-toggle${active ? ' selected' : ''}`} aria-expanded={open} aria-controls={id}
+              onClick={() => setClosed((current) => open ? [...current, label] : current.filter((item) => item !== label))}>
+              {t(label)}<ChevronDown size={12} aria-hidden="true" />
+            </button>)}
+          <div className="nav-section-items" id={id} hidden={!collapsed && !open && label !== 'Overview'}>
+            {items.map(nav)}
+            {label === 'Settings' && <a href="/docs" target="_blank" rel="noreferrer" className="nav-item" title={t('API Documentation')} aria-label={t('API Documentation')}>
+              <CircleHelp size={16} />{!collapsed && <><span>{t('API Documentation')}</span><ArrowUpRight size={13} className="ml-auto" /></>}
+            </a>}
+          </div>
+        </div>
+      })}
     </nav>
     <div className="sidebar-bottom">
       <Link to="/" className="nav-item" aria-label={t('View Store')} onClick={onNavigate}>
@@ -135,10 +140,6 @@ function GlobalSearch({ open, setOpen }: { open: boolean; setOpen: (open: boolea
 export function Layout() {
   const { pathname } = useLocation()
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('smartcommerce-sidebar') === 'collapsed')
-  const [dark, setDark] = useState(() => {
-    const stored = localStorage.getItem('smartcommerce-theme')
-    return stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
-  })
   const [search, setSearch] = useState(false)
   const [mobile, setMobile] = useState(false)
   const health = useApi<SystemHealth>('/health', { poll: 30000, health: true })
@@ -146,11 +147,6 @@ export function Layout() {
   const pageTitle = t(parent?.label ?? 'Page not found')
   const detail = parent && pathname !== parent.path ? pathname.slice(parent.path.length + 1) : null
   const status = health.isPending ? 'Checking systems' : health.data?.status === 'ok' ? 'Systems operational' : 'Check system health'
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', dark)
-    localStorage.setItem('smartcommerce-theme', dark ? 'dark' : 'light')
-  }, [dark])
 
   useEffect(() => {
     localStorage.setItem('smartcommerce-sidebar', collapsed ? 'collapsed' : 'expanded')
@@ -198,7 +194,8 @@ export function Layout() {
             <span className="status-dot" /><span>{t(status)}</span>
           </Link>
           <LanguageSelector />
-          <Button variant="ghost" size="icon" aria-label={dark ? t("Switch to light mode") : t("Switch to dark mode")} onClick={() => setDark(!dark)}>{dark ? <Sun /> : <Moon />}</Button>
+          <ThemeSelector />
+          <ProfileMenu admin />
         </div>
       </header>
       <main id="main-content" tabIndex={-1} className="main"><Outlet /></main>

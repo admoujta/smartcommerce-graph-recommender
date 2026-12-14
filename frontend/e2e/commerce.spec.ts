@@ -5,7 +5,8 @@ test.skip(!hasAdmin, 'Set browser test administrator credentials')
 
 test('displays real business metrics and navigates the catalog and global search', async ({ page }) => {
   await adminLogin(page)
-  await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Business Analytics', exact: true }).first().click()
   await expect(page.getByText('1,500', { exact: true }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Revenue over time' })).toBeVisible()
   await expect(page.getByText('19,519', { exact: true })).toBeVisible()
@@ -77,7 +78,6 @@ test('browses customer history, orders, reviews, and experiment results', async 
   await page.locator('tbody tr').first().getByRole('link').first().click()
   await expect(page.getByRole('heading', { name: 'Review information' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Recommendation Lab', exact: true }).click()
   await page.getByRole('link', { name: 'Algorithm Comparison', exact: true }).click()
   await expect(page.getByText('Precision@10', { exact: true })).toBeVisible()
   await expect(page.getByText('0.5025 ms', { exact: false })).toBeVisible()
@@ -96,9 +96,10 @@ test('browses customer history, orders, reviews, and experiment results', async 
 test('supports mobile navigation, dark mode, and an empty state', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await adminLogin(page)
-  await expect(page.getByRole('heading', { name: 'Overview', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Dashboard', exact: true })).toBeVisible()
   expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390)
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await page.getByRole('button', { name: 'Appearance' }).click()
+  await page.getByRole('menuitemradio', { name: 'Dark mode' }).click()
   await expect(page.locator('html')).toHaveClass('dark')
   await page.getByRole('button', { name: 'Open navigation' }).click()
   await page.getByRole('dialog', { name: 'Navigation' }).getByRole('link', { name: 'Products', exact: true }).click()
