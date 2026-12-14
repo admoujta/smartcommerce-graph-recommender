@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Activity, ArrowUpRight, BarChart3, ChevronDown, ChevronRight, CircleHelp, Database, LayoutDashboard,
@@ -102,8 +102,12 @@ function SidebarContent({ collapsed, onNavigate }: { collapsed?: boolean; onNavi
   </>
 }
 
-function GlobalSearch({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+function GlobalSearch({ open, setOpen, restoreFocus }: {
+  open: boolean; setOpen: (open: boolean) => void; restoreFocus: () => void
+}) {
   const [value, setValue] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const list = useRef<HTMLUListElement>(null)
   const debounced = useDebouncedValue(value.trim())
   const navigate = useNavigate()
   const results = useApi<SearchResult[]>(queryPath('/search', { q: debounced }), { enabled: open && debounced.length >= 2 })
@@ -117,15 +121,36 @@ function GlobalSearch({ open, setOpen }: { open: boolean; setOpen: (open: boolea
   }
   const visible = value.trim().length >= 2
   return <Dialog open={open} onOpenChange={close}>
-    <DialogContent className="search-dialog">
+    <DialogContent className="search-dialog" onCloseAutoFocus={(event) => {
+      event.preventDefault()
+      restoreFocus()
+    }}>
       <DialogTitle>{t("Global search")}</DialogTitle>
       <DialogDescription>{t("Find products, customers, orders, reviews, categories and brands.")}</DialogDescription>
       <form onSubmit={(event) => { event.preventDefault(); if (visible && debounced === value.trim() && results.data?.[0]) goTo(results.data[0]) }}>
-        <Input type="search" placeholder={t("Name or business ID")} aria-label={t("Search all records")} autoFocus maxLength={100} value={value} onChange={(event) => setValue(event.target.value)} />
+        <Input ref={input} type="search" placeholder={t("Name or business ID")} aria-label={t("Search all records")} autoFocus maxLength={100}
+          value={value} onChange={(event) => setValue(event.target.value)} onKeyDown={(event) => {
+            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+            const options = list.current?.querySelectorAll('button')
+            const next = event.key === 'ArrowDown' ? options?.[0] : options?.[options.length - 1]
+            if (next) {
+              event.preventDefault()
+              next.focus()
+            }
+          }} />
       </form>
       {visible && (debounced !== value.trim() || results.isPending ? <Loading label={t("Searching")} />
         : results.isError ? <ErrorState error={results.error} retry={() => void results.refetch()} />
-        : results.data.length ? <ul className="search-results">
+        : results.data.length ? <ul ref={list} className="search-results" onKeyDown={(event) => {
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+          const options = Array.from(event.currentTarget.querySelectorAll('button'))
+          const current = options.findIndex((option) => option === document.activeElement)
+          if (current < 0) return
+          event.preventDefault()
+          const next = current + (event.key === 'ArrowDown' ? 1 : -1)
+          const target = options[next] ?? input.current
+          target?.focus()
+        }}>
           {results.data.map((entry) => {
             const Icon = entityIcons[entry.type]
             return <li key={entry.id}><button onClick={() => goTo(entry)} type="button">
@@ -142,6 +167,8 @@ export function Layout() {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('smartcommerce-sidebar') === 'collapsed')
   const [search, setSearch] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const searchTrigger = useRef<HTMLButtonElement>(null)
+  const mobileTrigger = useRef<HTMLButtonElement>(null)
   const health = useApi<SystemHealth>('/health', { poll: 30000, health: true })
   const parent = routes.find((item) => item.path === '/admin' ? pathname === '/admin' : pathname === item.path || pathname.startsWith(item.path + '/'))
   const pageTitle = t(parent?.label ?? 'Page not found')
@@ -154,14 +181,14 @@ export function Layout() {
 
   useEffect(() => {
     function openSearch(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if (!mobile && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setSearch(true)
       }
     }
     window.addEventListener('keydown', openSearch)
     return () => window.removeEventListener('keydown', openSearch)
-  }, [])
+  }, [mobile])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -177,7 +204,7 @@ export function Layout() {
           <Button className="desktop-toggle" variant="ghost" size="icon" onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? t("Expand sidebar") : t("Collapse sidebar")}>
             {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
           </Button>
-          <Button className="mobile-toggle" variant="ghost" size="icon" onClick={() => setMobile(true)} aria-label={t("Open navigation")}><Menu /></Button>
+          <Button ref={mobileTrigger} className="mobile-toggle" variant="ghost" size="icon" onClick={() => setMobile(true)} aria-label={t("Open navigation")}><Menu /></Button>
           <div className="topbar-separator" />
           <nav className="breadcrumbs" aria-label={t("Breadcrumb")}>
             <Link to="/admin" className="breadcrumb-root">{t("Workspace")}</Link>
@@ -187,7 +214,7 @@ export function Layout() {
           </nav>
         </div>
         <div className="topbar-actions">
-          <button className="global-trigger" aria-label={t("Open global search")} onClick={() => setSearch(true)}>
+          <button ref={searchTrigger} className="global-trigger" aria-keyshortcuts="Control+k Meta+k" aria-label={t("Open global search")} onClick={() => setSearch(true)}>
             <Search size={16} /><span>{t("Search records")}</span><kbd>{/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>
           </button>
           <Link to="/admin/system" className={`topbar-health ${health.data?.status === 'ok' ? 'healthy' : ''}`} title={t(status)}>
@@ -201,12 +228,15 @@ export function Layout() {
       <main id="main-content" tabIndex={-1} className="main"><Outlet /></main>
     </div>
     <Dialog open={mobile} onOpenChange={setMobile}>
-      <DialogContent className="mobile-nav">
+      <DialogContent className="mobile-nav" onCloseAutoFocus={(event) => {
+        event.preventDefault()
+        mobileTrigger.current?.focus({ preventScroll: true })
+      }}>
         <DialogTitle className="sr-only">{t("Navigation")}</DialogTitle>
         <DialogDescription className="sr-only">{t("SmartCommerce pages")}</DialogDescription>
         <SidebarContent onNavigate={() => setMobile(false)} />
       </DialogContent>
     </Dialog>
-    <GlobalSearch open={search} setOpen={setSearch} />
+    <GlobalSearch open={search} setOpen={setSearch} restoreFocus={() => searchTrigger.current?.focus({ preventScroll: true })} />
   </div>
 }

@@ -74,6 +74,8 @@ On the presentation machine, use the locally provisioned credentials if an ignor
 5. Use **Commerce** to manage products, shoppers, and orders, review product feedback, browse categories, and edit the bilingual brand profiles. The **Dashboard** shows demonstration sales, inventory and customer activity. **Analytics → Business Analytics** shows the academic dataset.
 6. Open **Intelligence → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid. **Intelligence → Algorithm Comparison** shows the temporal evaluation. **Analytics → Database Performance** shows measured timing, examined documents or keys, and Neo4j DB Hits in separate units.
 
+In administration, press **Ctrl+K** or **⌘K** to open global search. Use the arrow keys to move through the results, **Enter** to open a record and **Escape** to return to the search button.
+
 ## Architecture
 
 ```mermaid

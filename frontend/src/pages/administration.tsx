@@ -240,8 +240,8 @@ function DemoGraph({ data }: { data: Graph }) {
   return <>
     <GraphCanvas data={data} selected={selected} onSelect={select} />
     {node && <div className="admin-form"><Field label={t("Selected node")}><select value={node.id} onChange={(event) => select(event.target.value)}>
-      {data.nodes.map((item) => <option key={item.id} value={item.id}>{item.type} · {item.label}</option>)}
-    </select></Field><p className="muted">{node.id} · {node.type}</p></div>}
+      {data.nodes.map((item) => <option key={item.id} value={item.id}>{t(item.type)} · {item.label}</option>)}
+    </select></Field><p className="muted">{node.id} · {t(node.type)}</p></div>}
   </>
 }
 
