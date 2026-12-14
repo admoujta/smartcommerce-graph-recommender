@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
 from fastapi import HTTPException
@@ -11,7 +11,7 @@ from backend.repositories.mongo import MongoRepository
 from backend.services.recommendations import rank
 from backend.shop.ledger import ShopLedger
 from backend.shop.models import (
-    Account, BrandEdit, CollectionSet, DisplayBrand, PublicReview, ReviewInput, ShopFilters, ShopProduct,
+    Account, Algorithm, BrandEdit, CollectionSet, DisplayBrand, PublicReview, RecommendationReason, ReviewInput, ShopFilters, ShopProduct,
     ShopProductDetails, ShopRecommendations,
 )
 from backend.shop.presentation import catalog_data
@@ -38,15 +38,19 @@ def browse(ledger: ShopLedger, params: ShopFilters, *, admin: bool = False) -> P
             or params.stock == "out_of_stock" and item.stock):
             continue
         items.append(item)
+    if params.min_rating is not None:
+        items = [item for item in with_ratings(ledger, items)
+                 if item.average_rating is not None and item.average_rating >= params.min_rating]
     items.sort(key=lambda item: item.product_id)
     if params.sort == "name":
         items.sort(key=lambda item: item.name.casefold(), reverse=params.direction == "desc")
     else:
         items.sort(key=lambda item: getattr(item, params.sort), reverse=params.direction == "desc")
     start = (params.page - 1) * params.page_size
-    return Page[ShopProduct](
-        items=with_ratings(ledger, items[start:start + params.page_size]), total=len(items), page=params.page, page_size=params.page_size,
-    )
+    page = items[start:start + params.page_size]
+    if params.min_rating is None:
+        page = with_ratings(ledger, page)
+    return Page[ShopProduct](items=page, total=len(items), page=params.page, page_size=params.page_size)
 
 
 def details(ledger: ShopLedger, product_id: str) -> ShopProductDetails:
@@ -119,7 +123,8 @@ def recommended(connections: Connections, *, account: Account | None = None, pro
     ledger = ShopLedger(connections)
     state = ledger.snapshot()
     purchases = graph_purchases(connections, any(order.get("synced_revision") for order in state.get("orders", [])))
-    active = {key: item for key, item in ledger.products(state).items() if item.active and item.stock > 0}
+    products = ledger.products(state)
+    active = {key: item for key, item in products.items() if item.active and item.stock > 0}
     popularity = Counter(key for items in purchases.values() for key in items)
 
     if product_id:
@@ -129,8 +134,11 @@ def recommended(connections: Connections, *, account: Account | None = None, pro
             for key in items if key != product_id and key in active
         )
         if co_purchases:
-            ids = sorted(co_purchases, key=lambda key: (-co_purchases[key], -popularity[key], key))
-            return ShopRecommendations(strategy="co_purchase", items=with_ratings(ledger, [active[key] for key in ids[:limit]]))
+            ids = sorted(co_purchases, key=lambda key: (-co_purchases[key], -popularity[key], key))[:limit]
+            return ShopRecommendations(
+                strategy="co_purchase", items=with_ratings(ledger, [active[key] for key in ids]),
+                reasons={key: RecommendationReason(kind="co_purchase", count=co_purchases[key]) for key in ids},
+            )
         candidates = (item for key, item in active.items() if key != product_id and item.category_id == product.category_id)
         return ShopRecommendations(strategy="category", items=with_ratings(ledger, sorted(
             candidates, key=lambda item: (-popularity[item.product_id], item.product_id),
@@ -145,8 +153,20 @@ def recommended(connections: Connections, *, account: Account | None = None, pro
                 **purchases, account.account_id: seen,
             }, {key: item.model_dump() for key, item in active.items()})
             if ranked.items:
+                reasons: dict[str, RecommendationReason] = {}
+                use_item_evidence = settings.algorithm != Algorithm.hybrid or settings.alpha < 1
+                for item in ranked.items:
+                    evidence = item.explanation
+                    if use_item_evidence and evidence.item_based:
+                        purchase = evidence.item_based[0]
+                        source = products.get(purchase.source_product_id)
+                        reasons[item.product_id] = RecommendationReason(
+                            kind="purchase_history", source_product_name=source.name if source else purchase.source_product_name,
+                        )
+                    elif evidence.user_based:
+                        reasons[item.product_id] = RecommendationReason(kind="similar_shoppers")
                 return ShopRecommendations(
-                    strategy="personalized", algorithm=settings.algorithm,
+                    strategy="personalized", algorithm=settings.algorithm, reasons=reasons,
                     items=with_ratings(ledger, [active[item.product_id] for item in ranked.items]),
                 )
 
@@ -184,10 +204,15 @@ def brand_profile(ledger: ShopLedger, slug: str | None) -> DisplayBrand | None:
 
 
 def display_brands(ledger: ShopLedger, *, include_empty: bool = False) -> list[DisplayBrand]:
-    counts = Counter(item.brand_slug for item in ledger.products().values() if item.active)
+    counts: Counter[str] = Counter()
+    categories: dict[str, set[str]] = defaultdict(set)
+    for item in ledger.products().values():
+        if item.active and item.brand_slug:
+            counts[item.brand_slug] += 1
+            categories[item.brand_slug].add(item.category_id)
     overrides = {row["_id"]: row for row in ledger.db.brand_profiles.find({})}
     return [
-        DisplayBrand.model_validate({**brand, **overrides.get(slug, {}), "product_count": counts[slug]})
+        DisplayBrand.model_validate({**brand, **overrides.get(slug, {}), "product_count": counts[slug], "category_ids": sorted(categories[slug])})
         for slug, brand in catalog_data()["brands"].items()
         if include_empty or counts[slug]
     ]

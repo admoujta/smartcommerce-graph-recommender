@@ -4,7 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from backend.models.schemas import Algorithm, Category, MonthlyRevenue, Order, Product, ProductFilters
+from backend.models.schemas import Algorithm, BestSeller, Category, MonthlyRevenue, Order, Product, ProductFilters
 
 Email = Annotated[str, StringConstraints(
     strip_whitespace=True, to_lower=True, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$",
@@ -108,6 +108,7 @@ class CatalogEdit(Input):
 
 
 class ShopFilters(ProductFilters):
+    min_rating: float | None = Field(default=None, ge=1, le=5)
     brand: Annotated[str, StringConstraints(max_length=80, pattern=r"^[a-z0-9-]+$")] | None = None
 
 
@@ -122,6 +123,7 @@ class DisplayBrand(BaseModel):
     description: dict[str, str]
     logo: str | None = None
     product_count: int = 0
+    category_ids: list[str] = Field(default_factory=list)
 
 
 class ShopProduct(Product):
@@ -169,10 +171,17 @@ class RecommendationSettings(Input):
     alpha: float = Field(default=0.5, ge=0, le=1)
 
 
+class RecommendationReason(BaseModel):
+    kind: Literal["co_purchase", "similar_shoppers", "purchase_history"]
+    count: int | None = None
+    source_product_name: str | None = None
+
+
 class ShopRecommendations(BaseModel):
     strategy: Literal["personalized", "popular", "co_purchase", "category"]
     algorithm: Algorithm | None = None
     items: list[ShopProduct]
+    reasons: dict[str, RecommendationReason] = Field(default_factory=dict)
 
 
 class DemoStats(BaseModel):
@@ -181,6 +190,12 @@ class DemoStats(BaseModel):
     revenue_minor: int
     registered_customers: int
     pending_graph_sync: int
+    active_customers: int
+    active_products: int
+    inventory_units: int
+    unavailable_products: int
+    low_stock_products: list[ShopProduct] = Field(default_factory=list)
+    best_sellers: list[BestSeller] = Field(default_factory=list)
     recent_orders: list[ShopOrder] = Field(default_factory=list)
     monthly_revenue: list[MonthlyRevenue] = Field(default_factory=list)
 

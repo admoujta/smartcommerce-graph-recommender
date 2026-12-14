@@ -85,6 +85,9 @@ def test_authenticated_checkout_graph_update_and_academic_isolation(shop):
     picks = shop.get("/api/shop/recommendations").json()
     assert picks["strategy"] == "personalized"
     assert all(item["product_id"] != "P0001" for item in picks["items"])
+    assert picks["algorithm"] == "jaccard"
+    assert set(picks["reasons"]) == {item["product_id"] for item in picks["items"]}
+    assert all(reason["kind"] == "similar_shoppers" for reason in picks["reasons"].values())
     assert shop.get("/api/shop/products/P0001/similar").json()["strategy"] == "co_purchase"
     assert shop.put("/api/shop/products/P0001/review", headers=WRITE, json={"rating": 4, "comment": "Great product"}).status_code == 200
     assert shop.get("/api/shop/products/P0001").json()["reviews_count"] == before["reviews_count"] + 1
@@ -96,6 +99,12 @@ def test_authenticated_checkout_graph_update_and_academic_isolation(shop):
     assert shop.get("/api/admin/reviews?rating=4").json()["items"][0]["product_id"] == "P0001"
     demo = shop.get("/api/admin/summary").json()
     assert demo["recent_orders"][0]["order_id"] == order["order_id"]
+    assert demo["active_customers"] == 1
+    assert demo["active_products"] == 800
+    assert demo["best_sellers"] == [{
+        "product_id": "P0001", "name": before["name"], "quantity_sold": 1, "revenue": before["price"],
+    }]
+    assert all(item["stock"] <= 5 for item in demo["low_stock_products"])
     assert sum(row["orders_count"] for row in demo["monthly_revenue"]) == 1
     assert shop.get("/api/graph/stats").json()["nodes"] == 4855
     assert shop.get("/api/graph/stats").json()["relationships"] == 19519
@@ -103,13 +112,19 @@ def test_authenticated_checkout_graph_update_and_academic_isolation(shop):
     assert shop.get("/api/analytics/overview").json()["total_orders"] == 1500
     graph = shop.get(f"/api/admin/orders/{order['order_id']}/graph").json()
     assert {node["type"] for node in graph["nodes"]} == {"Customer", "Order", "Product"}
-    assert shop.put("/api/admin/recommendation-settings", headers=WRITE, json={"algorithm": "hybrid", "alpha": 0.75}).status_code == 200
+    assert shop.put("/api/admin/recommendation-settings", headers=WRITE, json={"algorithm": "hybrid", "alpha": 1}).status_code == 200
+    shopper_credentials = {key: SHOPPER[key] for key in ("email", "password")}
+    assert shop.post("/api/auth/login", headers=WRITE, json=shopper_credentials).status_code == 200
+    hybrid = shop.get("/api/shop/recommendations").json()
+    assert hybrid["algorithm"] == "hybrid"
+    assert all(reason["kind"] == "similar_shoppers" for reason in hybrid["reasons"].values())
+    assert shop.post("/api/auth/login", headers=WRITE, json=ADMIN).status_code == 200
     endpoint = f"/api/admin/orders/{order['order_id']}/actions/cancel"
     assert shop.post(endpoint, headers=WRITE).json()["status"] == "cancelled"
     assert shop.post(endpoint, headers=WRITE).json()["status"] == "cancelled"
     assert shop.get("/api/shop/products/P0001").json()["stock"] == before["stock"]
 
-    assert shop.post("/api/auth/login", headers=WRITE, json={key: SHOPPER[key] for key in ("email", "password")}).status_code == 200
+    assert shop.post("/api/auth/login", headers=WRITE, json=shopper_credentials).status_code == 200
     assert shop.get("/api/shop/recommendations").json()["strategy"] == "popular"
     assert shop.post("/api/auth/logout", headers=WRITE).status_code == 204
     assert shop.get("/api/auth/me").status_code == 401
@@ -181,6 +196,7 @@ def test_presentation_search_brands_collections_and_dates(shop):
     assert product["reviews_count"] > 0
     brand = shop.get("/api/shop/brands/lenovo").json()
     assert brand["product_count"] == catalog.json()["total"]
+    assert "CAT001" in brand["category_ids"]
     assert all(shop.get("/api/shop/collections").json().values())
 
     assert shop.patch("/api/admin/brands/lenovo", headers=WRITE, json={"en": "Test profile", "fr": "Fiche de test"}).status_code == 401
@@ -189,3 +205,17 @@ def test_presentation_search_brands_collections_and_dates(shop):
     assert shop.get("/api/shop/brands/lenovo").json()["description"]["fr"] == "Fiche de test"
     assert shop.get("/api/analytics/overview?start=2026-09-01&end=2026-09-30").json()["completed_orders"] == 127
     assert shop.get("/api/analytics/overview?start=2026-09-30&end=2026-09-01").status_code == 422
+
+
+@pytest.mark.integration
+@LIVE
+def test_catalog_rating_filter_counts_matches_before_pagination(shop):
+    response = shop.get("/api/shop/products?category_id=CAT001&min_rating=4&page_size=2")
+    assert response.status_code == 200, response.text
+    first = response.json()
+    second = shop.get("/api/shop/products?category_id=CAT001&min_rating=4&page_size=2&page=2").json()
+    assert first["total"] == second["total"] > 2
+    items = first["items"] + second["items"]
+    assert len({item["product_id"] for item in items}) == 4
+    assert all(item["average_rating"] >= 4 and item["reviews_count"] for item in items)
+    assert shop.get("/api/shop/products?min_rating=5.1").status_code == 422

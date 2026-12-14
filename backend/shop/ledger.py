@@ -167,9 +167,10 @@ class ShopLedger:
             raise HTTPException(404, "Order not found")
         return row
 
-    def orders(self, account_id: str | None = None) -> list[Document]:
+    def orders(self, account_id: str | None = None, *, state: Document | None = None) -> list[Document]:
+        state = self.snapshot() if state is None else state
         return [
-            row for row in reversed(self.snapshot().get("orders", []))
+            row for row in reversed(state.get("orders", []))
             if account_id is None or row["account_id"] == account_id
         ]
 
@@ -207,18 +208,40 @@ class ShopLedger:
         return self.mutate(lambda _: ({"$set": {"recommendation": settings.model_dump(mode="json")}}, settings))
 
     def stats(self, period: DateRange | None = None) -> DemoStats:
-        orders = [row for row in self.orders() if not period or period.includes(row["created_at"])]
+        state = self.snapshot()
+        orders = [row for row in self.orders(state=state) if not period or period.includes(row["created_at"])]
+        products = [product for product in self.products(state).values() if product.active]
+        low_stock = sorted((product for product in products if product.stock <= 5),
+                           key=lambda product: (product.stock, product.product_id))
         completed = [order for order in orders if order["status"] == "completed"]
         monthly_revenue: Counter[str] = Counter()
         monthly_orders: Counter[str] = Counter()
+        product_units: Counter[str] = Counter()
+        product_revenue: Counter[str] = Counter()
+        product_names: dict[str, str] = {}
         for row in completed:
             month = row["created_at"].strftime("%Y-%m")
             monthly_revenue[month] += row["total_minor"]
             monthly_orders[month] += 1
+            for line in row["items"]:
+                key = line["product_id"]
+                product_units[key] += line["quantity"]
+                product_revenue[key] += line["quantity"] * line["unit_price_minor"]
+                product_names.setdefault(key, line["name"])
         return DemoStats(
             total_orders=len(orders), completed_orders=len(completed),
             revenue_minor=sum(order["total_minor"] for order in completed),
             registered_customers=self.db.accounts.count_documents({"role": "customer"}),
+            active_customers=len({row["account_id"] for row in completed}),
+            active_products=len(products),
+            inventory_units=sum(product.stock for product in products),
+            unavailable_products=sum(product.stock == 0 for product in products),
+            low_stock_products=low_stock[:5],
+            best_sellers=[
+                {"product_id": key, "name": product_names[key], "quantity_sold": count,
+                 "revenue": product_revenue[key] / 100}
+                for key, count in sorted(product_units.items(), key=lambda pair: (-pair[1], pair[0]))[:5]
+            ],
             pending_graph_sync=sum(row.get("synced_revision", 0) != row["revision"] for row in orders),
             recent_orders=[receipt(row) for row in orders[:6]],
             monthly_revenue=[
