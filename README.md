@@ -1,50 +1,14 @@
-<div align="center">
-
-<h1>🛍️ SmartCommerce</h1>
-
-<h3>Graph-Based E-Commerce Recommendation System</h3>
-
-<p><strong>Connected data. Explainable recommendations. Intelligent shopping.</strong></p>
-
-<p>Personal Engineering Project · Big Data &amp; NoSQL · Full-Stack Development</p>
-
-<p>
-  <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&amp;logo=mongodb&amp;logoColor=white">
-  <img alt="Neo4j" src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&amp;logo=neo4j&amp;logoColor=white">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white">
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&amp;logo=fastapi&amp;logoColor=white">
-  <img alt="React" src="https://img.shields.io/badge/React-087EA4?style=flat-square&amp;logo=react&amp;logoColor=white">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white">
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white">
-</p>
-
-<p>
-  <img alt="800 products" src="https://img.shields.io/badge/800%20products-123D32?style=flat-square">
-  <img alt="3 recommendation engines" src="https://img.shields.io/badge/3%20recommendation%20engines-123D32?style=flat-square">
-  <img alt="FR / EN" src="https://img.shields.io/badge/FR%20%2F%20EN-334155?style=flat-square">
-  <img alt="Light / Dark" src="https://img.shields.io/badge/Light%20%2F%20Dark-334155?style=flat-square">
-</p>
-
-<p>
-  <a href="#overview">Overview</a> ·
-  <a href="#application-preview">Screenshots</a> ·
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#recommendation-engine">Algorithms</a> ·
-  <a href="#database-performance">Benchmarks</a>
-</p>
-
-</div>
-
----
+# SmartCommerce
 
 <a name="overview"></a>
 
 ## 📌 Overview
 
-**SmartCommerce** is a personal full-stack engineering project developed in an academic Big Data and NoSQL context. It integrates a complete e-commerce demonstration with a graph-based recommendation engine, an analytical administration workspace and reproducible database experiments.
+**Graph-based e-commerce recommendation system** built with MongoDB, Neo4j, Python, FastAPI and React. SmartCommerce is a completed academic engineering project combining a bilingual storefront, an administration workspace and reproducible Big Data experiments.
 
-The central idea is to turn customer–product relationships into relevant, explainable recommendations rather than randomly selecting products.
+The recommendation engine ranks products using customer–product purchase relationships rather than random selections, and exposes the graph evidence behind personalized suggestions. The application is designed for local demonstration and portfolio presentation, not production retail deployment.
+
+[Application preview](#application-preview) · [Technology stack](#technology-stack) · [Quick start](#quick-start) · [Architecture](#architecture) · [Recommendation engine](#recommendation-engine) · [Database performance](#database-performance)
 
 <table>
   <tr>
@@ -74,19 +38,17 @@ Both experiences share a visual identity with French and English localization, p
 
 ## 🖼️ Application preview
 
-<p align="center">
-  <a href="docs/assets/storefront.jpg"><img src="docs/assets/storefront.jpg" alt="SmartCommerce flagship storefront homepage" width="100%"></a>
-  <br><sub><strong>01 / Storefront</strong> — Premium product discovery, navigation and personalized shopping.</sub>
-</p>
-
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/assets/product-fr.jpg"><img src="docs/assets/product-fr.jpg" alt="Product detail page in French" width="100%"></a><br><strong>02 / Product details</strong><br><sub>Bilingual catalog and specifications</sub></td>
-    <td width="50%" align="center"><a href="docs/assets/overview.jpg"><img src="docs/assets/overview.jpg" alt="Administration dashboard" width="100%"></a><br><strong>03 / Administration</strong><br><sub>Business intelligence and operations</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/storefront.jpg"><img src="docs/assets/storefront.jpg" alt="SmartCommerce flagship storefront" width="100%"></a><br><strong>Storefront</strong><br><sub>Product discovery and shopping</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/product-fr.jpg"><img src="docs/assets/product-fr.jpg" alt="Product details in French" width="100%"></a><br><strong>Product details</strong><br><sub>Catalog and specifications</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/assets/graph.jpg"><img src="docs/assets/graph.jpg" alt="Interactive Neo4j graph explorer" width="100%"></a><br><strong>04 / Graph explorer</strong><br><sub>Connected data and recommendation evidence</sub></td>
-    <td width="50%" align="center"><a href="docs/assets/storefront-mobile.jpg"><img src="docs/assets/storefront-mobile.jpg" alt="Mobile storefront in French dark mode" width="240"></a><br><strong>05 / Mobile experience</strong><br><sub>Responsive layout and dark appearance</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/overview.jpg"><img src="docs/assets/overview.jpg" alt="Administration dashboard" width="100%"></a><br><strong>Administration</strong><br><sub>Business intelligence and operations</sub></td>
+    <td width="50%" align="center"><a href="docs/assets/graph.jpg"><img src="docs/assets/graph.jpg" alt="Neo4j graph explorer" width="100%"></a><br><strong>Graph explorer</strong><br><sub>Recommendation evidence</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><a href="docs/assets/storefront-mobile.jpg"><img src="docs/assets/storefront-mobile.jpg" alt="Mobile storefront in French dark mode" width="240"></a><br><strong>Mobile experience</strong><br><sub>Responsive layout and dark appearance</sub></td>
   </tr>
 </table>
 
@@ -98,7 +60,6 @@ Both experiences share a visual identity with French and English localization, p
 The flagship storefront photograph was generated with the built-in ImageGen tool and exported as [desktop](frontend/public/store/flagship-hero.webp) and [mobile](frontend/public/store/flagship-hero-small.webp) WebP assets. Individual product listings use their original representative WebP imagery.
 
 
-
 **ImageGen prompt**
 
 
@@ -107,16 +68,12 @@ Wide 3:2 flagship editorial ecommerce photograph, photorealistic luxury technolo
 ```
 
 
-
-
-
 **Original storefront hero asset and prompt**
 
 
 [Original hero asset](frontend/public/store/hero.jpg)
 
 Use case: product-mockup. Create one landscape 3:2 editorial still life for a boutique ecommerce homepage image. On a deep juniper green and teal backdrop (dark matte evergreen walls and floor), photograph a forest green over-ear wireless headphone pair with generous rounded ear cups, a small graphite smart watch with a subtle warm reflection, and a graphite compact portable speaker on simple moss-green and dark teal sculptural plinths. Crisp contemporary premium studio photography, directional softbox from upper left, subtle shadows and realistic texture, art directed composition with a prominent upright headphone silhouette center-right. Crop-safe objects mostly inside the middle 80 percent. Dark and sophisticated, bright enough to read at small sizes, gentle tonal variations, no text, no letters, no logos, no humans, no watermark. Full bleed studio photograph, no margin.
-
 
 
 </details>
@@ -520,24 +477,6 @@ The flagship verification exercised 25 routes in each of four combinations of la
 
 ## 👨‍💻 Author
 
-<div align="center">
+**Moujtahid Adam** — Computer Science & Networks Engineering, École Marocaine des Sciences de l’Ingénieur (EMSI).
 
-<h3>Moujtahid Adam</h3>
-
-<p>Computer Science &amp; Networks Engineering<br>École Marocaine des Sciences de l’Ingénieur (EMSI)</p>
-
-<a href="https://github.com/admoujta"><img alt="GitHub · admoujta" src="https://img.shields.io/badge/GitHub%20%C2%B7%20admoujta-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
-
-<p><sub>Personal engineering portfolio · Academic Big Data project</sub></p>
-
-</div>
-
----
-
-<div align="center">
-
-<strong>SmartCommerce</strong><br>
-<sub>From connected data to intelligent shopping.</sub>
-
-</div>
-
+[![GitHub](https://img.shields.io/badge/GitHub-admoujta-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/admoujta)
