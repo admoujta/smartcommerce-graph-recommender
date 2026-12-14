@@ -6,7 +6,7 @@ SmartCommerce is an academic engineering project for exploring graph-based e-com
 
 The shipped dataset contains 4,855 documents, 4,855 graph nodes, and 19,519 relationships. The shipped records are synthetic. The storefront records separate demonstration transactions, with simulated prices and revenue in Moroccan dirhams (MAD).
 
-The storefront and administration workspace support French and English. Use the persistent language selector in either header. Dates, prices, ratings, and numeric indicators follow the selected locale. Commercial model names use their original spelling.
+The storefront and administration share the same design system and support French and English. Choose light, dark, or system appearance from either header. Language and appearance preferences persist in the browser. Dates, prices, ratings, and numeric indicators follow the selected locale. Commercial model names use their original spelling.
 
 ## Run locally
 
@@ -67,11 +67,12 @@ On the presentation machine, use the locally provisioned credentials if an ignor
 
 ### Demonstrate an order
 
-1. Open the storefront, use a customer account, and add an in-stock product to the cart.
+1. Search for a product, use the arrow keys to pick a suggestion, and add an in-stock item. Open the bag to review quantities or continue to checkout.
 2. At checkout, enter fictional delivery details and select **Approve simulated payment**. The receipt appears in the customer’s purchase history. **Decline simulated payment** exercises the payment error flow.
-3. Open **For you** to see Neo4j recommendations that exclude products the customer already bought. The product page also shows similar products and accepts a review from verified buyers.
-4. Sign in as an administrator and open **Workspace → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
-5. Use **Products** and **Customers** to update listings and accounts. **Categories & Brands** opens the presentation taxonomy and bilingual brand editor. Open **Recommendation Lab → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid for the storefront. The academic preview and stored comparison remain reproducible.
+3. Open **For you** to see recommendations based on completed purchases. Expand **Why this recommendation?** to see the purchase relationship behind an item. Product pages also show co-purchases or same-category alternatives, and accept reviews after a completed purchase.
+4. Sign in as an administrator and open **Commerce → Orders**. Select the order to inspect its Neo4j projection and mark it shipped or delivered. An unfulfilled order can be cancelled. Cancellation restores storefront stock and removes the order from recommendation history.
+5. Use **Commerce** to manage products, shoppers, and orders, review product feedback, browse categories, and edit the bilingual brand profiles. The **Dashboard** shows demonstration sales, inventory and customer activity. **Analytics → Business Analytics** shows the academic dataset.
+6. Open **Intelligence → Recommendation Engine** to publish Jaccard, cosine, or a weighted hybrid. **Intelligence → Algorithm Comparison** shows the temporal evaluation. **Analytics → Database Performance** shows measured timing, examined documents or keys, and Neo4j DB Hits in separate units.
 
 ## Architecture
 
@@ -127,7 +128,7 @@ MongoDB enforces JSON Schema validators and unique business-key indexes. Neo4j p
 
 ### Catalog presentation
 
-The application overlays 800 commercial display records on the original business IDs. The original academic product and brand IDs, prices, stock, purchase relationships, orders, and source files remain available to the evaluation and benchmark scripts. Storefront sales and administrator overrides remain in the demo database. Customers can search by commercial name, ID, brand, or description. The storefront uses the commercial brand slug for public filters and brand pages. Real published product ratings are aggregated from the academic and storefront review collections.
+The application overlays 800 commercial display records on the original business IDs. The original academic product and brand IDs, prices, stock, purchase relationships, orders, and source files remain available to the evaluation and benchmark scripts. Storefront sales and administrator overrides remain in the demo database. Customers can search by commercial name, ID, brand, or description. Autocomplete offers matching products and categories. The brand directory includes 89 commercial profiles and can be filtered by category. Published ratings are aggregated from the academic and storefront review collections. The minimum-rating filter applies this aggregate before pagination.
 
 The overlay contains bilingual descriptions, variants, image alternatives, and specifications. The declared retail pack counts are demonstration listing variants. The featured shelf is curated. Best sellers are ranked by units in completed orders. New arrivals prioritize storefront listings by publication time and use a deterministic ID order for the imported catalog.
 
@@ -141,6 +142,17 @@ To regenerate and verify the metadata from the repository root:
 The asset check verifies all 800 existing IDs, category and brand consistency, path safety, image dimensions, WebP format, and duplicate paths and hashes. The image files ship with the application, so shopping does not depend on third-party image URLs. Product pages provide an enlarged view of each image.
 
 ### Assets and brand identifiers
+
+The flagship storefront photograph was generated with the built-in ImageGen tool and exported as [desktop](frontend/public/store/flagship-hero.webp) and [mobile](frontend/public/store/flagship-hero-small.webp) WebP assets. Individual product listings use their original representative WebP imagery.
+
+<details>
+<summary>ImageGen prompt</summary>
+
+```text
+Wide 3:2 flagship editorial ecommerce photograph, photorealistic luxury technology still life. On the RIGHT HALF only: elegant forest-green wireless over-ear headphones perched on a pale limestone plinth, a small brushed aluminium and fine dark olive woven portable speaker beside it, a slim matte black smartwatch with dim blank display lying nearby. Use precise manufacturing details, cinematic grazing late-afternoon warm daylight from upper right, rich studio forest shadows, premium tactile materials, graphite and subdued warm ivory accents. The LEFT 48% of the image is spacious homogeneous very dark deep forest studio wall, naturally shadowed, for responsive white typographic overlay later. Strong architectural shadow shapes stay on right. Composition is balanced like an art directed design magazine, no apps, no people, no logos, no lettering or watermarks. Keep subjects away from the far right edge. Designed for crop to a 2.7:1 horizontal hero; place all objects in center vertical 65%.
+```
+
+</details>
 
 The catalog uses 800 independently assigned, optimized 320 × 320 WebP crop exports from 15 studio contact sheets produced with built-in ImageGen. The photographs are illustrated representations of the relevant product type. They are labeled in the product gallery and footer. Product titles identify commercial models for demonstration, and photo details and specifications are unsuitable for retail purchasing decisions.
 
@@ -222,11 +234,15 @@ The MongoDB plan variants returned matching row counts and used `COLLSCAN` and `
 
 ## Screenshots
 
-![Customer storefront homepage with category navigation and featured products](docs/assets/storefront.jpg)
+These captures come from the running Docker application on an isolated demonstration deployment.
+
+![Customer storefront with the flagship hero and editorial collections](docs/assets/storefront.jpg)
+
+![Mobile storefront in French with dark appearance](docs/assets/storefront-mobile.jpg)
 
 ![Product gallery and French product details](docs/assets/product-fr.jpg)
 
-![Administration dashboard in French with demonstration activity and academic analytics](docs/assets/overview.jpg)
+![Administration dashboard in dark appearance with demonstration revenue, orders and inventory](docs/assets/overview.jpg)
 
 ![Interactive graph explorer showing recommendation paths](docs/assets/graph.jpg)
 
@@ -273,6 +289,9 @@ npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
+
+The flagship verification exercised 25 routes in each of four combinations of language and appearance. It covered phone, tablet, laptop and desktop widths. Automated accessibility checks covered the storefront, product listing, product details, checkout, dashboard, graph and benchmark pages.
+
 
 ## Known limitations
 
