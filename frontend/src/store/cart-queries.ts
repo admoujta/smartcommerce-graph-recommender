@@ -19,4 +19,3 @@ export function useCartProducts(enabled = true) {
   const valid = lines.length > 0 && queries.every((result, index) => !result.isError && result.data && result.data.stock >= lines[index].quantity)
   return { queries, subtotal, valid, ready }
 }
-
